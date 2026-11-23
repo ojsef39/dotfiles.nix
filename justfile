@@ -30,22 +30,14 @@ deploy: lint
     # Deploying system configuration without update...
     @git pull --rebase --autostash || true
     @git add .
-    @nh {{nix_cmd}} switch -a -H {{nix_host}} $NIX_GIT_PATH -- {{nix_flags}}
-
-[group('nix')]
-[doc('Deploy system configuration')]
-deploy-update: lint
-    # Deploying system configuration with update...
-    @git pull --rebase --autostash || true
-    @git add .
-    @nh {{nix_cmd}} switch -u -a -H {{nix_host}} $NIX_GIT_PATH -- {{nix_flags}}
+    @nh {{nix_cmd}} switch -a --diff full -H {{nix_host}} $NIX_GIT_PATH -- {{nix_flags}}
 
 [group('nix')]
 [doc('Upgrade refs and deploy')]
 upgrade: lint
     @git pull --rebase --autostash || true
-    @git add .
-    @nh {{nix_cmd}} switch -a -H {{nix_host}} $NIX_GIT_PATH -- {{nix_flags}}
+    @git add flake.lock
+    @nh {{nix_cmd}} switch -a -u --diff full -H {{nix_host}} $NIX_GIT_PATH -- {{nix_flags}}
     @git add .
     @if git log -1 --pretty=%B | grep -q "chore(deps): updated inputs and refs"; then \
         echo "Amending previous dependency update commit..."; \
