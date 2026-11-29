@@ -11,7 +11,7 @@
     extendedLib = lib.extend (_: _: {nvim = nvfLib;});
   in {
     imports = [
-      inputs.nvf.homeManagerModules.default
+      inputs.nvf.homeModules.default
     ];
 
     programs.nvf = {

@@ -156,6 +156,21 @@
         "type": "github"
       }
     },
+    "crane": {
+      "locked": {
+        "lastModified": 1794962885,
+        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "darwin": {
       "inputs": {
         "nixpkgs": [
@@ -384,6 +399,28 @@
       "inputs": {
         "nixpkgs": [
           "nixcord",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795325060,
+        "narHash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.05",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager_3": {
+      "inputs": {
+        "nixpkgs": [
+          "sofka",
           "nixpkgs"
         ]
       },
@@ -820,6 +857,22 @@
         "url": "https://flakehub.com/f/JHOFER-Cloud/NixOS-nixpkgs/0.1.tar.gz"
       }
     },
+    "nixpkgs_7": {
+      "locked": {
+        "lastModified": 1795258312,
+        "narHash": "sha256-IEuDsf80ubivfpidbRsIm30HVo7PZIdZt1stRsbaY4Y=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "94c3211b0ee8ba969a3f12eb4aff8ba0f72971dd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_fork": {
       "locked": {
         "lastModified": 1786970059,
@@ -926,6 +979,8 @@
         "nvf": "nvf",
         "rom": "rom",
         "rose-pine-hyprcursor": "rose-pine-hyprcursor",
+        "sofka": "sofka",
+        "sofka-plugins": "sofka-plugins",
         "spicetify-nix": "spicetify-nix",
         "virtualhere": "virtualhere",
         "zen-browser": "zen-browser"
@@ -950,6 +1005,42 @@
       "original": {
         "owner": "ndom91",
         "repo": "rose-pine-hyprcursor",
+        "type": "github"
+      }
+    },
+    "sofka": {
+      "inputs": {
+        "crane": "crane",
+        "home-manager": "home-manager_3",
+        "nixpkgs": "nixpkgs_7"
+      },
+      "locked": {
+        "lastModified": 1795987713,
+        "narHash": "sha256-dvUtK3NqcNWzkqv7Av5txdFqw71MinwKxyhTMr6TjqE=",
+        "owner": "nklmilojevic",
+        "repo": "sofka",
+        "rev": "d878bd35f9dc0e6b99834b9a964dd764c8317e88",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nklmilojevic",
+        "repo": "sofka",
+        "type": "github"
+      }
+    },
+    "sofka-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795632476,
+        "narHash": "sha256-errv/Yk/aCKWWlz54XIhfd4bC09GQItGX2Ut8s7swOE=",
+        "owner": "nklmilojevic",
+        "repo": "sofka-plugins",
+        "rev": "a9647cf7ffa72aa5bd3307b7d6f7afbd076c0b26",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nklmilojevic",
+        "repo": "sofka-plugins",
         "type": "github"
       }
     },

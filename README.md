@@ -168,7 +168,7 @@ Base modules are written `enable`-style:
 
 ```nix
 {lib, ...}: {
-  home-manager.users.jhofer.programs.k9s.enable = lib.mkForce false;
+  home-manager.users.jhofer.programs.sofka.enable = lib.mkForce false;
 }
 ```
 
