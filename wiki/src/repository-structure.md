@@ -32,7 +32,7 @@ This flake follows the [dendritic pattern](https://github.com/mightyiam/dendriti
     │       ├── hardware.nix  # hardware-configuration
     │       └── packages.nix
     ├── hardware/           # Hardware features, e.g. nvidia.nix
-    ├── k9s.nix             # A feature small enough to be one file
+    ├── sofka.nix           # A feature small enough to be one file
     └── git/                # A feature with several files or assets
         ├── default.nix
         ├── ghq.nix

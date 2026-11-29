@@ -174,8 +174,8 @@
 
       home = {
         # `rex-track <command>` reports working/done/error for any command (OSC 7501)
-        # `rex-k9s` opens k9s on talos-dev and talos-live side by side
-        packages = [pkgs.rex-track pkgs.rex-k9s];
+        # `rex-sofka` opens sofka on talos-dev and talos-live side by side
+        packages = [pkgs.rex-track pkgs.rex-sofka];
 
         # Rex's download link is invite-only, so it lives in a sops file. Only
         # installs when missing: Rex updates itself (RexAppUpdateAutomation below).

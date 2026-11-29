@@ -100,6 +100,8 @@
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # No nixpkgs follows: nkl-sofka.cachix.org only has builds against sofka's own nixpkgs
+    sofka.url = "github:nklmilojevic/sofka";
 
     # ==== Pinned sources ====
     archive-linear-issue = {
@@ -120,6 +122,10 @@
     };
     hypr-kinetic-scroll = {
       url = "github:savonovv/hypr-kinetic-scroll";
+      flake = false;
+    };
+    sofka-plugins = {
+      url = "github:nklmilojevic/sofka-plugins";
       flake = false;
     };
   };

@@ -43,6 +43,7 @@
             "https://ojsef39.cachix.org"
             "https://nixkit.cachix.org"
             "https://nvf.cachix.org"
+            "https://nkl-sofka.cachix.org"
           ]
           ++ lib.optionals vars.cache.community [
             "https://nix-community.cachix.org"
@@ -54,6 +55,7 @@
             "https://ojsef39.cachix.org"
             "https://nixkit.cachix.org"
             "https://nvf.cachix.org"
+            "https://nkl-sofka.cachix.org"
           ]
           ++ lib.optionals vars.cache.community [
             "https://nix-community.cachix.org"
@@ -65,6 +67,7 @@
             "ojsef39.cachix.org-1:Pe8zOhPVMt4fa/2HYlquHkTnGX3EH7lC9xMyCA2zM3Y="
             "nixkit.cachix.org-1:d3yhZjbGSL6QTgzZsxE3lRLIQ8jGmH7/XxiD/5hGmfA="
             "nvf.cachix.org-1:GMQWiUhZ6ux9D5CvFFMwnc2nFrUHTeGaXRlVBXo+naI="
+            "nkl-sofka.cachix.org-1:hLg9frFNJynrxe7SSBb/p6pbawlpZmG10bw+wLsTufw="
           ]
           ++ lib.optionals vars.cache.community [
             "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
