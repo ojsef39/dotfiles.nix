@@ -97,6 +97,8 @@
         containersForce = true;
         pinsForce = false;
 
+        spaceRouting.defaultExternalRoute = "little-window";
+
         # Get Key IDs using jq -c '.shortcuts[] | {id, key, keycode, action}' ~/Library/Application\ Support/Zen/Profiles/default/zen-keyboard-shortcuts.json | fzf
         # https://github.com/0xc000022070/zen-browser-flake#configuration-options
         keyboardShortcuts = [
@@ -124,6 +126,14 @@
             modifiers = {
               shift = true;
               control = true;
+            };
+          }
+          {
+            id = "zen-new-little-window";
+            key = "L";
+            modifiers = {
+              accel = true;
+              shift = true;
             };
           }
           # Disable the quit shortcut to prevent accidental closes

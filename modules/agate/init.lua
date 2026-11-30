@@ -163,6 +163,7 @@ end
 -- so a rule automatically follows the dynamic music/comms remapping below without
 -- being re-registered.
 agate.rule({ app = "^[Zz]en$", space = "web" })
+agate.rule({ app = "^[Zz]en$", title = "Little Zen$", floating = true })
 agate.rule({ app = "^Moonlight$", space = "web" })
 agate.rule({ app = "^kitty$", space = "term" })
 agate.rule({ app = "^Rex$", space = "term" })

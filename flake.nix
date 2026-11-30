@@ -80,7 +80,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
+      # TODO: back to github:0xc000022070/zen-browser-flake once the little-window fix (issue #421 there) is merged
+      url = "github:ojsef39/zen-browser-flake/fix/little-window-route";
       inputs = {
         # IMPORTANT: To ensure compatibility with the latest Firefox version, use nixpkgs-unstable.
         nixpkgs.follows = "nixpkgs";

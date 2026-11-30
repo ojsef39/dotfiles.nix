@@ -1194,15 +1194,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796061361,
-        "narHash": "sha256-XmQRYmCd22MpWiwyFtuuDJuar4nennR0AlRgAdznQgQ=",
-        "owner": "0xc000022070",
+        "lastModified": 1796060702,
+        "narHash": "sha256-E3dVmgfd2Ix16eKulFyMmfZz6ObIWZBC9mdb9qDJTv8=",
+        "owner": "ojsef39",
         "repo": "zen-browser-flake",
-        "rev": "c7698fe8722342121891fa6a6ac1353264304075",
+        "rev": "e726b832c48f338b8b2be74052c3dbea018eb7a9",
         "type": "github"
       },
       "original": {
-        "owner": "0xc000022070",
+        "owner": "ojsef39",
+        "ref": "fix/little-window-route",
         "repo": "zen-browser-flake",
         "type": "github"
       }
