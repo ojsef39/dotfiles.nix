@@ -10,6 +10,7 @@
 # - f1 scrollback-in-less, ctrl+shift+r layout rotate, tmux copy-mode tables.
 {
   flake.modules.homeManager.base = {
+    inputs,
     lib,
     pkgs,
     vars,
@@ -114,6 +115,35 @@
 
     rexThemeJSON = builtins.toJSON [catppuccinMacchiato];
 
+    # Reports `name args...` and cwd to Rex (OSC 7577), so Rex starts it again
+    # after a restart; trusted through resume.trust.<name> in init.lua.
+    mkResumeReporter = name: target:
+      pkgs.writeShellScriptBin name ''
+        if [[ -n ''${OSC7577_TOKEN:-} ]]; then
+          b64() { printf %s "$1" | ${pkgs.coreutils}/bin/base64 | ${pkgs.coreutils}/bin/tr -d '\n'; }
+          argv=$(b64 ${name})
+          for arg in "$@"; do argv+=,$(b64 "$arg"); done
+          body="pid=$$:time=$(${pkgs.coreutils}/bin/date +%s):cwd=$(b64 "$PWD"):argv=$argv"
+          mac=$(printf '%s:%s' "$body" "$OSC7577_TOKEN" | ${pkgs.coreutils}/bin/sha256sum | ${pkgs.coreutils}/bin/cut -d' ' -f1)
+          printf '\e]7577;%s:mac=%s\e\\' "$body" "$mac" 2>/dev/null >/dev/tty || true
+          unset OSC7577_TOKEN
+        fi
+        exec ${target} "$@"
+      '';
+
+    mkResumable = pkg: let
+      name = pkg.meta.mainProgram;
+    in
+      pkgs.symlinkJoin {
+        inherit (pkg) version meta;
+        name = "${name}-resumable-${pkg.version}";
+        paths = [(mkResumeReporter name (lib.getExe pkg)) pkg];
+      };
+
+    # `resume-wrap <cmd>` from the OSC 7577 docs. Rex 0.1.0-preview.25 rejects its
+    # records (program_differs: the process is <cmd>), so it has no trust rule yet.
+    resumeWrap = mkResumeReporter "resume-wrap" "";
+
     # Paths relative to $HOME, read by sessionizer.lua
     extraDirs = map (d: lib.removePrefix "~/" d) (lib.splitString " " vars.git.projectDirs);
     rexVarsLua = ''
@@ -134,6 +164,9 @@
     '';
   in
     lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+      programs.lazygit.package = mkResumable pkgs.lazygit;
+      programs.sofka.package = mkResumable inputs.sofka.packages.${pkgs.stdenv.hostPlatform.system}.sofka;
+
       xdg.configFile."rex" = {
         source = ./config;
         recursive = true;
@@ -175,7 +208,7 @@
       home = {
         # `rex-track <command>` reports working/done/error for any command (OSC 7501)
         # `rex-sofka` opens sofka on talos-dev and talos-live side by side
-        packages = [pkgs.rex-track pkgs.rex-sofka];
+        packages = [pkgs.rex-track pkgs.rex-sofka resumeWrap];
 
         # Rex's download link is invite-only, so it lives in a sops file. Only
         # installs when missing: Rex updates itself (RexAppUpdateAutomation below).
