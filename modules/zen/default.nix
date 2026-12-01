@@ -93,7 +93,7 @@
         joinedTabs = personal.joinedTabs // jhc.joinedTabs // todo.joinedTabs // work.joinedTabs;
       in {
         inherit containers spaces pins joinedTabs;
-        spacesForce = true;
+        spacesForce = false;
         containersForce = true;
         pinsForce = false;
 

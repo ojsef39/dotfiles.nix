@@ -15,3 +15,4 @@
 # Runbooks
 
 - [1Password: multi-line secrets](./runbooks/1password-multiline-secrets.md)
+- [Zen: spaces sync deletes spaces pruned by nix](./runbooks/zen-spaces-sync.md)
