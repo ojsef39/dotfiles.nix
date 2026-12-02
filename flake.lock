@@ -142,11 +142,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796079698,
-        "narHash": "sha256-gGwrpD/xETaoAI0UWRJc/1A2bCZTjyRzi8Xsz+yraNQ=",
+        "lastModified": 1796166098,
+        "narHash": "sha256-WL2Upu9HHkVnq6e86/YIH1+zWAosBvivzmRi405+0j0=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "0822d8feeb06e5311095013cf9f0f92536a336a1",
+        "rev": "a6075a14357d91ef2d518bed3502fa6ce9e0679c",
         "type": "github"
       },
       "original": {
