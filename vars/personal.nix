@@ -29,8 +29,6 @@ rec {
     "Personal"
     "JHC"
   ];
-  # TODO: masapps disabled?
-  # Issue URL: https://github.com/ojsef39/dotfiles.nix/issues/2467
-  masApps.enable = false;
+  masApps.enable = true;
   nvim.cord.allowList = ["github.com/" "gitlab.die-linke.de/"];
 }
