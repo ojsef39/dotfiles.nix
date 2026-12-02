@@ -13,20 +13,19 @@ pkgs.writeShellApplication {
   text = ''
     set -e
     CACHIX_NAME="${cachixName}"
-    IGNORE_PATTERNS="${pkgs.lib.concatStringsSep " " ignorePatterns}"
+    IGNORE_PATTERNS=(${pkgs.lib.escapeShellArgs ignorePatterns})
 
-    # Filter paths if patterns specified
     FILTERED_PATHS=()
     for path in $OUT_PATHS; do
+      name="''${path#/nix/store/*-}"
       should_ignore=false
-      if [[ -n "$IGNORE_PATTERNS" ]]; then
-        for pattern in $IGNORE_PATTERNS; do
-          if [[ -n "$pattern" && "$path" == *"$pattern"* ]]; then
-            should_ignore=true
-            break
-          fi
-        done
-      fi
+      for pattern in "''${IGNORE_PATTERNS[@]}"; do
+        # shellcheck disable=SC2053
+        if [[ "$name" == $pattern ]]; then
+          should_ignore=true
+          break
+        fi
+      done
       if [[ "$should_ignore" == "false" ]]; then
         FILTERED_PATHS+=("$path")
       fi

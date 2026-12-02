@@ -87,7 +87,7 @@
               cachix.ignorePatterns = lib.mkOption {
                 type = lib.types.listOf lib.types.str;
                 default = [];
-                description = "Extra store path patterns the cachix push hook skips.";
+                description = "Extra bash globs, matched against the store path name without its hash, that the cachix push hook skips.";
               };
 
               onePassword.sshVaults = lib.mkOption {
