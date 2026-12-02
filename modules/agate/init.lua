@@ -165,7 +165,7 @@ end
 agate.rule({ app = "^[Zz]en$", space = "web" })
 agate.rule({ app = "^[Zz]en$", title = "Little Zen$", floating = true })
 -- Zen keeps a titleless 1x1 all-spaces window that agate's startup scan tiles into every space.
-agate.rule({ app = "^Zen Browser", title = "^$", floating = true })
+agate.rule({ app = "^[Zz]en$", title = "^$", floating = true })
 agate.rule({ app = "^Moonlight$", space = "web" })
 agate.rule({ app = "^kitty$", space = "term" })
 agate.rule({ app = "^Rex$", space = "term" })
