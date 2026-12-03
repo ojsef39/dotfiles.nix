@@ -1015,11 +1015,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1796201846,
-        "narHash": "sha256-l+eMJ1ufXLgM3ev9sk7FlAfgFFBElDGS+j8LYyfo5jU=",
+        "lastModified": 1796315464,
+        "narHash": "sha256-wYue7sEANZpNiihxzSGzW8V1aQWkQebRXAwigoiQusY=",
         "owner": "nklmilojevic",
         "repo": "sofka",
-        "rev": "08add2b611e6310ad7507a1f4b96981c4a9e388d",
+        "rev": "96e099c88ed579cca1b15a5393f17bbd7b40147a",
         "type": "github"
       },
       "original": {
