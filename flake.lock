@@ -383,12 +383,12 @@
         ]
       },
       "locked": {
-        "lastModified": 1796271879,
-        "narHash": "sha256-6Z1TGu7XPMSZEXnRZM9VyoWw6y3qiJp6RNUXbZVXj48=",
-        "rev": "2804134ce5809d705ea299e4f98ad4552b065788",
-        "revCount": 7672,
+        "lastModified": 1796309565,
+        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "revCount": 7673,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7672%2Brev-2804134ce5809d705ea299e4f98ad4552b065788/01a23a26-e221-7af1-a499-8383c4a88c67/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/nix-community/home-manager/0.1.7673%2Brev-782454e2b534532bf0dfbd23227cd9c98a7a7f28/01a23c65-ea93-77e1-abf9-918e053c2a00/source.tar.gz"
       },
       "original": {
         "type": "tarball",
