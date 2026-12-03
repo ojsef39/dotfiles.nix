@@ -1031,11 +1031,11 @@
     "sofka-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1796166094,
-        "narHash": "sha256-nwMGr7V2IGYNp1YdjtaH1/R0Zw6tqTIyjycAzPh5S2Y=",
+        "lastModified": 1796295641,
+        "narHash": "sha256-EgHDRORR8QNCeEkoD4Fqpi7PM+B4nR1nEfrydpVc0FM=",
         "owner": "nklmilojevic",
         "repo": "sofka-plugins",
-        "rev": "600f874030340bc6090c59f483c5e2eeb03b4939",
+        "rev": "3e44650aab93c290f89e84a6d63f1a2ae9fba09c",
         "type": "github"
       },
       "original": {
