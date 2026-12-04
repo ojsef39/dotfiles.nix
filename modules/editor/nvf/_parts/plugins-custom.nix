@@ -118,7 +118,7 @@
         vim.g.lazygit_floating_window_border_chars = { "", "", "", "", "", "", "", "" }
         vim.keymap.set("n", "<leader>gg", function()
           -- Inside Rex, open lazygit as a Rex float (lazygit_float action)
-          if os.getenv("REX_SESSION") and vim.fn.executable("rex") == 1 then
+          if os.getenv("REX_BLOCK") and vim.fn.executable("rex") == 1 then
             vim.system({ "rex", "do", "lazygit_float" })
             return
           end

@@ -45,7 +45,7 @@ local function in_fish(program, return_block)
     local script = "status job-control full; " .. program
     if return_block then
         script = script .. string.format(
-            '; "$REX_BIN_DIR/rex" api call session.focus_block "{\\"session_id\\":\\"$REX_SESSION\\",\\"block_id\\":\\"%s\\"}" >/dev/null 2>&1',
+            '; "$REX_BIN_DIR/rex" api call -s "$REX_BLOCK" session.focus_block "{\\"block_id\\":\\"%s\\"}" >/dev/null 2>&1',
             return_block)
     end
     return { "/usr/bin/env", "SKIP_FF=1", "fish", "-i", "-c", script }

@@ -249,7 +249,7 @@ in {
     smart-splits = {
       enable = true;
       # Multiplexer backends in priority order (plugins in plugins-custom.nix):
-      # Rex inside Rex (REX_SESSION), kitty in kitty (KITTY_LISTEN_ON)
+      # Rex inside Rex (REX_BLOCK), kitty in kitty (KITTY_LISTEN_ON)
       setupOpts.mux.backend = ["smart-splits-backend-rex" "smart-splits-backend-kitty"];
       keymaps = {
         # Resizing
