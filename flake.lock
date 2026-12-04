@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796394943,
-        "narHash": "sha256-24PvZaqgrQH4m9Q9K7SVaPiHSmBIhjc51lPmh7L6BZc=",
+        "lastModified": 1796404673,
+        "narHash": "sha256-8QSaPvcx4lgQ0tSbYDGHSXC/45TPN39v3z0fmvWEqTU=",
         "owner": "frostplexx",
         "repo": "agate-wm",
-        "rev": "ca58bdac3db34f350a345972bd6f4fed01ec8fcd",
+        "rev": "cfc24b1a3ab04232c3f7304536b72edb3f843d2d",
         "type": "github"
       },
       "original": {
