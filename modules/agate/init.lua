@@ -95,8 +95,8 @@ agate.bind("hyper+e", function()
     agate.layout("toggle")
 end) -- swap split orientation
 agate.bind("hyper+a", function()
-    agate.layout("float")
-end) -- swap split orientation
+    agate.toggle_float()
+end) -- float/unfloat the focused window
 agate.bind("hyper+s", function()
     agate.layout("accordion")
 end) -- vertical stack (bottom peeks)
@@ -166,13 +166,14 @@ agate.rule({ app = "^[Zz]en( Browser.*)?$", space = "web" })
 agate.rule({ app = "^[Zz]en( Browser.*)?$", title = "Little Zen$", floating = true })
 -- Zen keeps a titleless 1x1 all-spaces window that agate's startup scan tiles into every space.
 agate.rule({ app = "^[Zz]en( Browser.*)?$", title = "^$", floating = true })
-agate.rule({ app = "^Moonlight$", space = "web" })
+agate.rule({ app = "^Moonlight$", space = "stream" })
 agate.rule({ app = "^kitty$", space = "term" })
 agate.rule({ app = "^Rex$", space = "term" })
 agate.rule({ app = "^Obsidian$", space = "notes" })
 agate.rule({ app = "^Things$", space = "notes" })
 agate.rule({ app = "^Linear$", space = "notes" })
 agate.rule({ app = "^Mail$", space = "notes" })
+agate.rule({ app = "^(Microsoft )?Outlook$", space = "notes" })
 agate.rule({ app = "^Microsoft Teams$", space = "comms", follow = false }) -- Chat
 agate.rule({ title = "^Calendar | Microsoft Teams$", space = "notes" }) -- Meeting
 
@@ -199,9 +200,10 @@ local function name_spaces()
     local has_external = msi ~= nil or phl ~= nil
 
     -- The three primary spaces always live on the main (middle) display.
-    agate.name_space("web", { monitor = main, space = 1 }) -- Zen / Moonlight
+    agate.name_space("web", { monitor = main, space = 1 }) -- Zen
     agate.name_space("term", { monitor = main, space = 2 }) -- kitty
     agate.name_space("notes", { monitor = main, space = 3 }) -- Obsidian / Things
+    agate.name_space("stream", { monitor = main, space = 4 }) -- Moonlight
     if has_external then
         -- Docked: side apps get their own monitors.
         agate.name_space("watch", { monitor = left, space = 1 }) -- Philips, left
@@ -209,9 +211,9 @@ local function name_spaces()
         agate.name_space("music", { monitor = right, space = 2 }) -- built-in, right
     else
         -- Laptop only: collapse onto the built-in panel (matches the old layout).
-        agate.name_space("comms", { monitor = right, space = 4 })
-        agate.name_space("music", { monitor = right, space = 5 })
-        agate.name_space("watch", { monitor = right, space = 6 })
+        agate.name_space("comms", { monitor = right, space = 5 })
+        agate.name_space("music", { monitor = right, space = 6 })
+        agate.name_space("watch", { monitor = right, space = 7 })
     end
 end
 
