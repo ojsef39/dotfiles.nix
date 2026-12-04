@@ -1,41 +1,30 @@
 {
   pkgs,
   lib,
+  inputs,
   ...
-}: {
+}: let
+  mkPlugin = pname: src:
+    pkgs.vimUtils.buildVimPlugin {
+      inherit pname src;
+      version = src.shortRev;
+    };
+in {
   # nvf pins smart-splits v2, which predates pluggable mux backends.
-  lazy.plugins.smart-splits.package = lib.mkForce (pkgs.fetchFromGitHub {
-    owner = "smart-splits-nvim";
-    repo = "smart-splits.nvim";
-    rev = "6a03b298635205802ee1d390826f02414a13290d";
-    hash = "sha256-6gB1vSxJposF5MyuoVcbxkp3tlhkueENSruQWDVEGig=";
-    name = "smart-splits";
-  });
+  lazy.plugins.smart-splits.package = lib.mkForce (mkPlugin "smart-splits" inputs.smart-splits-nvim);
 
   extraPlugins = {
     # Lets smart-splits.nvim move/resize across kitty windows, as a fallback
     # when not in Rex. Uses kitty remote control (allow_remote_control +
     # listen_on in the kitty module); ctrl+hjkl reach nvim via pass_keys.py.
     smart-splits-backend-kitty = {
-      package = pkgs.fetchFromGitHub {
-        owner = "smart-splits-nvim";
-        repo = "backend-kitty";
-        rev = "70665a2228d52c255f3d116a146932f326df3914";
-        hash = "sha256-gCi3WYWDxOo/u2M8WbvQ9uGKSSqFqTb1RfruOYuuk4Y=";
-        name = "smart-splits-backend-kitty";
-      };
+      package = mkPlugin "smart-splits-backend-kitty" inputs.smart-splits-backend-kitty;
       setup = "require('smart-splits-backend-kitty').setup {}";
     };
 
     # Lets smart-splits.nvim move/resize across Rex panes
     smart-splits-backend-rex = {
-      package = pkgs.fetchFromGitHub {
-        owner = "rawnly";
-        repo = "smart-splits-backend-rex";
-        rev = "45785cf5d15dd5e0e6cf25ab9682a146acb93379";
-        hash = "sha256-lqLdyVticzh0uv0dX1LBhfep3doRpKuidkp8QbzVG6Y=";
-        name = "smart-splits-backend-rex";
-      };
+      package = mkPlugin "smart-splits-backend-rex" inputs.smart-splits-backend-rex;
       # rex is on PATH via REX_BIN_DIR (see modules/shell/shellInit.fish)
       setup = ''
         require('smart-splits-backend-rex').setup {}

@@ -91,7 +91,7 @@
           inherit vars;
         })
         (import ./_parts/plugins-custom.nix {
-          inherit pkgs;
+          inherit pkgs inputs;
           lib = extendedLib;
           inherit vars;
         })

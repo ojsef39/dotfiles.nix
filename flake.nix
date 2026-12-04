@@ -128,6 +128,18 @@
       url = "github:nklmilojevic/sofka-plugins";
       flake = false;
     };
+    smart-splits-nvim = {
+      url = "github:smart-splits-nvim/smart-splits.nvim";
+      flake = false;
+    };
+    smart-splits-backend-kitty = {
+      url = "github:smart-splits-nvim/backend-kitty";
+      flake = false;
+    };
+    smart-splits-backend-rex = {
+      url = "github:rawnly/smart-splits-backend-rex";
+      flake = false;
+    };
   };
 
   # Dendritic pattern: see README.md for the module aggregates this flake
