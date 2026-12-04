@@ -95,8 +95,8 @@ agate.bind("hyper+e", function()
     agate.layout("toggle")
 end) -- swap split orientation
 agate.bind("hyper+a", function()
-    agate.layout("float")
-end) -- swap split orientation
+    agate.toggle_float()
+end) -- float/unfloat the focused window
 agate.bind("hyper+s", function()
     agate.layout("accordion")
 end) -- vertical stack (bottom peeks)
