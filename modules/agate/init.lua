@@ -173,6 +173,7 @@ agate.rule({ app = "^Obsidian$", space = "notes" })
 agate.rule({ app = "^Things$", space = "notes" })
 agate.rule({ app = "^Linear$", space = "notes" })
 agate.rule({ app = "^Mail$", space = "notes" })
+agate.rule({ app = "^(Microsoft )?Outlook$", space = "notes" })
 agate.rule({ app = "^Microsoft Teams$", space = "comms", follow = false }) -- Chat
 agate.rule({ title = "^Calendar | Microsoft Teams$", space = "notes" }) -- Meeting
 
