@@ -146,6 +146,8 @@
         settings = {
           # Zen-specific preferences
           "zen.glance.activation-method" = "shift";
+          # TODO: drop with Zen 1.26b, which removes the stand-in (zen-browser/desktop#16915)
+          "zen.widget.macos.activation-stand-in" = false;
           "zen.theme.gradient.show-custom-colors" = true;
           "zen.welcome-screen.seen" = true;
           "zen.theme.accent-color" = "#cba6f7";
