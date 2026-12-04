@@ -162,10 +162,10 @@ end
 -- name, and agate resolves the name (and its monitor) each time a window appears,
 -- so a rule automatically follows the dynamic music/comms remapping below without
 -- being re-registered.
-agate.rule({ app = "^[Zz]en$", space = "web" })
-agate.rule({ app = "^[Zz]en$", title = "Little Zen$", floating = true })
+agate.rule({ app = "^[Zz]en( Browser.*)?$", space = "web" })
+agate.rule({ app = "^[Zz]en( Browser.*)?$", title = "Little Zen$", floating = true })
 -- Zen keeps a titleless 1x1 all-spaces window that agate's startup scan tiles into every space.
-agate.rule({ app = "^[Zz]en$", title = "^$", floating = true })
+agate.rule({ app = "^[Zz]en( Browser.*)?$", title = "^$", floating = true })
 agate.rule({ app = "^Moonlight$", space = "web" })
 agate.rule({ app = "^kitty$", space = "term" })
 agate.rule({ app = "^Rex$", space = "term" })
