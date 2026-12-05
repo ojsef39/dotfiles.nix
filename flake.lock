@@ -1014,11 +1014,11 @@
     "smart-splits-backend-kitty": {
       "flake": false,
       "locked": {
-        "lastModified": 1795820734,
-        "narHash": "sha256-T7WDp6MVnhgi2f/D7pjVhLBIoIsvRRz5T2BriowlRyE=",
+        "lastModified": 1796425491,
+        "narHash": "sha256-N+C98O/0C+CYzSesI+X4/R3RnqYqNm7JggHXDgERbO0=",
         "owner": "smart-splits-nvim",
         "repo": "backend-kitty",
-        "rev": "9982392a89f0e5416a5776a6f33a8581ba5b9e69",
+        "rev": "163ad6d0ad92716935239bd153f2f4211e811f43",
         "type": "github"
       },
       "original": {
