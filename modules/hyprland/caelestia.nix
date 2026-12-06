@@ -64,7 +64,8 @@
           };
           apps.terminal = ["kitty"];
         };
-        paths.wallpaperDir = "${inputs.catppuccin-wallpapers}";      };
+        paths.wallpaperDir = "${inputs.catppuccin-wallpapers}";
+      };
     };
 
     # The colour scheme is CLI state (~/.local/state/caelestia/scheme.json), not shell.json.

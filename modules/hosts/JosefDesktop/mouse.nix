@@ -23,24 +23,25 @@
               cid = 195; # 0xc3, gesture button
               action = {
                 type = "Gestures";
-                gestures = map (g: {
-                  inherit (g) direction;
-                  mode = "OnRelease";
-                  threshold = 100;
-                  action = {
-                    type = "Keypress";
-                    keys = (pkgs.formats.libconfig {}).lib.mkArray ["KEY_LEFTCTRL" "KEY_LEFTALT" "KEY_LEFTMETA" g.key];
-                  };
-                }) [
-                  {
-                    direction = "Left";
-                    key = "KEY_N";
-                  }
-                  {
-                    direction = "Right";
-                    key = "KEY_P";
-                  }
-                ];
+                gestures =
+                  map (g: {
+                    inherit (g) direction;
+                    mode = "OnRelease";
+                    threshold = 100;
+                    action = {
+                      type = "Keypress";
+                      keys = (pkgs.formats.libconfig {}).lib.mkArray ["KEY_LEFTCTRL" "KEY_LEFTALT" "KEY_LEFTMETA" g.key];
+                    };
+                  }) [
+                    {
+                      direction = "Left";
+                      key = "KEY_N";
+                    }
+                    {
+                      direction = "Right";
+                      key = "KEY_P";
+                    }
+                  ];
               };
             }
           ];

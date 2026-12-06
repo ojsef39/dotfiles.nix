@@ -71,43 +71,45 @@
       settings = cfg.claude.settings;
     };
 
-    # statusline.sh needs jq; macOS ships one in /usr/bin, NixOS doesn't.
-    home.packages = [pkgs.jq];
-    home.file.".claude/statusline.sh" = {
-      source = ./statusline.sh;
-      executable = true;
-    };
+    home = {
+      # statusline.sh needs jq; macOS ships one in /usr/bin, NixOS doesn't.
+      packages = [pkgs.jq];
+      file.".claude/statusline.sh" = {
+        source = ./statusline.sh;
+        executable = true;
+      };
 
-    home.activation.claudeGlobalConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
-      for file in ${lib.escapeShellArgs cfg.claude.globalConfigFiles}; do
-        lock="$file.lock"
-        if [[ -v DRY_RUN ]]; then
-          verboseEcho "claudeGlobalConfig: would merge globalConfig into $file"
-          continue
-        fi
-        # Same lock dir Claude Code takes via proper-lockfile when saving this file.
-        tries=0
-        until mkdir "$lock" 2>/dev/null; do
-          tries=$((tries + 1))
-          if [ "$tries" -ge 50 ]; then
-            warnEcho "claudeGlobalConfig: $lock held for 5s, skipping"
-            break
+      activation.claudeGlobalConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        for file in ${lib.escapeShellArgs cfg.claude.globalConfigFiles}; do
+          lock="$file.lock"
+          if [[ -v DRY_RUN ]]; then
+            verboseEcho "claudeGlobalConfig: would merge globalConfig into $file"
+            continue
           fi
-          sleep 0.1
-        done
-        if [ "$tries" -lt 50 ]; then
-          (
-            tmp=$(mktemp "$file.XXXXXX")
-            trap 'rm -f "$tmp"; rmdir "$lock"' EXIT
-            [ -s "$file" ] || echo '{}' > "$file"
-            if ! ${pkgs.jq}/bin/jq --argjson cfg ${lib.escapeShellArg (builtins.toJSON globalConfig)} '. * $cfg' "$file" > "$tmp"; then
-              warnEcho "claudeGlobalConfig: $file is not valid JSON, skipping"
-            elif ! ${pkgs.diffutils}/bin/cmp -s "$tmp" "$file"; then
-              mv "$tmp" "$file"
+          # Same lock dir Claude Code takes via proper-lockfile when saving this file.
+          tries=0
+          until mkdir "$lock" 2>/dev/null; do
+            tries=$((tries + 1))
+            if [ "$tries" -ge 50 ]; then
+              warnEcho "claudeGlobalConfig: $lock held for 5s, skipping"
+              break
             fi
-          )
-        fi
-      done
-    '';
+            sleep 0.1
+          done
+          if [ "$tries" -lt 50 ]; then
+            (
+              tmp=$(mktemp "$file.XXXXXX")
+              trap 'rm -f "$tmp"; rmdir "$lock"' EXIT
+              [ -s "$file" ] || echo '{}' > "$file"
+              if ! ${pkgs.jq}/bin/jq --argjson cfg ${lib.escapeShellArg (builtins.toJSON globalConfig)} '. * $cfg' "$file" > "$tmp"; then
+                warnEcho "claudeGlobalConfig: $file is not valid JSON, skipping"
+              elif ! ${pkgs.diffutils}/bin/cmp -s "$tmp" "$file"; then
+                mv "$tmp" "$file"
+              fi
+            )
+          fi
+        done
+      '';
+    };
   };
 }
