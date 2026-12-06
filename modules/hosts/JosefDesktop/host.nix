@@ -19,11 +19,8 @@
     powerManagement.enable = true;
 
     security.rtkit.enable = true;
-    #FIX: is this correct to disable sleeping etc??
-    # labels: os:nix
+    # No swap to hibernate to; suspend is driven by caelestia's idle timeouts.
     systemd.targets = {
-      sleep.enable = false;
-      suspend.enable = false;
       hibernate.enable = false;
       hybrid-sleep.enable = false;
     };

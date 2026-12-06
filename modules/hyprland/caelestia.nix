@@ -15,7 +15,26 @@
         };
         menu.layout = "modern";
         general = {
-          idle.timeouts = [];
+          # Mac: screensaver/lock 3m, display off 20m; suspend later than the Mac on purpose.
+          idle = {
+            lockBeforeSleep = true;
+            inhibitWhenAudio = true;
+            timeouts = [
+              {
+                timeout = 180;
+                idleAction = "lock";
+              }
+              {
+                timeout = 1200;
+                idleAction = "dpms off";
+                returnAction = "dpms on";
+              }
+              {
+                timeout = 1800;
+                idleAction = ["suspend"];
+              }
+            ];
+          };
           apps.terminal = ["kitty"];
         };
         paths.wallpaperDir = "${inputs.catppuccin-wallpapers}";
