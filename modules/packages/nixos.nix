@@ -4,11 +4,18 @@
     vars,
     ...
   }: {
-    environment.systemPackages = with pkgs; [
-      net-tools
-      usbutils
-      pciutils
-    ];
+    environment = {
+      systemPackages = with pkgs; [
+        net-tools
+        usbutils
+        pciutils
+      ];
+      # 1Password only talks to browsers it knows; Zen's binary is named `zen`.
+      etc."1password/custom_allowed_browsers" = {
+        text = "zen\n";
+        mode = "0755";
+      };
+    };
 
     # The desktop app only accepts CLI connections from the setgid `op` wrapper.
     programs = {

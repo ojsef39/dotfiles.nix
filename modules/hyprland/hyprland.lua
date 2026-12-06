@@ -250,7 +250,7 @@ hl.bind(hyper .. " + D", hl.dsp.workspace.toggle_special(""))
 -- would arrive as a control character (Cmd+Z → Ctrl+Z suspends the shell job).
 local terminals = { kitty = true }
 local terminal_keys = {
-    C = { mods = "CTRL + SHIFT", key = "C" },
+    C = { mods = "SUPER", key = "C" },
     V = { mods = "CTRL + SHIFT", key = "V" },
     T = { mods = "CTRL + SHIFT", key = "T" },
     W = { mods = "CTRL + SHIFT", key = "W" },

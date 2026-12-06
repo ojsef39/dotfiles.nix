@@ -14,6 +14,8 @@
           showWifi = false;
         };
         menu.layout = "modern";
+        lock.hideNotifs = true;
+        sidebar.showOnHover = true;
         general = {
           # Mac: screensaver/lock 3m, display off 20m; suspend later than the Mac on purpose.
           idle = {

@@ -48,7 +48,11 @@
         keyboards.default = {
           ids = ["*"];
           settings = {
-            main.capslock = "layer(hyper)";
+            main = {
+              capslock = "layer(hyper)";
+              "102nd" = "grave"; # Map the physical ISO key to ^
+              grave = "102nd"; # Map the physical top-left key to <
+            };
             "hyper:C-A-M" = {};
           };
         };

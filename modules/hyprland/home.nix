@@ -27,6 +27,9 @@
 
     home.packages = [rose-pine-hyprcursor];
 
+    # hyprland.lua forwards Cmd+C to kitty as super+c; without a kitty selection it reaches the app (Claude Code's own selection).
+    programs.kitty.keybindings."super+c" = "copy_or_noop";
+
     wayland.windowManager.hyprland = {
       enable = true;
       # Hyprland ≥ 0.57 only reads hyprland.lua.
