@@ -26,6 +26,7 @@
                 gestures = map (g: {
                   inherit (g) direction;
                   mode = "OnThreshold";
+                  threshold = 100;
                   action = {
                     type = "Keypress";
                     keys = (pkgs.formats.libconfig {}).lib.mkArray ["KEY_LEFTCTRL" "KEY_LEFTALT" "KEY_LEFTMETA" g.key];
