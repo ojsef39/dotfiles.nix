@@ -6,6 +6,7 @@
         {
           name = "MX Master 3S";
           # TODO: enable hires once hid-logitech-dj supports the Bolt receiver (046d:c548, merged then reverted in 7.3); hid-generic counts each hi-res tick as a notch
+          # Issue URL: https://github.com/ojsef39/dotfiles.nix/issues/2841
           # labels: os:nix
           hiresscroll = {
             hires = false;
