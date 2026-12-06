@@ -201,6 +201,8 @@ hl.bind(hyper_shift .. " + G", hl.dsp.window.move({ out_of_group = true }))
 -- Resize the focused tile (hyper+minus / hyper+plus).
 hl.bind(hyper .. " + minus", hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true })
 hl.bind(hyper .. " + plus", hl.dsp.window.resize({ x = 50, y = 0, relative = true }), { repeating = true })
+hl.bind(hyper_shift .. " + minus", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
+hl.bind(hyper_shift .. " + plus", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true })
 
 -- ── Per-monitor workspaces (agate's spaces are per-monitor) ─────────────────
 -- Hyprland workspaces are global, so each monitor gets its own block of ten:
@@ -277,7 +279,8 @@ for _, key in ipairs({ "C", "V", "X", "Z", "A", "S", "F", "T", "W", "N", "R", "L
 end
 hl.bind(cmd_shift .. " + Z", send_cmd("Z", true)) -- redo
 hl.bind(cmd_shift .. " + T", send_cmd("T", true)) -- reopen closed tab
-hl.bind(cmd_shift .. " + L", send_cmd("L", true)) -- Zen: Little Zen
+-- Little Zen from anywhere: Zen gets the shortcut even when another window has focus.
+hl.bind(cmd_shift .. " + L", hl.dsp.send_shortcut({ mods = "CTRL + SHIFT", key = "L", window = "class:^zen-beta$" }))
 -- Wayland apps can't grab global keys, so 1Password's own shortcut never fires.
 hl.bind(cmd_shift .. " + P", hl.dsp.exec_cmd("1password --quick-access"))
 
@@ -319,6 +322,8 @@ hl.window_rule({ name = "float-pavucontrol", match = { class = "^(pavucontrol)$"
 hl.window_rule({ name = "float-nm", match = { class = "^(nm-connection-editor)$" }, float = true })
 hl.window_rule({ name = "float-open", match = { title = "^(Open File)$" }, float = true })
 hl.window_rule({ name = "float-save", match = { title = "^(Save File)$" }, float = true })
+-- Zen sets the page title later, so match the title it opens with.
+hl.window_rule({ name = "float-little-zen", match = { initial_title = "^Little Zen$" }, float = true, size = "monitor_w*0.6 monitor_h*0.75", center = true })
 
 -- App → workspace, same as agate.rule() + name_spaces(). `silent` = agate's
 -- follow = false. The primary spaces always live on the main monitor:
@@ -330,7 +335,12 @@ local fixed_spaces = {
     { "stream", "(?i)^(com\\.moonlight_stream\\.)?moonlight$", "4" },
 }
 for _, r in ipairs(fixed_spaces) do
-    hl.window_rule({ name = "space-" .. r[1], match = { class = r[2] }, workspace = r[3] })
+    -- Little Zen opens on the current workspace, like agate.
+    hl.window_rule({
+        name = "space-" .. r[1],
+        match = { class = r[2], initial_title = "negative:^Little Zen$" },
+        workspace = r[3],
+    })
 end
 
 -- Side apps move with the display layout. Docked (left screen attached), they
