@@ -10,6 +10,12 @@
       i2c.enable = true;
     };
     users.users.${vars.user.name}.extraGroups = ["i2c"];
+    # Caelestia has no Bluetooth agent; without one, pairings are never bonded and drop on reconnect.
+    home-manager.users.${vars.user.name} = {
+      services.blueman-applet.enable = true;
+      # Agent only: Caelestia already has a Bluetooth icon and menu.
+      dconf.settings."org/blueman/general".plugin-list = ["!StatusIcon" "!StatusNotifierItem"];
+    };
 
     # Bootloader (UEFI — systemd-boot)
     boot = {
@@ -37,6 +43,7 @@
     };
 
     services = {
+      blueman.enable = true;
       logind.settings = {
         Login = {
           IdleAction = "ignore";
