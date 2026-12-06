@@ -57,6 +57,10 @@
         pulse.enable = true;
       };
       printing.enable = true;
+      # Keyboard and mouse share the Bolt receiver; any mouse nudge woke the PC right after suspending.
+      udev.extraRules = ''
+        ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c548", ATTR{power/wakeup}="disabled"
+      '';
     };
 
     system.stateVersion = "26.11"; # fresh bare-metal install
