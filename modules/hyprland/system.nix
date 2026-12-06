@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.josef-nd1-gpu0 = {
+  flake.modules.nixos.JosefDesktop = {
     config,
     lib,
     pkgs,
@@ -19,32 +19,41 @@
       };
     };
 
+    catppuccin = {
+      enable = true;
+      autoEnable = false;
+      flavor = "macchiato";
+      sddm.enable = true;
+    };
+
     services = {
       desktopManager.plasma6.enable = false;
-      displayManager.sddm.enable = false;
-      greetd = {
-        enable = true;
-        settings = {
-          initial_session = {
-            command = "${pkgs.hyprland}/bin/Hyprland";
-            user = vars.user.name;
-          };
-          default_session = {
-            command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd Hyprland";
-            user = "greeter";
-          };
+      displayManager = {
+        sddm = {
+          enable = true;
+          wayland.enable = true;
+          package = pkgs.kdePackages.sddm;
         };
+        # Disk is LUKS-encrypted; caelestia locks on idle and before suspend.
+        autoLogin = {
+          enable = true;
+          user = vars.user.name;
+        };
+        defaultSession = "hyprland";
       };
 
-      # Kernel-level remapping for the Mac keyboard `<` and `^` swap issue
-      # Moonlight sends standard PC evdev scancodes, but physically from Mac's layout.
+      # Held Caps Lock = ctrl+alt+super, the same hyper key agate gives on macOS.
       keyd = {
         enable = true;
         keyboards.default = {
-          ids = ["*"]; # Apply to all virtual/physical keyboards
-          settings.main = {
-            "102nd" = "grave"; # Map the physical ISO key to ^
-            "grave" = "102nd"; # Map the physical top-left key to <
+          ids = ["*"];
+          settings = {
+            main = {
+              capslock = "layer(hyper)";
+              "102nd" = "grave"; # Map the physical ISO key to ^
+              grave = "102nd"; # Map the physical top-left key to <
+            };
+            "hyper:C-A-M" = {};
           };
         };
       };

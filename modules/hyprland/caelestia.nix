@@ -1,46 +1,76 @@
 {
-  flake.modules.homeManager.josef-nd1-gpu0 = {inputs, ...}: {
+  flake.modules.homeManager.JosefDesktop = {
+    config,
+    inputs,
+    lib,
+    ...
+  }: {
     programs.caelestia = {
       enable = true;
       systemd.enable = false; # Started from hyprland directly
       cli = {
         enable = true;
-        settings.theme.enableGtk = false;
+        # Only the shell takes the scheme; the apps have their own Catppuccin config.
+        settings.theme = lib.genAttrs [
+          "enableBtop"
+          "enableCava"
+          "enableChromium"
+          "enableDiscord"
+          "enableFuzzel"
+          "enableGtk"
+          "enableHtop"
+          "enableHypr"
+          "enableNvtop"
+          "enablePandora"
+          "enableQt"
+          "enableSpicetify"
+          "enableTerm"
+          "enableWarp"
+          "enableZed"
+        ] (_: false);
       };
       settings = {
-        bar.status = {
-          showBattery = false;
-          showMicrophone = true;
-          showWifi = false;
+        bar.statusIcons = map (id: {
+          inherit id;
+          enabled = true;
+        }) ["lockStatus" "microphone" "network" "bluetooth"];
+        lock.hideNotifs = true;
+        # Hibernate is disabled (no swap), so its session button suspends instead.
+        session = {
+          commands.hibernate = ["suspend"];
+          icons.hibernate = "bedtime";
         };
-        menu.layout = "modern";
+        sidebar.showOnHover = true;
         general = {
-          idle.timeouts = [];
+          # Mac: screensaver/lock 3m, display off 20m; suspend later than the Mac on purpose.
+          idle = {
+            lockBeforeSleep = true;
+            inhibitWhenAudio = true;
+            timeouts = [
+              {
+                timeout = 180;
+                idleAction = "lock";
+              }
+              {
+                timeout = 1200;
+                idleAction = "dpms off";
+                returnAction = "dpms on";
+              }
+              {
+                timeout = 1800;
+                idleAction = ["suspend"];
+              }
+            ];
+          };
           apps.terminal = ["kitty"];
         };
         paths.wallpaperDir = "${inputs.catppuccin-wallpapers}";
-        theme = {
-          preset = "custom";
-          fonts = {
-            default = "Maple Mono NF";
-            icon = "Material Symbols Rounded";
-          };
-          colors = {
-            background = "#24273A"; # base
-            backgroundAlt = "#363A4F"; # surface0
-            foreground = "#CAD3F5"; # text
-            foregroundAlt = "#A5ADCB"; # subtext0
-            primary = "#8AADF4"; # blue
-            primaryAlt = "#B7BDF8"; # lavender
-            secondary = "#C6A0F6"; # mauve
-            error = "#ED8796"; # red
-            success = "#A6DA95"; # green
-            warning = "#EED49F"; # yellow
-          };
-          rounding = 10;
-          blur = true;
-        };
       };
     };
+
+    # The colour scheme is CLI state (~/.local/state/caelestia/scheme.json), not shell.json.
+    home.activation.caelestiaScheme = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      run ${config.programs.caelestia.cli.package}/bin/caelestia scheme set -n catppuccin -f macchiato -m dark
+    '';
   };
 }

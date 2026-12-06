@@ -53,7 +53,7 @@ of that machine. It needs no edits when a feature is added. `modules/core/` hold
 | `homeManager.darwin` / `homeManager.nixos`                                      | platform-specific home config                         | ✅       |
 | `generic.personal` / `darwin.personal` / `homeManager.personal`                 | ojsef39's machines only                               | ❌       |
 | `nixos.nvidia`, …                                                               | opt-in capability, imported by the hosts that want it | ❌       |
-| `darwin.JosefsMacBookPro`, `nixos.josef-nd1-gpu0`, `homeManager.josef-nd1-gpu0` | one machine only                                      | ❌       |
+| `darwin.JosefsMacBookPro`, `nixos.JosefDesktop`, `homeManager.JosefDesktop`     | one machine only                                      | ❌       |
 
 Configurations are named after the machine's hostname (which is pinned
 declaratively in the host file), so `nh` resolves the right one without an
@@ -64,7 +64,7 @@ Because a feature file declares its own audience, the files belonging to one
 machine are spread across feature directories by design. To find them:
 
 ```console
-just where josef-nd1-gpu0     # every file contributing to that aggregate
+just where JosefDesktop     # every file contributing to that aggregate
 just aggregates               # every published aggregate name
 ```
 
@@ -80,7 +80,7 @@ Variants within one capability are options rather than separate modules, so the
 host reads as an inventory of what the machine is:
 
 ```nix
-# modules/hosts/josef-nd1-gpu0/default.nix
+# modules/hosts/JosefDesktop/default.nix
 modules = [
   m.nixos.base
   m.generic.personal
@@ -89,7 +89,7 @@ modules = [
   m.nixos.nvidia
   {gpuType.rtx5080 = true;}
 
-  m.nixos.josef-nd1-gpu0
+  m.nixos.JosefDesktop
 ];
 ```
 
@@ -106,7 +106,7 @@ whether it applies automatically or has to be opted into. Directories say what a
 module is about and nothing else.
 
 Keeping that in one place matters because it changes over time. If `steam.nix`
-moves from `nixos.josef-nd1-gpu0` into some later `nixos.gaming` bundle, only the
+moves from `nixos.JosefDesktop` into some later `nixos.gaming` bundle, only the
 aggregate name changes; the file stays in `modules/steam.nix` where you would
 look for it. A folder such as `opt-in/` would have to be reorganised on every
 re-bundling, and would quietly go stale when it wasn't.

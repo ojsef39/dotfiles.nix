@@ -1,10 +1,9 @@
 {
-  flake.modules.nixos.josef-nd1-gpu0 =
-    # TODO: missing packages for josef-nd1-gpu0
+  flake.modules.nixos.JosefDesktop =
+    # TODO: missing packages for JosefDesktop
     # Issue URL: https://github.com/ojsef39/dotfiles.nix/issues/507
     # - BeamMP
     # - audiorelay
-    # - virtualhere
     # labels: os:nix
     {pkgs, ...}: {
       services.flatpak = {

@@ -10,8 +10,12 @@
       coderabbit-cli
       ;
   in {
-    environment.systemPackages = [
-      (pkgs.callPackage ../../packages/coderabbit {inherit coderabbit-cli;})
+    environment.systemPackages = with pkgs; [
+      (callPackage ../../packages/coderabbit {inherit coderabbit-cli;})
+      expect
+      graphviz
+      iperf3
+      talosctl
     ];
   };
 }

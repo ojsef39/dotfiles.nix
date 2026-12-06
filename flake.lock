@@ -985,7 +985,6 @@
         "sofka": "sofka",
         "sofka-plugins": "sofka-plugins",
         "spicetify-nix": "spicetify-nix",
-        "virtualhere": "virtualhere",
         "zen-browser": "zen-browser"
       }
     },
@@ -1212,26 +1211,6 @@
       "original": {
         "owner": "numtide",
         "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "virtualhere": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795815019,
-        "narHash": "sha256-Fy+WThddXvDIiZKH6QWJIHmyAJ4xFb8bzUCma+NMTCA=",
-        "owner": "BatteredBunny",
-        "repo": "virtualhere-nixos",
-        "rev": "52b45248de703726bcb8f48a98fa111a388a87e5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "BatteredBunny",
-        "repo": "virtualhere-nixos",
         "type": "github"
       }
     },

@@ -16,3 +16,4 @@
 
 - [1Password: multi-line secrets](./runbooks/1password-multiline-secrets.md)
 - [Zen: spaces sync deletes spaces pruned by nix](./runbooks/zen-spaces-sync.md)
+- [logiops: MX Master 3S on a Bolt receiver](./runbooks/logiops-mx-master-bolt.md)

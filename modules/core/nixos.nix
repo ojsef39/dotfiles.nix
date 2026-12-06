@@ -10,9 +10,9 @@ in {
     m.generic.base
     inputs.determinate.nixosModules.default
     inputs.nix-flatpak.nixosModules.nix-flatpak
-    {nixpkgs.overlays = [inputs.virtualhere.overlays.default];}
     inputs.home-manager.nixosModules.home-manager
     inputs.nixkit.nixosModules.default
+    inputs.catppuccin.nixosModules.catppuccin
     (
       {vars, ...}: {
         home-manager = {
