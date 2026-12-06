@@ -17,7 +17,7 @@
             divert = false;
             invert = true;
           };
-          # Gesture button + left/right: hyper+P/N (previous/next workspace on this monitor).
+          # Gesture button + left/right: hyper+N/P (next/previous workspace on this monitor), natural direction like macOS.
           buttons = [
             {
               cid = 195; # 0xc3, gesture button
@@ -34,11 +34,11 @@
                 }) [
                   {
                     direction = "Left";
-                    key = "KEY_P";
+                    key = "KEY_N";
                   }
                   {
                     direction = "Right";
-                    key = "KEY_N";
+                    key = "KEY_P";
                   }
                 ];
               };

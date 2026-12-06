@@ -28,8 +28,8 @@ double pairing is a likely cause.
 
 ## Gesture button
 
-The gesture button is CID `0xc3`. It sends hyper+P/N on left/right swipes (Hyprland:
-previous/next workspace on the current monitor). It uses `mode = "OnRelease"`: with
+The gesture button is CID `0xc3`. It sends hyper+N/P on left/right swipes, natural direction like macOS (Hyprland:
+next/previous workspace on the current monitor). It uses `mode = "OnRelease"`: with
 `OnThreshold`, gestures sometimes fired twice and kept doing so until a swipe on the
 other axis.
 
