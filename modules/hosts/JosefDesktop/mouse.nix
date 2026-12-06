@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.JosefDesktop = {
+  flake.modules.nixos.JosefDesktop = {pkgs, ...}: {
     services.logiops = {
       enable = true;
       config.devices = [
@@ -17,6 +17,32 @@
             divert = false;
             invert = true;
           };
+          # Gesture button + left/right: hyper+P/N (previous/next workspace on this monitor).
+          buttons = [
+            {
+              cid = 195; # 0xc3, gesture button
+              action = {
+                type = "Gestures";
+                gestures = map (g: {
+                  inherit (g) direction;
+                  mode = "OnThreshold";
+                  action = {
+                    type = "Keypress";
+                    keys = (pkgs.formats.libconfig {}).lib.mkArray ["KEY_LEFTCTRL" "KEY_LEFTALT" "KEY_LEFTMETA" g.key];
+                  };
+                }) [
+                  {
+                    direction = "Left";
+                    key = "KEY_P";
+                  }
+                  {
+                    direction = "Right";
+                    key = "KEY_N";
+                  }
+                ];
+              };
+            }
+          ];
         }
       ];
     };

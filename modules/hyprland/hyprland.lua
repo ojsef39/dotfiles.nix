@@ -242,8 +242,6 @@ hl.bind(cmd .. " + space", hl.dsp.exec_cmd("caelestia shell drawers toggle launc
 hl.bind(cmd_shift .. " + 1", hl.dsp.exec_cmd("grim - | wl-copy"))
 hl.bind(cmd_shift .. " + 2", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
 hl.bind(cmd_shift .. " + E", hl.dsp.exit())
-hl.bind(cmd .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(cmd .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(cmd .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(cmd .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind(hyper .. " + D", hl.dsp.workspace.toggle_special(""))
