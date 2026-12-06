@@ -45,10 +45,6 @@
 
       # Homebrew formulae (CLI tools)
       brews = [
-        "Graphviz"
-        "expect"
-        "iperf3"
-        "talosctl"
         # "docx2pdf" #NOTE: Needs tap
       ];
 
