@@ -4,9 +4,7 @@
     inputs,
     lib,
     ...
-  }: let
-    uiFont = "Maple Mono NF";
-  in {
+  }: {
     programs.caelestia = {
       enable = true;
       systemd.enable = false; # Started from hyprland directly
@@ -61,9 +59,7 @@
           };
           apps.terminal = ["kitty"];
         };
-        paths.wallpaperDir = "${inputs.catppuccin-wallpapers}";
-        appearance.font = lib.genAttrs ["headline" "title" "body" "label" "mono"] (_: {family = uiFont;});
-      };
+        paths.wallpaperDir = "${inputs.catppuccin-wallpapers}";      };
     };
 
     # The colour scheme is CLI state (~/.local/state/caelestia/scheme.json), not shell.json.
