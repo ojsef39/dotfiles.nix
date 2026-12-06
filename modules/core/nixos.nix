@@ -12,6 +12,7 @@ in {
     inputs.nix-flatpak.nixosModules.nix-flatpak
     inputs.home-manager.nixosModules.home-manager
     inputs.nixkit.nixosModules.default
+    inputs.catppuccin.nixosModules.catppuccin
     (
       {vars, ...}: {
         home-manager = {

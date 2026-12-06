@@ -19,21 +19,27 @@
       };
     };
 
+    catppuccin = {
+      enable = true;
+      autoEnable = false;
+      flavor = "macchiato";
+      sddm.enable = true;
+    };
+
     services = {
       desktopManager.plasma6.enable = false;
-      displayManager.sddm.enable = false;
-      greetd = {
-        enable = true;
-        settings = {
-          initial_session = {
-            command = "${pkgs.hyprland}/bin/start-hyprland";
-            user = vars.user.name;
-          };
-          default_session = {
-            command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd start-hyprland";
-            user = "greeter";
-          };
+      displayManager = {
+        sddm = {
+          enable = true;
+          wayland.enable = true;
+          package = pkgs.kdePackages.sddm;
         };
+        # Disk is LUKS-encrypted; caelestia locks on idle and before suspend.
+        autoLogin = {
+          enable = true;
+          user = vars.user.name;
+        };
+        defaultSession = "hyprland";
       };
 
       # Held Caps Lock = ctrl+alt+super, the same hyper key agate gives on macOS.

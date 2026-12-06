@@ -234,16 +234,49 @@ end
 -- ── Binds: Cmd-style app shortcuts (Super = Cmd) ────────────────────────────
 -- Keep clear of kitty's cmd+0-9, cmd+d, cmd+shift+d and cmd+left/right.
 hl.bind(cmd .. " + Q", hl.dsp.window.close())
+hl.bind("CTRL + SUPER + Q", hl.dsp.exec_cmd("caelestia shell lock lock"))
 hl.bind(cmd .. " + Return", hl.dsp.exec_cmd("kitty"))
 hl.bind(cmd .. " + space", hl.dsp.exec_cmd("caelestia shell drawers toggle launcher"))
-hl.bind(cmd_shift .. " + 3", hl.dsp.exec_cmd("grim - | wl-copy"))
-hl.bind(cmd_shift .. " + 4", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
+hl.bind(cmd_shift .. " + 1", hl.dsp.exec_cmd("grim - | wl-copy"))
+hl.bind(cmd_shift .. " + 2", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
 hl.bind(cmd_shift .. " + E", hl.dsp.exit())
 hl.bind(cmd .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(cmd .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(cmd .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(cmd .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind(hyper .. " + D", hl.dsp.workspace.toggle_special(""))
+
+-- Cmd+key → Ctrl+key in apps. Terminals only get the keys below: anything else
+-- would arrive as a control character (Cmd+Z → Ctrl+Z suspends the shell job).
+local terminals = { kitty = true }
+local terminal_keys = {
+    C = { mods = "CTRL + SHIFT", key = "C" },
+    V = { mods = "CTRL + SHIFT", key = "V" },
+    T = { mods = "CTRL + SHIFT", key = "T" },
+    W = { mods = "CTRL + SHIFT", key = "W" },
+    N = { mods = "CTRL + SHIFT", key = "N" },
+}
+local function send_cmd(key, shift)
+    return function()
+        local w = hl.get_active_window()
+        if not w then
+            return
+        end
+        if terminals[w.class] then
+            local t = not shift and terminal_keys[key]
+            if t then
+                hl.dispatch(hl.dsp.send_shortcut(t))
+            end
+            return
+        end
+        hl.dispatch(hl.dsp.send_shortcut({ mods = shift and "CTRL + SHIFT" or "CTRL", key = key }))
+    end
+end
+for _, key in ipairs({ "C", "V", "X", "Z", "A", "S", "F", "T", "W", "N", "R", "L" }) do
+    hl.bind(cmd .. " + " .. key, send_cmd(key, false))
+end
+hl.bind(cmd_shift .. " + Z", send_cmd("Z", true)) -- redo
+hl.bind(cmd_shift .. " + T", send_cmd("T", true)) -- reopen closed tab
 
 -- ── Window rules ────────────────────────────────────────────────────────────
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
