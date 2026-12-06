@@ -29,8 +29,9 @@ double pairing is a likely cause.
 ## Gesture button
 
 The gesture button is CID `0xc3`. It sends hyper+P/N on left/right swipes (Hyprland:
-previous/next workspace on the current monitor). `threshold = 100` keeps fast swipes from
-firing twice.
+previous/next workspace on the current monitor). It uses `mode = "OnRelease"`: with
+`OnThreshold`, gestures sometimes fired twice and kept doing so until a swipe on the
+other axis.
 
 The libconfig generator (`pkgs.formats.libconfig`) needs:
 

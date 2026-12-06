@@ -25,7 +25,7 @@
                 type = "Gestures";
                 gestures = map (g: {
                   inherit (g) direction;
-                  mode = "OnThreshold";
+                  mode = "OnRelease";
                   threshold = 100;
                   action = {
                     type = "Keypress";

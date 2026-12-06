@@ -1,5 +1,16 @@
 {
-  flake.modules.nixos.JosefDesktop = {pkgs, ...}: {
+  flake.modules.nixos.JosefDesktop = {
+    pkgs,
+    vars,
+    ...
+  }: {
+    hardware = {
+      bluetooth.enable = true;
+      # DDC/CI over i2c, so Caelestia's brightness slider (ddcutil) can dim the monitors.
+      i2c.enable = true;
+    };
+    users.users.${vars.user.name}.extraGroups = ["i2c"];
+
     # Bootloader (UEFI — systemd-boot)
     boot = {
       loader = {
