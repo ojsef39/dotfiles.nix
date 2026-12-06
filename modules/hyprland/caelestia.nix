@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.josef-nd1-gpu0 = {inputs, ...}: {
+  flake.modules.homeManager.JosefDesktop = {inputs, ...}: {
     programs.caelestia = {
       enable = true;
       systemd.enable = false; # Started from hyprland directly

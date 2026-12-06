@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.josef-nd1-gpu0 = {
+  flake.modules.nixos.JosefDesktop = {
     config,
     pkgs,
     vars,
@@ -56,7 +56,7 @@
           port = 48100;
           # auto-probing hangs on portalgrab (xdph has no RemoteDesktop portal)
           capture = "kms";
-          csrf_allowed_origins = "https://josef-nd1-gpu0:48101";
+          csrf_allowed_origins = "https://JosefDesktop:48101";
           external_ip = "dyn-v4-gw-hla1.hofer.network";
         };
 

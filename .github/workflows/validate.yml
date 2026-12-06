@@ -85,7 +85,7 @@ jobs:
             settings_path: "config.determinateNix.customSettings"
           - os: ubuntu-latest
             nix_cmd: "os"
-            nix_host: "josef-nd1-gpu0"
+            nix_host: "JosefDesktop"
             config_attr: "nixosConfigurations"
             settings_path: "config.nix.settings"
     steps:

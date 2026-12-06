@@ -26,7 +26,7 @@ This flake follows the [dendritic pattern](https://github.com/mightyiam/dendriti
     │   │   ├── dock.nix      # This machine's dock layout
     │   │   ├── homebrew.nix
     │   │   └── packages.nix
-    │   └── josef-nd1-gpu0/
+    │   └── JosefDesktop/
     │       ├── default.nix   # The nixosSystem call
     │       ├── host.nix      # Bootloader, filesystems
     │       ├── hardware.nix  # hardware-configuration
@@ -77,7 +77,7 @@ files belonging to one machine are spread across feature directories. To locate
 them:
 
 ```console
-$ just where josef-nd1-gpu0     # every file contributing to that aggregate
+$ just where JosefDesktop     # every file contributing to that aggregate
 $ just aggregates               # every published aggregate name
 ```
 

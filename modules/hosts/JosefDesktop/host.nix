@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.josef-nd1-gpu0 = {pkgs, ...}: {
+  flake.modules.nixos.JosefDesktop = {pkgs, ...}: {
     # Bootloader (UEFI — systemd-boot)
     boot = {
       loader = {
@@ -9,27 +9,25 @@
         };
       };
       kernelPackages = pkgs.linuxPackages_latest;
-      kernelParams = ["tsc=reliable" "clocksource=tsc"];
-    };
-
-    # Mount Games disk (removable)
-    fileSystems."/mnt/games" = {
-      device = "/dev/disk/by-uuid/05cdf8fa-54ca-4a38-9a91-34c7905ff8fc";
-      fsType = "ext4";
-      options = [
-        "nofail" # Don't fail boot if disk is missing
-        "x-systemd.device-timeout=5" # Only wait 5 seconds for disk
-      ];
     };
 
     networking = {
       networkmanager.enable = true;
       firewall.allowedUDPPorts = [9]; # WoL UDP port
-      interfaces.ens18.wakeOnLan.enable = true;
+      interfaces.eno1.wakeOnLan.enable = true;
     };
     powerManagement.enable = true;
 
     security.rtkit.enable = true;
+
+    # TEMPORARY: the installer created `jhofer`, the flake's user is `josefhofer`
+    # (shared with the Mac). Keeping `jhofer` declared stops the first switch from
+    # deleting it, so there's still a sudo-capable login while migrating.
+    # Remove once `josefhofer` has a password and the files are moved over.
+    users.users.jhofer = {
+      isNormalUser = true;
+      extraGroups = ["networkmanager" "wheel"];
+    };
 
     #FIX: is this correct to disable sleeping etc??
     # labels: os:nix
@@ -47,7 +45,6 @@
           IdleActionSec = 0;
         };
       };
-      qemuGuest.enable = true;
       pulseaudio.enable = false;
       pipewire = {
         enable = true;
@@ -57,6 +54,6 @@
       printing.enable = true;
     };
 
-    system.stateVersion = "25.11";
+    system.stateVersion = "26.11"; # fresh bare-metal install
   };
 }

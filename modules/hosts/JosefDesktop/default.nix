@@ -23,7 +23,7 @@
   inputs,
   ...
 }: let
-  name = "josef-nd1-gpu0";
+  name = "JosefDesktop";
   m = config.flake.modules;
 in {
   flake.nixosConfigurations.${name} = inputs.nixpkgs.lib.nixosSystem {

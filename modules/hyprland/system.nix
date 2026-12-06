@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.josef-nd1-gpu0 = {
+  flake.modules.nixos.JosefDesktop = {
     config,
     lib,
     pkgs,
@@ -26,25 +26,12 @@
         enable = true;
         settings = {
           initial_session = {
-            command = "${pkgs.hyprland}/bin/Hyprland";
+            command = "${pkgs.hyprland}/bin/start-hyprland";
             user = vars.user.name;
           };
           default_session = {
-            command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd Hyprland";
+            command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd start-hyprland";
             user = "greeter";
-          };
-        };
-      };
-
-      # Kernel-level remapping for the Mac keyboard `<` and `^` swap issue
-      # Moonlight sends standard PC evdev scancodes, but physically from Mac's layout.
-      keyd = {
-        enable = true;
-        keyboards.default = {
-          ids = ["*"]; # Apply to all virtual/physical keyboards
-          settings.main = {
-            "102nd" = "grave"; # Map the physical ISO key to ^
-            "grave" = "102nd"; # Map the physical top-left key to <
           };
         };
       };

@@ -18,7 +18,7 @@
           enable = true;
           extraPackages = [pkgs.nvidia-vaapi-driver];
         };
-        enableRedistributableFirmware = lib.mkDefault true; # needed for GPU Passthrough to work
+        enableRedistributableFirmware = lib.mkDefault true; # GPU firmware (+ AMD CPU microcode)
 
         nvidia = {
           modesetting.enable = true;
