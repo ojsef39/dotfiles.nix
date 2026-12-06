@@ -29,6 +29,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     input = {
         kb_layout = "de",
+        numlock_by_default = true,
         follow_mouse = 1,
         sensitivity = -0.5,
         scroll_factor = 1.0,
