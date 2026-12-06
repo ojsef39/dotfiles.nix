@@ -35,6 +35,11 @@
           enabled = true;
         }) ["lockStatus" "microphone" "network" "bluetooth"];
         lock.hideNotifs = true;
+        # Hibernate is disabled (no swap), so its session button suspends instead.
+        session = {
+          commands.hibernate = ["suspend"];
+          icons.hibernate = "bedtime";
+        };
         sidebar.showOnHover = true;
         general = {
           # Mac: screensaver/lock 3m, display off 20m; suspend later than the Mac on purpose.
