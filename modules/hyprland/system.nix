@@ -35,6 +35,18 @@
           };
         };
       };
+
+      # Held Caps Lock = ctrl+alt+super, the same hyper key agate gives on macOS.
+      keyd = {
+        enable = true;
+        keyboards.default = {
+          ids = ["*"];
+          settings = {
+            main.capslock = "layer(hyper)";
+            "hyper:C-A-M" = {};
+          };
+        };
+      };
     };
 
     environment = {

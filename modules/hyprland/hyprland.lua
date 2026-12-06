@@ -1,16 +1,18 @@
--- Hyprland config for JosefDesktop (Hyprland ≥ 0.57 is Lua-only).
+-- Hyprland config for JosefDesktop (Hyprland >= 0.57 is Lua-only).
 --
--- Laid out to mirror modules/agate/init.lua on the Mac so muscle memory carries
--- over: agate's `hyper` (ctrl+alt+cmd) is SUPER here and `hyper+shift` is
--- SUPER+SHIFT. When you change a bind in one, change it in the other.
+-- Mirrors the Mac: holding Caps Lock is hyper (ctrl+alt+super via keyd in
+-- system.nix, like agate's Caps Lock hyper key), so the window binds below match
+-- modules/agate/init.lua. Super plays Cmd for apps (kitty/Rex splits and tabs).
+-- When you change a bind here, change it in agate too.
 --
--- Loaded by home-manager (modules/hyprland/home.nix); plugins are loaded there.
 -- API reference: <hyprland>/share/hypr/stubs/hl.meta.lua
 -- luacheck: globals hl
 ---@diagnostic disable: undefined-global
 
-local hyper = "SUPER"
-local hyper_shift = "SUPER + SHIFT"
+local hyper = "CTRL + ALT + SUPER"
+local hyper_shift = "CTRL + ALT + SUPER + SHIFT"
+local cmd = "SUPER"
+local cmd_shift = "SUPER + SHIFT"
 
 -- ── Monitors ────────────────────────────────────────────────────────────────
 -- Desktop: MSI (main, DP-2 on the RTX 5080) + Philips on the left. No built-in
@@ -29,7 +31,7 @@ hl.config({
         kb_layout = "de",
         follow_mouse = 1,
         sensitivity = -0.5,
-        scroll_factor = 0.4,
+        scroll_factor = 1.0,
         touchpad = {
             natural_scroll = true,
             scroll_factor = 0.4,
@@ -229,18 +231,19 @@ for i = 1, 9 do
     end)
 end
 
--- ── Binds: Linux-only (no agate equivalent) ─────────────────────────────────
-hl.bind(hyper .. " + Q", hl.dsp.window.close())
-hl.bind(hyper .. " + Return", hl.dsp.exec_cmd("kitty"))
-hl.bind(hyper .. " + D", hl.dsp.exec_cmd("caelestia shell drawers toggle launcher"))
-hl.bind(hyper_shift .. " + D", hl.dsp.workspace.toggle_special(""))
-hl.bind(hyper .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(hyper .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
-hl.bind(hyper .. " + Print", hl.dsp.exec_cmd("grim - | wl-copy"))
-hl.bind(hyper_shift .. " + E", hl.dsp.exit())
-hl.bind(hyper .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(hyper .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+-- ── Binds: Cmd-style app shortcuts (Super = Cmd) ────────────────────────────
+-- Keep clear of kitty's cmd+0-9, cmd+d, cmd+shift+d and cmd+left/right.
+hl.bind(cmd .. " + Q", hl.dsp.window.close())
+hl.bind(cmd .. " + Return", hl.dsp.exec_cmd("kitty"))
+hl.bind(cmd .. " + space", hl.dsp.exec_cmd("caelestia shell drawers toggle launcher"))
+hl.bind(cmd_shift .. " + 3", hl.dsp.exec_cmd("grim - | wl-copy"))
+hl.bind(cmd_shift .. " + 4", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
+hl.bind(cmd_shift .. " + E", hl.dsp.exit())
+hl.bind(cmd .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(cmd .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(cmd .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(cmd .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(hyper .. " + D", hl.dsp.workspace.toggle_special(""))
 
 -- ── Window rules ────────────────────────────────────────────────────────────
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })

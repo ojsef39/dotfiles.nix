@@ -19,16 +19,6 @@
     powerManagement.enable = true;
 
     security.rtkit.enable = true;
-
-    # TEMPORARY: the installer created `jhofer`, the flake's user is `josefhofer`
-    # (shared with the Mac). Keeping `jhofer` declared stops the first switch from
-    # deleting it, so there's still a sudo-capable login while migrating.
-    # Remove once `josefhofer` has a password and the files are moved over.
-    users.users.jhofer = {
-      isNormalUser = true;
-      extraGroups = ["networkmanager" "wheel"];
-    };
-
     #FIX: is this correct to disable sleeping etc??
     # labels: os:nix
     systemd.targets = {
