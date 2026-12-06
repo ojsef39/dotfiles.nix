@@ -277,6 +277,41 @@ for _, key in ipairs({ "C", "V", "X", "Z", "A", "S", "F", "T", "W", "N", "R", "L
 end
 hl.bind(cmd_shift .. " + Z", send_cmd("Z", true)) -- redo
 hl.bind(cmd_shift .. " + T", send_cmd("T", true)) -- reopen closed tab
+hl.bind(cmd_shift .. " + L", send_cmd("L", true)) -- Zen: Little Zen
+-- Wayland apps can't grab global keys, so 1Password's own shortcut never fires.
+hl.bind(cmd_shift .. " + P", hl.dsp.exec_cmd("1password --quick-access"))
+
+-- macOS text editing. GUI apps get the Linux equivalents; terminals keep Alt for
+-- the shell's word keys and get Home/End/Ctrl+U for Cmd, as kitty does on macOS.
+local function sc(mods, key)
+    return { mods = mods, key = key }
+end
+local function text_key(gui, term)
+    return function()
+        local w = hl.get_active_window()
+        if not w then
+            return
+        end
+        for _, s in ipairs(terminals[w.class] and term or gui) do
+            hl.dispatch(hl.dsp.send_shortcut(s))
+        end
+    end
+end
+local text_keys = {
+    ["ALT + BackSpace"] = { { sc("CTRL", "BackSpace") }, { sc("ALT", "BackSpace") } },
+    ["ALT + Left"] = { { sc("CTRL", "Left") }, { sc("ALT", "Left") } },
+    ["ALT + Right"] = { { sc("CTRL", "Right") }, { sc("ALT", "Right") } },
+    ["ALT + SHIFT + Left"] = { { sc("CTRL + SHIFT", "Left") }, { sc("ALT + SHIFT", "Left") } },
+    ["ALT + SHIFT + Right"] = { { sc("CTRL + SHIFT", "Right") }, { sc("ALT + SHIFT", "Right") } },
+    [cmd .. " + Left"] = { { sc("", "Home") }, { sc("", "Home") } },
+    [cmd .. " + Right"] = { { sc("", "End") }, { sc("", "End") } },
+    [cmd_shift .. " + Left"] = { { sc("SHIFT", "Home") }, { sc("SHIFT", "Home") } },
+    [cmd_shift .. " + Right"] = { { sc("SHIFT", "End") }, { sc("SHIFT", "End") } },
+    [cmd .. " + BackSpace"] = { { sc("SHIFT", "Home"), sc("", "BackSpace") }, { sc("CTRL", "U") } },
+}
+for keys, t in pairs(text_keys) do
+    hl.bind(keys, text_key(t[1], t[2]))
+end
 
 -- ── Window rules ────────────────────────────────────────────────────────────
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })

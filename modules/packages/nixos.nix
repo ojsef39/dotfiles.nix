@@ -6,7 +6,6 @@
   }: {
     environment = {
       systemPackages = with pkgs; [
-        firefox
         net-tools
         pciutils
         usbutils
@@ -20,6 +19,7 @@
 
     # The desktop app only accepts CLI connections from the setgid `op` wrapper.
     programs = {
+      firefox.enable = true;
       _1password.enable = true;
       _1password-gui = {
         enable = true;

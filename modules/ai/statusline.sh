@@ -13,6 +13,9 @@ OVERLAY1="\033[38;2;128;135;162m"
 PINK="\033[38;2;245;189;230m"
 RESET="\033[0m"
 
+# printf "%.2f" rejects "1.23" under a comma-decimal locale (de_DE).
+export LC_NUMERIC=C
+
 input=$(cat)
 
 model=$(echo "$input" | jq -r '.model.display_name // .model.id')

@@ -71,6 +71,8 @@
       settings = cfg.claude.settings;
     };
 
+    # statusline.sh needs jq; macOS ships one in /usr/bin, NixOS doesn't.
+    home.packages = [pkgs.jq];
     home.file.".claude/statusline.sh" = {
       source = ./statusline.sh;
       executable = true;
