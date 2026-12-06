@@ -29,9 +29,13 @@ double pairing is a likely cause.
 ## Gesture button
 
 The gesture button is CID `0xc3`. It sends hyper+P/N on left/right swipes (Hyprland:
-previous/next workspace on the current monitor). It uses `mode = "OnRelease"`: with
-`OnThreshold`, gestures sometimes fired twice and kept doing so until a swipe on the
-other axis.
+previous/next workspace on the current monitor), with `mode = "OnThreshold"` and
+`threshold = 100`.
+
+Known issue: gestures sometimes fire twice and keep doing so until a swipe on the other
+axis. `OnRelease` fixes that, but the switch then waits for the button release while the
+cursor is frozen (logiops diverts movement while the button is held), which feels wrong.
+Hyprland's interactive workspace swipe only exists for touchpads.
 
 The libconfig generator (`pkgs.formats.libconfig`) needs:
 
