@@ -6,9 +6,10 @@
   }: {
     environment = {
       systemPackages = with pkgs; [
+        firefox
         net-tools
-        usbutils
         pciutils
+        usbutils
       ];
       # 1Password only talks to browsers it knows; Zen's binary is named `zen`.
       etc."1password/custom_allowed_browsers" = {
