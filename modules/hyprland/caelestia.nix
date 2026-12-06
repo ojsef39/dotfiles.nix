@@ -1,19 +1,41 @@
 {
-  flake.modules.homeManager.JosefDesktop = {inputs, ...}: {
+  flake.modules.homeManager.JosefDesktop = {
+    config,
+    inputs,
+    lib,
+    ...
+  }: let
+    uiFont = "Maple Mono NF";
+  in {
     programs.caelestia = {
       enable = true;
       systemd.enable = false; # Started from hyprland directly
       cli = {
         enable = true;
-        settings.theme.enableGtk = false;
+        # Only the shell takes the scheme; the apps have their own Catppuccin config.
+        settings.theme = lib.genAttrs [
+          "enableBtop"
+          "enableCava"
+          "enableChromium"
+          "enableDiscord"
+          "enableFuzzel"
+          "enableGtk"
+          "enableHtop"
+          "enableHypr"
+          "enableNvtop"
+          "enablePandora"
+          "enableQt"
+          "enableSpicetify"
+          "enableTerm"
+          "enableWarp"
+          "enableZed"
+        ] (_: false);
       };
       settings = {
-        bar.status = {
-          showBattery = false;
-          showMicrophone = true;
-          showWifi = false;
-        };
-        menu.layout = "modern";
+        bar.statusIcons = map (id: {
+          inherit id;
+          enabled = true;
+        }) ["lockStatus" "microphone" "network" "bluetooth"];
         lock.hideNotifs = true;
         sidebar.showOnHover = true;
         general = {
@@ -40,28 +62,13 @@
           apps.terminal = ["kitty"];
         };
         paths.wallpaperDir = "${inputs.catppuccin-wallpapers}";
-        theme = {
-          preset = "custom";
-          fonts = {
-            default = "Maple Mono NF";
-            icon = "Material Symbols Rounded";
-          };
-          colors = {
-            background = "#24273A"; # base
-            backgroundAlt = "#363A4F"; # surface0
-            foreground = "#CAD3F5"; # text
-            foregroundAlt = "#A5ADCB"; # subtext0
-            primary = "#8AADF4"; # blue
-            primaryAlt = "#B7BDF8"; # lavender
-            secondary = "#C6A0F6"; # mauve
-            error = "#ED8796"; # red
-            success = "#A6DA95"; # green
-            warning = "#EED49F"; # yellow
-          };
-          rounding = 10;
-          blur = true;
-        };
+        appearance.font = lib.genAttrs ["headline" "title" "body" "label" "mono"] (_: {family = uiFont;});
       };
     };
+
+    # The colour scheme is CLI state (~/.local/state/caelestia/scheme.json), not shell.json.
+    home.activation.caelestiaScheme = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      run ${config.programs.caelestia.cli.package}/bin/caelestia scheme set -n catppuccin -f macchiato -m dark
+    '';
   };
 }
