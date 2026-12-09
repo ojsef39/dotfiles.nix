@@ -1,23 +1,10 @@
 {
   flake.modules.homeManager.personal = {
-    lib,
     pkgs,
     vars,
     ...
   }: {
     programs.fish = {
-      # mkAfter: personal config must land after the base block
-      interactiveShellInit = lib.mkAfter ''
-        set -gx TALOSCONFIG /tmp/talosconfig
-
-        # Source additional scripts if they exist
-        if test -d $HOME/.fish_scripts_local
-          for file in $HOME/.fish_scripts_local/*.fish
-            source $file
-          end
-        end
-      '';
-
       functions = {
         renovate_summary = ''
           pipx install tabulate
@@ -49,15 +36,6 @@
           #     --platform=local
         '';
       };
-
-      shellAliases = {
-        talos = "talosctl";
-      };
-    };
-
-    home.file.".fish_scripts_local/" = {
-      recursive = true;
-      source = ./fish_scripts_personal;
     };
   };
 }
