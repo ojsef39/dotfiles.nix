@@ -42,7 +42,8 @@
                 Shift-Left = "Shift-Home";
                 Shift-Right = "Shift-End";
                 BackSpace = ["Shift-Home" "BackSpace"];
-              })
+              }
+              // lib.genAttrs (map toString (lib.range 1 9)) (k: "M-${k}"))
             // {
               Alt-BackSpace = "C-BackSpace";
               Alt-Left = "C-Left";
