@@ -33,7 +33,7 @@
           application.not = terminals;
           exact_match = true;
           remap =
-            combos (lib.genAttrs ["c" "v" "x" "z" "a" "s" "f" "t" "w" "n" "r" "l"] (k: "C-${k}")
+            combos (lib.genAttrs ["c" "v" "x" "z" "a" "s" "f" "t" "w" "n" "r" "l" "o"] (k: "C-${k}")
               // {
                 Shift-z = "C-Shift-z";
                 Shift-t = "C-Shift-t";

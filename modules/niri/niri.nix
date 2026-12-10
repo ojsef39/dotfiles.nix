@@ -78,6 +78,7 @@
     home = {
       packages = [pkgs.maple-mono.NF];
       pointerCursor = {
+        enable = true;
         name = "BreezeX-RosePine-Linux";
         package = pkgs.rose-pine-cursor;
         size = 24;
@@ -212,8 +213,8 @@
           {
             # agate window binds (hyper = held Caps Lock via keyd).
             "${hyper}+H".focus-column-left = {};
-            "${hyper}+J".focus-window-down = {};
-            "${hyper}+K".focus-window-up = {};
+            "${hyper}+J".focus-window-or-workspace-down = {};
+            "${hyper}+K".focus-window-or-workspace-up = {};
             "${hyper}+L".focus-column-right = {};
             "${hyper}+Shift+H".move-column-left = {};
             "${hyper}+Shift+J".move-window-down = {};
@@ -251,7 +252,7 @@
             "Mod+Tab".spawn-sh = "noctalia msg window-switcher hold";
             "Mod+Shift+Tab".spawn-sh = "noctalia msg window-switcher hold reverse";
             "Mod+E".spawn = "luciole";
-            "Mod+O".toggle-overview = {};
+            "${hyper}+O".toggle-overview = {};
             "Mod+Shift+1".screenshot-screen = {};
             "Mod+Shift+2".screenshot = {};
             "Mod+Shift+3".spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all toggle";
