@@ -28,7 +28,6 @@ in {
             inputs.nixkit.homeModules.default
             inputs.spicetify-nix.homeManagerModules.default
             inputs.zen-browser.homeModules.beta
-            inputs.caelestia-shell.homeManagerModules.default
             inputs.catppuccin.homeModules.catppuccin
           ];
           users.${vars.user.name}.imports = [

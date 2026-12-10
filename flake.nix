@@ -68,11 +68,12 @@
     #   url = "github:nix-community/nh";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
-    caelestia-shell = {
-      url = "github:caelestia-dots/shell";
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-    rose-pine-hyprcursor = {
-      url = "github:ndom91/rose-pine-hyprcursor";
+    luciole = {
+      url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
@@ -116,8 +117,12 @@
       url = "github:refact0r/midnight-discord";
       flake = false;
     };
-    hypr-kinetic-scroll = {
-      url = "github:savonovv/hypr-kinetic-scroll";
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
+    noctalia-community-plugins = {
+      url = "github:noctalia-dev/community-plugins";
       flake = false;
     };
     sofka-plugins = {
