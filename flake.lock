@@ -653,12 +653,12 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1796849322,
-        "narHash": "sha256-InYrAbx9lLBMzApZTbH75fKqpCA0ba0TdU2Nl9oSaGQ=",
-        "rev": "776a4abb2c705cc20c4327deb7f9f551c28c8e50",
-        "revCount": 640,
+        "lastModified": 1796899719,
+        "narHash": "sha256-nRTWecVzWGkp2UNCKb9XPwS0dX+aM5E/se3KLUe5zuw=",
+        "rev": "bf773cc7a76bfad1e131c06ddd44c25962283f2b",
+        "revCount": 642,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/JHOFER-Cloud/frostplexx-nixkit/0.1.640%2Brev-776a4abb2c705cc20c4327deb7f9f551c28c8e50/01a25e74-6d40-73d0-b559-f8e3db04a258/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/JHOFER-Cloud/frostplexx-nixkit/0.1.642%2Brev-bf773cc7a76bfad1e131c06ddd44c25962283f2b/01a26105-b5c5-7dc0-86f0-b9a4a73d134b/source.tar.gz"
       },
       "original": {
         "type": "tarball",
