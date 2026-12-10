@@ -136,7 +136,7 @@
         };
 
         hotkey-overlay.skip-at-startup = {};
-        screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
+        screenshot-path = null;
 
         # Lets Noctalia's notification actions activate windows.
         debug.honor-xdg-activation-with-invalid-serial = {};
@@ -266,6 +266,8 @@
             XF86AudioRaiseVolume = "noctalia msg volume-up";
             XF86AudioLowerVolume = "noctalia msg volume-down";
             XF86AudioMute = "noctalia msg volume-mute";
+            XF86MonBrightnessUp = "noctalia msg brightness-up";
+            XF86MonBrightnessDown = "noctalia msg brightness-down";
             XF86AudioPlay = "playerctl play-pause";
             XF86AudioPrev = "playerctl previous";
             XF86AudioNext = "playerctl next";

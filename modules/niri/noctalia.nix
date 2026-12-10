@@ -35,6 +35,7 @@
       enable = true;
       systemd.enable = true;
       extraPackages = [
+        pkgs.ddcutil
         pkgs.gpu-screen-recorder
         pkgs.slurp
       ];
@@ -151,9 +152,8 @@
         };
 
         location = {
-          custom_schedule = true;
-          sunrise = "07:00";
-          sunset = "20:00";
+          latitude = 48.1;
+          longitude = 11.6;
         };
         nightlight = {
           enabled = true;
@@ -170,6 +170,7 @@
         shell = {
           avatar_path = "${avatar}";
           launch_apps_as_systemd_services = true;
+          screenshot.save_to_file = false;
           animation.speed = 2.0;
           button_borders = false;
           card_borders = false;
