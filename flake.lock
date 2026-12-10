@@ -1224,11 +1224,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796738409,
-        "narHash": "sha256-W2EdTtRl2lGcjJMpoeQt/pKBxAChXE6fsBy/qGQzibE=",
+        "lastModified": 1796880779,
+        "narHash": "sha256-xyGf7ADbT79K0z7s+0+kNwpZ25MVudMAMkECjmmnw98=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "e1811ea54ee4669df8333b48b3c5f147e981833c",
+        "rev": "5e165c380af6a936a47946555dfd82f8f8f67594",
         "type": "github"
       },
       "original": {
