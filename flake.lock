@@ -653,12 +653,12 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1796676562,
-        "narHash": "sha256-p6Yz7fPSRKpZbgUQT3xL38WrU2dMMXfaRzIzEcUFUyw=",
-        "rev": "3be9789103748080786ffa93b34aac74433289ff",
-        "revCount": 632,
+        "lastModified": 1796849322,
+        "narHash": "sha256-InYrAbx9lLBMzApZTbH75fKqpCA0ba0TdU2Nl9oSaGQ=",
+        "rev": "776a4abb2c705cc20c4327deb7f9f551c28c8e50",
+        "revCount": 640,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/JHOFER-Cloud/frostplexx-nixkit/0.1.632%2Brev-3be9789103748080786ffa93b34aac74433289ff/01a25424-1fa4-75f1-97c2-c8a0bdc2dc5b/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/JHOFER-Cloud/frostplexx-nixkit/0.1.640%2Brev-776a4abb2c705cc20c4327deb7f9f551c28c8e50/01a25e74-6d40-73d0-b559-f8e3db04a258/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -829,11 +829,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
         "type": "github"
       },
       "original": {
