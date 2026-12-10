@@ -44,6 +44,8 @@
         after = ["multi-user.target"];
         wantedBy = ["multi-user.target"];
         path = [config.hardware.nvidia.package];
+        # After a driver bump nvidia-smi can't talk to the still-loaded old module until reboot, which fails the switch.
+        restartIfChanged = false;
 
         serviceConfig = {
           Type = "oneshot";
