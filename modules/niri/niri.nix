@@ -28,9 +28,9 @@
         match = "(?i)^(obsidian|linear)$";
       }
       {
-        name = "stream";
+        name = "games";
         output = main;
-        match = "(?i)^(com\\.moonlight_stream\\.)?moonlight$";
+        match = "(?i)^(steam|steam_app_\\d+|epicgameslauncher|gamescope|.+\\.exe)$";
       }
       {
         name = "watch";
@@ -198,6 +198,14 @@
                 default-window-height.proportion = 0.75;
               };
             }
+            # Friends list, chats and dialogs float; only the main Steam window tiles.
+            {
+              window-rule = {
+                match._props.app-id = "^steam$";
+                exclude._props.title = "^Steam$";
+                open-floating = true;
+              };
+            }
           ];
 
         binds =
@@ -246,7 +254,7 @@
             "Mod+O".toggle-overview = {};
             "Mod+Shift+1".screenshot-screen = {};
             "Mod+Shift+2".screenshot = {};
-            "Mod+Shift+R".spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all toggle";
+            "Mod+Shift+3".spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all toggle";
             # Wayland apps can't grab global keys, so 1Password's own shortcut never fires.
             "Mod+Shift+P".spawn = ["1password" "--quick-access"];
             # Zen routes links from other apps to Little Zen, so this opens it without leaving the current app.

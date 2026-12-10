@@ -178,7 +178,8 @@
           input_borders = false;
           panel = {
             border_width = 0;
-            launcher_position = "auto";
+            launcher_placement = "floating";
+            launcher_position = "center";
             open_near_click_control_center = true;
             session_placement = "floating";
             session_position = "center";
@@ -205,6 +206,12 @@
           fill_mode = "crop";
           directory = "${wallpapers}";
           default.path = "${wallpapers}/storm-at-sea.jpg";
+          transition = ["fade"];
+          automation = {
+            enabled = true;
+            interval_seconds = 1800;
+            order = "random";
+          };
         };
 
         widget = {
