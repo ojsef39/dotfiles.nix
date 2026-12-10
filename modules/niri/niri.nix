@@ -228,8 +228,8 @@
             "${hyper}+C".center-column = {};
             # Tabbed columns stand in for agate's stacks.
             "${hyper}+S".toggle-column-tabbed-display = {};
-            "${hyper}+G".consume-window-into-column = {};
-            "${hyper}+Shift+G".expel-window-from-column = {};
+            "${hyper}+X".consume-window-into-column = {};
+            "${hyper}+Shift+X".expel-window-from-column = {};
             "${hyper}+minus".set-column-width = "-10%";
             "${hyper}+plus".set-column-width = "+10%";
             "${hyper}+Shift+minus".set-window-height = "-10%";
