@@ -1,0 +1,87 @@
+{
+  flake.modules.nixos.JosefDesktop = {
+    lib,
+    pkgs,
+    vars,
+    ...
+  }: let
+    terminals = ["kitty"];
+    combos = lib.mapAttrs' (k: v: lib.nameValuePair "Super-${k}" v);
+
+    config = (pkgs.formats.yaml {}).generate "xremap.yml" {
+      keymap = [
+        # Terminals keep Alt for the shell's word keys and get Home/End/Ctrl+U for Cmd,
+        # as kitty does on macOS. Other Cmd keys reach kitty's own super+ binds.
+        {
+          name = "terminal";
+          application.only = terminals;
+          exact_match = true;
+          remap = combos {
+            v = "C-Shift-v";
+            t = "C-Shift-t";
+            w = "C-Shift-w";
+            n = "C-Shift-n";
+            Left = "Home";
+            Right = "End";
+            Shift-Left = "Shift-Home";
+            Shift-Right = "Shift-End";
+            BackSpace = "C-u";
+          };
+        }
+        {
+          name = "apps";
+          application.not = terminals;
+          exact_match = true;
+          remap =
+            combos (lib.genAttrs ["c" "v" "x" "z" "a" "s" "f" "t" "w" "n" "r" "l"] (k: "C-${k}")
+              // {
+                Shift-z = "C-Shift-z";
+                Shift-t = "C-Shift-t";
+                Shift-l = "C-Shift-l";
+                Left = "Home";
+                Right = "End";
+                Shift-Left = "Shift-Home";
+                Shift-Right = "Shift-End";
+                BackSpace = ["Shift-Home" "BackSpace"];
+              })
+            // {
+              Alt-BackSpace = "C-BackSpace";
+              Alt-Left = "C-Left";
+              Alt-Right = "C-Right";
+              Alt-Shift-Left = "C-Shift-Left";
+              Alt-Shift-Right = "C-Shift-Right";
+            };
+        }
+      ];
+    };
+
+    # xremap asks niri for the focused app over NIRI_SOCKET, whose path changes with every
+    # niri start, so wait for the newest socket and exit when it goes away.
+    run = pkgs.writeShellScript "xremap-niri" ''
+      dir=/run/user/$(${pkgs.coreutils}/bin/id -u ${vars.user.name})
+      until sock=$(${pkgs.coreutils}/bin/ls -t "$dir"/niri.*.sock 2>/dev/null | ${pkgs.coreutils}/bin/head -1) && [ -S "$sock" ]; do
+        sleep 1
+      done
+      export NIRI_SOCKET=$sock
+      ${lib.getExe pkgs.xremap} --device "keyd virtual keyboard" ${config} &
+      pid=$!
+      while [ -S "$sock" ] && kill -0 "$pid" 2>/dev/null; do sleep 2; done
+      kill "$pid" 2>/dev/null
+      wait "$pid"
+    '';
+  in {
+    hardware.uinput.enable = true;
+
+    systemd.services.xremap = {
+      description = "xremap: per-app Cmd shortcuts and macOS text keys";
+      wantedBy = ["multi-user.target"];
+      after = ["keyd.service"];
+      requires = ["keyd.service"];
+      serviceConfig = {
+        ExecStart = run;
+        Restart = "always";
+        RestartSec = 1;
+      };
+    };
+  };
+}

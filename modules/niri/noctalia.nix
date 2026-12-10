@@ -1,0 +1,240 @@
+{
+  flake.modules.homeManager.JosefDesktop = {
+    inputs,
+    pkgs,
+    ...
+  }: let
+    storm = pkgs.fetchurl {
+      url = "https://media.githubusercontent.com/media/frostplexx/dotfiles-assets.nix/refs/heads/main/wallpapers/wallpaper.jpg";
+      hash = "sha256-bkT9b7BCrtyk9yXcGuqZilxlMy3ipSG34kWYaHrhCSc=";
+    };
+    # The picker takes one folder: the storm wallpaper plus the Catppuccin set.
+    wallpapers = pkgs.runCommandLocal "noctalia-wallpapers" {} ''
+      mkdir -p $out
+      ln -s ${storm} $out/storm-at-sea.jpg
+      ln -s ${inputs.catppuccin-wallpapers}/*.{jpg,png} $out/
+    '';
+    font = "Maple Mono NF";
+  in {
+    imports = [
+      inputs.noctalia.homeModules.default
+      inputs.luciole.homeModules.default
+    ];
+
+    programs.luciole = {
+      enable = true;
+      package = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    };
+    xdg.mimeApps.defaultApplications."inode/directory" = ["dev.noctalia.luciole.desktop"];
+
+    programs.noctalia = {
+      enable = true;
+      systemd.enable = true;
+      extraPackages = [
+        pkgs.gpu-screen-recorder
+        pkgs.slurp
+      ];
+      settings = {
+        plugins = {
+          enabled = ["noctalia/screen_recorder"];
+          # An explicit source list replaces the defaults, so both repositories are pinned here.
+          source = [
+            {
+              name = "official";
+              kind = "path";
+              location = "${inputs.noctalia-plugins}";
+              enabled = true;
+            }
+            {
+              name = "community";
+              kind = "path";
+              location = "${inputs.noctalia-community-plugins}";
+              enabled = true;
+            }
+          ];
+        };
+        plugin_settings."noctalia/screen_recorder".hide_inactive = true;
+
+        audio.colorize_icons = true;
+        battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_0".warning_threshold = 25;
+
+        # Neither monitor has a kernel backlight; Noctalia dims them over DDC/CI.
+        brightness = {
+          enable_ddcutil = true;
+          monitor = {
+            DP-2.backend = "ddcutil";
+            HDMI-A-2.backend = "ddcutil";
+          };
+        };
+
+        bar.default = {
+          background_opacity = 1.0;
+          capsule = true;
+          capsule_border_width = 0;
+          capsule_group = [
+            {
+              accordion = true;
+              accordion_direction = "end";
+              border_width = 0;
+              enabled = true;
+              fill = "surface_container";
+              id = "g1";
+              members = ["cpu" "gpu" "ram" "temp"];
+              opacity = 1.0;
+              padding = 7;
+            }
+            {
+              accordion = false;
+              accordion_direction = "end";
+              border_width = 0;
+              enabled = true;
+              fill = "surface_container";
+              id = "g2";
+              members = ["control-center" "clock"];
+              opacity = 1.0;
+              padding = 3;
+              widget_spacing = 3;
+            }
+          ];
+          capsule_padding = 7;
+          capsule_thickness = 0.7;
+          center = ["audio_visualizer"];
+          compositor_blur = false;
+          concave_edge_corners = true;
+          end = ["recorder" "group:g1" "tray"];
+          font_family = font;
+          margin_edge = 0;
+          margin_ends = "0%";
+          padding = 7;
+          position = "left";
+          radius = 0;
+          radius_bottom_right = 10;
+          radius_top_right = 10;
+          shadow = false;
+          start = ["group:g2" "workspaces"];
+          thickness = 35;
+          widget_spacing = 10;
+        };
+
+        control_center = {
+          hidden_tabs = ["weather" "calendar"];
+          show_avatar_border = false;
+          show_session_button = false;
+          calendar.show_events_card = false;
+          media.show_visualizer = false;
+        };
+
+        # Mac: screensaver/lock 3m, display off 20m; suspend later than the Mac on purpose.
+        idle = {
+          behavior_order = ["lock" "screen-off" "suspend"];
+          behavior = {
+            lock = {
+              enabled = true;
+              timeout = 180;
+              action = "lock";
+            };
+            screen-off = {
+              enabled = true;
+              timeout = 1200;
+              action = "screen_off";
+            };
+            suspend = {
+              enabled = true;
+              timeout = 1800;
+              action = "lock_and_suspend";
+            };
+          };
+        };
+
+        location = {
+          custom_schedule = true;
+          sunrise = "07:00";
+          sunset = "20:00";
+        };
+        nightlight = {
+          enabled = true;
+          temperature_night = 4000;
+        };
+
+        lockscreen = {
+          blurred_desktop = true;
+          transition = ["pixel"];
+        };
+
+        notification.position = "top_center";
+
+        shell = {
+          animation.speed = 2.0;
+          button_borders = false;
+          card_borders = false;
+          corner_radius_scale = 1.5;
+          font_family = font;
+          input_borders = false;
+          panel = {
+            border_width = 0;
+            launcher_position = "auto";
+            polkit_placement = "floating";
+            polkit_position = "center";
+            transparency_mode = "glass";
+          };
+          polkit_agent = true;
+          polkit_colorize_icons = true;
+          popup_borders = false;
+          settings_show_advanced = true;
+        };
+
+        theme = {
+          mode = "dark";
+          source = "builtin";
+          builtin = "Catppuccin";
+          # Only Noctalia's own apps; the rest have their own Catppuccin config.
+          templates.builtin_ids = ["luciole"];
+        };
+
+        wallpaper = {
+          enabled = true;
+          fill_mode = "crop";
+          directory = "${wallpapers}";
+          default.path = "${wallpapers}/storm-at-sea.jpg";
+        };
+
+        widget = {
+          audio_visualizer = {
+            capsule = false;
+            width = 100;
+            actions.left = "panel-toggle control-center media";
+          };
+          clock.actions.left = "panel-toggle control-center notifications";
+          "control-center" = {
+            custom_label = "󱄅";
+            scale = 1.5;
+            show_glyph = false;
+          };
+          cpu = {
+            font_family = font;
+            font_scale = 0.95;
+          };
+          gpu = {
+            type = "sysmon";
+            stat = "gpu_usage";
+            font_family = font;
+            font_scale = 0.95;
+          };
+          ram = {
+            font_family = font;
+            font_scale = 0.97;
+            label_show_units = false;
+          };
+          temp.label_show_units = false;
+          workspaces = {
+            style = "focus_hint";
+            label_source = "name";
+            max_label_chars = 2;
+            show_labels = false;
+          };
+          recorder.type = "noctalia/screen_recorder:recorder";
+        };
+      };
+    };
+  };
+}
