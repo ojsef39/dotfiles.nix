@@ -31,7 +31,7 @@ hl.config({
         kb_layout = "de",
         numlock_by_default = true,
         follow_mouse = 1,
-        sensitivity = -0.5,
+        sensitivity = -0.65,
         scroll_factor = 1.0,
         touchpad = {
             natural_scroll = true,
@@ -322,7 +322,13 @@ hl.window_rule({ name = "float-nm", match = { class = "^(nm-connection-editor)$"
 hl.window_rule({ name = "float-open", match = { title = "^(Open File)$" }, float = true })
 hl.window_rule({ name = "float-save", match = { title = "^(Save File)$" }, float = true })
 -- Zen sets the page title later, so match the title it opens with.
-hl.window_rule({ name = "float-little-zen", match = { initial_title = "^Little Zen$" }, float = true, size = "monitor_w*0.6 monitor_h*0.75", center = true })
+hl.window_rule({
+    name = "float-little-zen",
+    match = { initial_title = "^Little Zen$" },
+    float = true,
+    size = "monitor_w*0.6 monitor_h*0.75",
+    center = true,
+})
 
 -- App → workspace, same as agate.rule() + name_spaces(). `silent` = agate's
 -- follow = false. The primary spaces always live on the main monitor:
@@ -353,7 +359,10 @@ local side_apps = {
 local docked_rules, solo_rules = {}, {}
 for _, r in ipairs(side_apps) do
     local match = { class = r[2] }
-    table.insert(docked_rules, hl.window_rule({ name = "space-" .. r[1] .. "-docked", match = match, workspace = r[3] }))
+    table.insert(
+        docked_rules,
+        hl.window_rule({ name = "space-" .. r[1] .. "-docked", match = match, workspace = r[3] })
+    )
     table.insert(solo_rules, hl.window_rule({ name = "space-" .. r[1] .. "-solo", match = match, workspace = r[4] }))
 end
 
