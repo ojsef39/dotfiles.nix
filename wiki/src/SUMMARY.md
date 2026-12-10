@@ -18,3 +18,4 @@
 - [Zen: spaces sync deletes spaces pruned by nix](./runbooks/zen-spaces-sync.md)
 - [logiops: MX Master 3S on a Bolt receiver](./runbooks/logiops-mx-master-bolt.md)
 - [Talos and Kubernetes credentials from 1Password](./runbooks/talos-kube-credentials.md)
+- [niri + Noctalia: input chain and shell state](./runbooks/niri-noctalia-input.md)
