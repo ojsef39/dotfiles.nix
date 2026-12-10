@@ -6,6 +6,7 @@
     ...
   }: {
     environment.systemPackages = with pkgs; [
+      epic-games-launcher
       satisfactorymodmanager
     ];
 
