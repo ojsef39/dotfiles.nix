@@ -14,6 +14,10 @@
       ln -s ${storm} $out/storm-at-sea.jpg
       ln -s ${inputs.catppuccin-wallpapers}/*.{jpg,png} $out/
     '';
+    avatar = pkgs.fetchurl {
+      url = "https://github.com/ojsef39.png?size=460";
+      hash = "sha256-RNS23zLUoLsELrnHbCGK/EsFZJBuiXJvQQqZoRMW5cM=";
+    };
     font = "Maple Mono NF";
   in {
     imports = [
@@ -79,7 +83,7 @@
               enabled = true;
               fill = "surface_container";
               id = "g1";
-              members = ["cpu" "gpu" "ram" "temp"];
+              members = ["cpu" "gpu" "ram" "temp" "net_down" "net_up"];
               opacity = 1.0;
               padding = 7;
             }
@@ -106,10 +110,10 @@
           margin_edge = 0;
           margin_ends = "0%";
           padding = 7;
-          position = "left";
+          position = "top";
           radius = 0;
+          radius_bottom_left = 10;
           radius_bottom_right = 10;
-          radius_top_right = 10;
           shadow = false;
           start = ["group:g2" "workspaces"];
           thickness = 35;
@@ -119,7 +123,7 @@
         control_center = {
           hidden_tabs = ["weather" "calendar"];
           show_avatar_border = false;
-          show_session_button = false;
+          show_session_button = true;
           calendar.show_events_card = false;
           media.show_visualizer = false;
         };
@@ -157,13 +161,15 @@
         };
 
         lockscreen = {
-          blurred_desktop = true;
-          transition = ["pixel"];
+          blurred_desktop = false;
+          transition = ["crt"];
         };
 
         notification.position = "top_center";
 
         shell = {
+          avatar_path = "${avatar}";
+          launch_apps_as_systemd_services = true;
           animation.speed = 2.0;
           button_borders = false;
           card_borders = false;
@@ -173,6 +179,9 @@
           panel = {
             border_width = 0;
             launcher_position = "auto";
+            open_near_click_control_center = true;
+            session_placement = "floating";
+            session_position = "center";
             polkit_placement = "floating";
             polkit_position = "center";
             transparency_mode = "glass";
@@ -217,6 +226,20 @@
           gpu = {
             type = "sysmon";
             stat = "gpu_usage";
+            font_family = font;
+            font_scale = 0.95;
+          };
+          net_down = {
+            type = "sysmon";
+            stat = "net_rx";
+            network_speed_unit = "mb";
+            font_family = font;
+            font_scale = 0.95;
+          };
+          net_up = {
+            type = "sysmon";
+            stat = "net_tx";
+            network_speed_unit = "mb";
             font_family = font;
             font_scale = 0.95;
           };

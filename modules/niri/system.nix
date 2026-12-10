@@ -40,6 +40,7 @@
       };
 
       upower.enable = true; # Noctalia's battery widget (the MX Master via hidpp)
+      power-profiles-daemon.enable = true;
 
       # Held Caps Lock = ctrl+alt+super, the same hyper key agate gives on macOS.
       keyd = {
