@@ -37,7 +37,6 @@
               // {
                 Shift-z = "C-Shift-z";
                 Shift-t = "C-Shift-t";
-                Shift-l = "C-Shift-l";
                 Left = "Home";
                 Right = "End";
                 Shift-Left = "Shift-Home";

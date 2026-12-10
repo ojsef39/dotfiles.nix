@@ -223,7 +223,6 @@
             "${hyper}+Tab".focus-column-right-or-first = {};
             "${hyper}+Shift+Tab".focus-column-left-or-last = {};
             "${hyper}+B".switch-preset-column-width = {};
-            "${hyper}+V".maximize-column = {};
             "${hyper}+E".expand-column-to-available-width = {};
             "${hyper}+A".toggle-window-floating = {};
             "${hyper}+C".center-column = {};
@@ -250,6 +249,8 @@
             "Mod+Shift+R".spawn-sh = "noctalia msg plugin noctalia/screen_recorder:service all toggle";
             # Wayland apps can't grab global keys, so 1Password's own shortcut never fires.
             "Mod+Shift+P".spawn = ["1password" "--quick-access"];
+            # Zen routes links from other apps to Little Zen, so this opens it without leaving the current app.
+            "Mod+Shift+L".spawn = ["zen-beta" "about:newtab"];
             "Mod+Shift+E".quit = {};
             "Mod+Shift+Slash".show-hotkey-overlay = {};
           }
