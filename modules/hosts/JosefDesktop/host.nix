@@ -6,16 +6,10 @@
   }: {
     hardware = {
       bluetooth.enable = true;
-      # DDC/CI over i2c, so Caelestia's brightness slider (ddcutil) can dim the monitors.
+      # DDC/CI over i2c, so Noctalia's brightness slider (ddcutil) can dim the monitors.
       i2c.enable = true;
     };
     users.users.${vars.user.name}.extraGroups = ["i2c"];
-    # Caelestia has no Bluetooth agent; without one, pairings are never bonded and drop on reconnect.
-    home-manager.users.${vars.user.name} = {
-      services.blueman-applet.enable = true;
-      # Agent only: Caelestia already has a Bluetooth icon and menu.
-      dconf.settings."org/blueman/general".plugin-list = ["!StatusIcon" "!StatusNotifierItem"];
-    };
 
     # Bootloader (UEFI — systemd-boot)
     boot = {
@@ -36,14 +30,13 @@
     powerManagement.enable = true;
 
     security.rtkit.enable = true;
-    # No swap to hibernate to; suspend is driven by caelestia's idle timeouts.
+    # No swap to hibernate to; suspend is driven by Noctalia's idle timeouts.
     systemd.targets = {
       hibernate.enable = false;
       hybrid-sleep.enable = false;
     };
 
     services = {
-      blueman.enable = true;
       logind.settings = {
         Login = {
           IdleAction = "ignore";

@@ -105,47 +105,59 @@
 
         # Get Key IDs using jq -c '.shortcuts[] | {id, key, keycode, action}' ~/Library/Application\ Support/Zen/Profiles/default/zen-keyboard-shortcuts.json | fzf
         # https://github.com/0xc000022070/zen-browser-flake#configuration-options
-        keyboardShortcuts = [
-          # Change compact mode toggle to Ctrl+Alt+S
-          {
-            id = "zen-compact-mode-toggle";
-            key = "[";
-            modifiers = {
-              control = false;
-              alt = true;
-            };
-          }
-          {
-            id = "zen-split-view-vertical";
-            key = "*";
-            modifiers = {
-              shift = true;
-              control = true;
-            };
-          }
+        keyboardShortcuts =
+          [
+            # Change compact mode toggle to Ctrl+Alt+S
+            {
+              id = "zen-compact-mode-toggle";
+              key = "[";
+              modifiers = {
+                control = false;
+                alt = true;
+              };
+            }
+            {
+              id = "zen-split-view-vertical";
+              key = "*";
+              modifiers = {
+                shift = true;
+                control = true;
+              };
+            }
 
-          {
-            id = "zen-split-view-horizontal";
-            key = "_";
+            {
+              id = "zen-split-view-horizontal";
+              key = "_";
+              modifiers = {
+                shift = true;
+                control = true;
+              };
+            }
+            {
+              id = "zen-new-little-window";
+              key = "L";
+              modifiers = {
+                accel = true;
+                shift = true;
+              };
+            }
+          ]
+          # Linux binds Alt+N to both tabs and spaces; spaces take Ctrl+N as on macOS.
+          ++ map (i: {
+            id = "zen-workspace-switch-${toString i}";
+            key = toString i;
             modifiers = {
-              shift = true;
               control = true;
+              alt = false;
             };
-          }
-          {
-            id = "zen-new-little-window";
-            key = "L";
-            modifiers = {
-              accel = true;
-              shift = true;
-            };
-          }
-          # Disable the quit shortcut to prevent accidental closes
-          {
-            id = "key_quitApplication";
-            disabled = true;
-          }
-        ];
+          }) (lib.range 1 9)
+          ++ [
+            # Disable the quit shortcut to prevent accidental closes
+            {
+              id = "key_quitApplication";
+              disabled = true;
+            }
+          ];
 
         settings = {
           # Zen-specific preferences
