@@ -2,7 +2,6 @@
 {containers, ...}: let
   spaces = {
     "Work" = {
-      id = "450c7d65-0b3f-41ca-8dca-7b46638bfe96";
       icon = "chrome://browser/skin/zen-icons/selectable/briefcase.svg";
       container = containers."Work".id;
       position = 4000;

@@ -107,6 +107,12 @@
                 default = [];
                 description = "Workspace names or git remote substrings nvim's Discord presence may report; everything else is hidden.";
               };
+
+              nvim.gitilesHosts = lib.mkOption {
+                type = lib.types.listOf lib.types.str;
+                default = [];
+                description = "Gerrit hosts whose files gitlinker opens in gitiles.";
+              };
             };
           }
         ];

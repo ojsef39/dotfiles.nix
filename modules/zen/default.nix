@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 {
   flake.modules.homeManager.base = {
+    config,
     pkgs,
     lib,
     ...
@@ -80,7 +81,10 @@
 
         # Every space owns its own file in ./_parts (skipped by import-tree),
         # exporting `{spaces, pins, joinedTabs}`. The nix-work repo adds work pins on top.
-        shared = {inherit containers;};
+        shared = {
+          inherit containers;
+          zen = config.programs.zen-browser.profiles.default;
+        };
 
         essentials = import ./_parts/essentials.nix shared;
         personal = import ./_parts/space_personal.nix shared;
