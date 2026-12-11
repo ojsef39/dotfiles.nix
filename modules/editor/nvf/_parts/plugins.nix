@@ -13,6 +13,16 @@
     })
     customServices
   );
+  gitilesHosts = builtins.listToAttrs (
+    map (host: {
+      name = domainToLuaPattern host;
+      value =
+        "https://{_A.HOST}/plugins/gitiles/"
+        + "{string.len(_A.ORG) > 0 and (_A.ORG .. '/') or ''}"
+        + "{_A.REPO}/+/{_A.REV}/{_A.FILE}#{_A.LSTART}";
+    })
+    vars.nvim.gitilesHosts
+  );
 in {
   # Completion with blink-cmp
   autocomplete.blink-cmp = {
@@ -125,7 +135,7 @@ in {
     gitlinker-nvim = {
       enable = true;
       setupOpts = {
-        router.browse = gitlinkerHosts;
+        router.browse = gitlinkerHosts // gitilesHosts;
       };
     };
   };
