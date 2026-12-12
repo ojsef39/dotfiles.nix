@@ -93,7 +93,7 @@
           };
           default_floating = true;
         }
-        # Steam may switch an existing window into Big Picture without asking for fullscreen.
+        # Only applies when the window opens in Big Picture; Sunshine fullscreens a later switch.
         {
           match = {
             app_id = "^steam$";

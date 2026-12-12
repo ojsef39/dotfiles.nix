@@ -1,6 +1,7 @@
 {
   flake.modules.nixos.JosefDesktop = {
     config,
+    lib,
     pkgs,
     vars,
     ...
@@ -42,6 +43,25 @@
       finally:
           pipe_path.unlink(missing_ok=True)
     '';
+
+    # Window rules only fullscreen windows that open in Big Picture, not a running Steam window that switches to it.
+    steam-bigpicture-fullscreen = pkgs.writeShellApplication {
+      name = "steam-bigpicture-fullscreen";
+      runtimeInputs = [pkgs.umbriel pkgs.jq pkgs.coreutils];
+      text = ''
+        for _ in $(seq 60); do
+          window=$(umbriel windows --json | jq -c 'first(.[] | select(.app_id == "steam" and (.title // "" | test("big picture"; "i")))) // empty')
+          if [ -n "$window" ]; then
+            if [ "$(jq -r .fullscreen <<<"$window")" != true ]; then
+              umbriel msg window-focus "$(jq -r .id <<<"$window")"
+              umbriel msg window-toggle-fullscreen
+            fi
+            exit 0
+          fi
+          sleep 0.5
+        done
+      '';
+    };
 
     # Each stream gets its own Umbriel output at the client's resolution; see
     # https://github.com/noctalia-dev/umbriel/blob/main/docs/user/streaming.md
@@ -137,7 +157,10 @@
             {
               name = "Steam Big Picture";
               image-path = "steam.png";
-              detached = ["${steam-run-url}/bin/steam-run-url steam://open/bigpicture"];
+              detached = [
+                "${steam-run-url}/bin/steam-run-url steam://open/bigpicture"
+                (lib.getExe steam-bigpicture-fullscreen)
+              ];
               prep-cmd = [
                 {
                   do = "";
