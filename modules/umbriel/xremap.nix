@@ -62,8 +62,12 @@
     run = pkgs.writeShellScript "xremap-umbriel" ''
       export XDG_RUNTIME_DIR=/run/user/$(${pkgs.coreutils}/bin/id -u ${vars.user.name})
       alive() { UMBRIEL_SOCKET=$1 ${lib.getExe' pkgs.umbriel "umbriel"} outputs >/dev/null 2>&1; }
-      until sock=$(${pkgs.coreutils}/bin/ls -t "$XDG_RUNTIME_DIR"/umbriel-*.sock 2>/dev/null | ${pkgs.coreutils}/bin/head -1) && alive "$sock"; do
-        sleep 1
+      sock=
+      until [ -n "$sock" ]; do
+        for s in $(${pkgs.coreutils}/bin/ls -t "$XDG_RUNTIME_DIR"/umbriel-*.sock 2>/dev/null); do
+          if alive "$s"; then sock=$s; break; fi
+        done
+        [ -n "$sock" ] || sleep 1
       done
       sock_name=''${sock##*/umbriel-}
       export WAYLAND_DISPLAY=''${sock_name%.sock}

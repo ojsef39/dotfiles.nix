@@ -2,9 +2,9 @@
 
 Config: `modules/umbriel/` (`umbriel.nix`, `noctalia.nix`, `xremap.nix`, `system.nix`).
 
-Check a config change before deploying with
-`umbriel config validate -c ~/.config/umbriel/config.toml`: it reports unknown actions,
-invalid regexes and bad values. Rule patterns are ECMAScript regexes, so `(?i)` is invalid.
+Check a config change before deploying (fish, from the repo root):
+`umbriel config validate -c (nix build --no-link --print-out-paths '.#nixosConfigurations.JosefDesktop.config.home-manager.users.josefhofer.xdg.configFile."umbriel/config.toml".source')`.
+It reports unknown actions, invalid regexes and bad values. Rule patterns are ECMAScript regexes, so `(?i)` is invalid.
 
 ## Input chain
 
