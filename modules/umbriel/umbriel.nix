@@ -114,8 +114,8 @@
 
     # Turns the real monitors back on blind if a Sunshine stream ended without its cleanup.
     outputsOn = pkgs.writeShellScript "umbriel-outputs-on" ''
-      ${lib.getExe' pkgs.umbriel "umbriel"} msg output-enable ${main}
-      ${lib.getExe' pkgs.umbriel "umbriel"} msg output-enable ${left}
+      ${lib.getExe pkgs.wlr-randr} --output ${main} --on --mode 2560x1440@164.802
+      ${lib.getExe pkgs.wlr-randr} --output ${left} --on --preferred
     '';
 
     workspaceBinds = lib.listToAttrs (lib.concatMap (i: let
