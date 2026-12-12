@@ -109,7 +109,7 @@
               undo = "${umbriel-stream-output}/bin/umbriel-stream-output remove";
             }
           ];
-          csrf_allowed_origins = "https://JosefDesktop:48101";
+          csrf_allowed_origins = "https://josefdesktop:48101";
           external_ip = "dyn-v4-gw-hla1.hofer.network";
         };
 
