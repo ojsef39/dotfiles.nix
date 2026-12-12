@@ -89,6 +89,11 @@
         enable = true;
         alsa.enable = true;
         pulse.enable = true;
+        # A2DP only: drops the HFP/HSP headset profile (and with it every Bluetooth mic),
+        # so headphones never fall back to low-quality call audio.
+        wireplumber.extraConfig."51-bluetooth" = {
+          "monitor.bluez.properties"."bluez5.roles" = ["a2dp_sink" "a2dp_source"];
+        };
       };
       printing.enable = true;
       # Keyboard and mouse share the Bolt receiver; any mouse nudge woke the PC right after suspending.
