@@ -1,0 +1,44 @@
+diff --git a/src/scene/ssd_frame.cpp b/src/scene/ssd_frame.cpp
+index ccdd806..17f09c0 100644
+--- a/src/scene/ssd_frame.cpp
++++ b/src/scene/ssd_frame.cpp
+@@ -230,7 +230,7 @@ namespace umbriel {
+             {zoomed(-outset) - x, zoomed(-m_geometry.titleBarHeight - outset) - y,
+              zoomed(m_geometry.contentWidth + 2 * outset),
+              zoomed(m_geometry.contentHeight + m_geometry.titleBarHeight + 2 * outset)},
+-        .corners = corner_radii_all(radius),
++        .corners = corner_radii_new(radius, radius, 0, 0),
+         .inside = true,
+     };
+   }
+diff --git a/src/view/view_chrome.cpp b/src/view/view_chrome.cpp
+index b76fdd1..9dac3d4 100644
+--- a/src/view/view_chrome.cpp
++++ b/src/view/view_chrome.cpp
+@@ -263,7 +263,7 @@ namespace umbriel {
+     wlr_scene_rect_set_size(m_focusShade, std::max(size.width, 0), std::max(size.height, 0));
+     // Content meets the title bar along a square seam.
+     wlr_scene_rect_set_corner_radii(
+-        m_focusShade, titleBarHeight() > 0 ? corner_radii_new(0, 0, radius, radius) : corner_radii_all(radius)
++        m_focusShade, titleBarHeight() > 0 ? corner_radii_new(0, 0, radius, radius) : corner_radii_new(radius, radius, 0, 0)
+     );
+     wlr_scene_node_set_enabled(&m_focusShade->node, true);
+   }
+@@ -391,7 +391,7 @@ namespace umbriel {
+               ctx->contentHeight + ctx->titleHeight,
+           };
+           // Always set, zeros included: a window that lost its radius must lose the box with it.
+-          wlr_scene_buffer_set_corner_radii(buffer, corner_radii_all(ctx->radius));
++          wlr_scene_buffer_set_corner_radii(buffer, corner_radii_new(ctx->radius, ctx->radius, 0, 0));
+           wlr_scene_buffer_set_corner_box(buffer, ctx->radius > 0 ? &cornerBox : nullptr);
+         },
+         &ctx
+@@ -477,7 +477,7 @@ namespace umbriel {
+     const int radius = surfaceRadius();
+     // Content and its backdrop share a square seam below the title bar.
+     const fx_corner_radii corners =
+-        titleBarHeight() > 0 ? corner_radii_new(0, 0, radius, radius) : corner_radii_all(radius);
++        titleBarHeight() > 0 ? corner_radii_new(0, 0, radius, radius) : corner_radii_new(radius, radius, 0, 0);
+     // A client request (ext_background_effect_v1) opts the surface in and clips the blur to its region.
+     const pixman_region32_t* clientRegion =
+         m_server->backgroundEffect() != nullptr ? m_server->backgroundEffect()->region(rootSurface()) : nullptr;

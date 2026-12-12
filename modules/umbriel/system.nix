@@ -8,7 +8,13 @@
   }: let
     onNvidia = lib.elem "nvidia" config.services.xserver.videoDrivers;
   in {
-    programs.umbriel.enable = true;
+    programs.umbriel = {
+      enable = true;
+      # TODO: drop once Umbriel can set window corner radii per corner
+      package = pkgs.umbriel.overrideAttrs (old: {
+        patches = (old.patches or []) ++ [./umbriel-square-bottom-corners.patch];
+      });
+    };
 
     catppuccin = {
       enable = true;

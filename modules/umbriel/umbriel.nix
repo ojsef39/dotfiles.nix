@@ -190,7 +190,7 @@
 
       appearance = {
         border_width = 0;
-        corner_radius = 0;
+        corner_radius = 10;
         shadow = {
           enabled = true;
           softness = 20;
