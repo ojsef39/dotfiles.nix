@@ -22,8 +22,9 @@
 
         nvidia = {
           modesetting.enable = true;
+          # Without it VRAM is not preserved across suspend and the compositor resumes to black screens.
           powerManagement = {
-            enable = false;
+            enable = true;
             finegrained = false;
           };
           open = true;

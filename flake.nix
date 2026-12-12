@@ -63,6 +63,10 @@
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak";
     };
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # ⬇️ Leave here as example for building from source instead of nixpkg repo:
     # nh = {
     #   url = "github:nix-community/nh";

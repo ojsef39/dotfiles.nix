@@ -212,6 +212,7 @@
         ${main} = {
           mode = "2560x1440@164.802";
           position = [0 0];
+          focus_at_startup = true;
           workspaces = map (s: s.name) (lib.filter (s: s.output == main) spaces);
         };
         ${left} = {
@@ -255,6 +256,7 @@
           "${hyper}+Shift+minus" = "window-modify-secondary-extent -0.1";
           "${hyper}+Shift+plus" = "window-modify-secondary-extent 0.1";
           "${hyper}+O" = once "overview-toggle";
+          "${hyper}+I" = once "spawn noctalia msg panel-toggle control-center";
           "${hyper}+Shift+M" = {
             action = "spawn ${outputsOn}";
             repeat = false;
@@ -264,17 +266,18 @@
           # Cmd-style binds (Mod = Cmd). Per-app Cmd+key and text keys live in xremap.
           "Mod+Q" = once "window-close";
           "Ctrl+Mod+Q" = once "spawn noctalia msg session lock";
+          "Ctrl+Mod+Shift+Q" = once "spawn noctalia msg panel-toggle session";
           "Mod+Return" = once "spawn kitty";
           "Mod+Space" = once "spawn noctalia msg panel-toggle launcher";
           "Mod+Tab" = "spawn noctalia msg window-switcher hold";
           "Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
-          "Mod+E" = once "spawn luciole";
+          "Mod+Alt+Space" = once "spawn luciole";
+          "Mod+Shift+V" = once "spawn noctalia msg panel-toggle clipboard";
           "Mod+Shift+1" = once "spawn noctalia msg screenshot-fullscreen";
           "Mod+Shift+2" = once "spawn noctalia msg screenshot-region";
           "Mod+Shift+3" = once "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
           # Zen routes links from other apps to Little Zen, so this opens it without leaving the current app.
           "Mod+Shift+L" = once "spawn zen-beta about:newtab";
-          "Mod+Shift+E" = once "session-quit";
           "Mod+Shift+Slash" = once "cheatsheet-toggle";
         }
         // media {

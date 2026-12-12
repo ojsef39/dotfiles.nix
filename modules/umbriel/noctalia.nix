@@ -19,6 +19,97 @@
       hash = "sha256-RNS23zLUoLsELrnHbCGK/EsFZJBuiXJvQQqZoRMW5cM=";
     };
     font = "Maple Mono NF";
+    # Firefox only saves its session when its windows close; on SIGTERM it exits like a crash.
+    graceful-power = pkgs.writeShellApplication {
+      name = "graceful-power";
+      runtimeInputs = [pkgs.coreutils pkgs.glib pkgs.jq pkgs.libnotify];
+      text = ''
+        action=$1
+        windows=$(umbriel windows --json)
+        for id in $(jq -r '.[].id' <<<"$windows"); do
+          umbriel msg window-close "$id" || true
+        done
+
+        pids=$(jq -c '[.[].pid] | unique' <<<"$windows")
+        out=$(mktemp)
+        notifier=
+        shown=
+        close_notification() {
+          [ -n "$notifier" ] || return 0
+          gdbus call --session --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications \
+            --method org.freedesktop.Notifications.CloseNotification "$(head -1 "$out")" >/dev/null || true
+          kill "$notifier" 2>/dev/null || true
+        }
+        abort() {
+          close_notification
+          rm -f "$out"
+          exit "$1"
+        }
+
+        # A failed query must never look like "all apps closed".
+        remaining() {
+          local windows
+          if ! windows=$(umbriel windows --json); then
+            notify-send -u critical -a Session "Power action aborted" "Could not list open windows"
+            abort 1
+          fi
+          jq -r --argjson pids "$pids" \
+            '[.[] | select(.pid | IN($pids[])) | if (.app_id // "") == "" then "unnamed window" else .app_id end] | unique | join(", ")' \
+            <<<"$windows"
+        }
+
+        # Prints the chosen action once the notification is gone; dismissing it counts as cancel.
+        notification_result() {
+          [ -n "$notifier" ] || return 0
+          kill -0 "$notifier" 2>/dev/null && return 0
+          local act
+          act=$(sed -n 2p "$out")
+          echo "''${act:-cancel}"
+        }
+
+        for _ in $(seq 30); do
+          apps=$(remaining) || abort 1
+          [ -z "$apps" ] && break
+          sleep 0.1
+        done
+
+        forced=
+        while :; do
+          case "$(notification_result)" in
+            cancel) abort 0 ;;
+            now)
+              forced=1
+              break
+              ;;
+          esac
+          apps=$(remaining) || abort 1
+          [ -n "$apps" ] || break
+          if [ "$apps" != "$shown" ]; then
+            close_notification
+            notify-send -p -u critical -a Session -A now="Continue anyway" -A cancel=Cancel \
+              "Waiting for apps to close" "Still open: $apps" >"$out" &
+            notifier=$!
+            shown=$apps
+            for _ in $(seq 10); do [ -s "$out" ] && break; sleep 0.1; done
+          fi
+          sleep 0.2
+        done
+        [ "$(notification_result)" = cancel ] && abort 0
+        close_notification
+        rm -f "$out"
+
+        # Apps that hide to the tray keep running; give the rest time to finish writing state.
+        if [ -z "$forced" ]; then
+          for _ in $(seq 100); do
+            alive=
+            for pid in $(jq -r '.[]' <<<"$pids"); do kill -0 "$pid" 2>/dev/null && alive=1; done
+            [ -z "$alive" ] && break
+            sleep 0.1
+          done
+        fi
+        exec systemctl "$action"
+      '';
+    };
   in {
     imports = [
       inputs.noctalia.homeModules.default
@@ -168,6 +259,10 @@
         notification.position = "top_center";
 
         shell = {
+          session.power = {
+            reboot = "${pkgs.lib.getExe graceful-power} reboot";
+            shutdown = "${pkgs.lib.getExe graceful-power} poweroff";
+          };
           avatar_path = "${avatar}";
           launch_apps_as_systemd_services = true;
           screenshot.save_to_file = false;

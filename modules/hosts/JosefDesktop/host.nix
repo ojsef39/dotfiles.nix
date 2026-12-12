@@ -11,10 +11,9 @@
     };
     users.users.${vars.user.name}.extraGroups = ["i2c"];
 
-    # Bootloader (UEFI — systemd-boot)
+    # Bootloader (UEFI, systemd-boot signed by lanzaboote in secureboot.nix)
     boot = {
       loader = {
-        systemd-boot.enable = true;
         efi = {
           canTouchEfiVariables = true;
         };
@@ -28,6 +27,48 @@
       interfaces.eno1.wakeOnLan.enable = true;
     };
     powerManagement.enable = true;
+
+    # The USB adapter is reset across suspend, which BlueZ does not treat as link loss, so it never reconnects.
+    systemd.services.bluetooth-reconnect = let
+      state = "/run/bluetooth-reconnect";
+      bluetoothctl = "${pkgs.bluez}/bin/bluetoothctl";
+    in {
+      description = "Reconnect Bluetooth devices that were connected before suspend";
+      wantedBy = ["sleep.target"];
+      before = ["sleep.target"];
+      unitConfig.StopWhenUnneeded = true;
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        TimeoutStopSec = 60;
+        ExecStart = pkgs.writeShellScript "bluetooth-reconnect-save" ''
+          ${bluetoothctl} devices Connected | ${pkgs.gawk}/bin/awk '{print $2}' > ${state}
+        '';
+        ExecStop = pkgs.writeShellScript "bluetooth-reconnect-restore" ''
+          [ -s ${state} ] || exit 0
+          for _ in $(seq 20); do
+            ${bluetoothctl} show | grep -q "Powered: yes" && break
+            sleep 1
+          done
+          # Parallel keeps the worst case (20s + 3 x 12s) inside TimeoutStopSec for any number of devices.
+          # bluetoothctl --timeout exits 0 even when the connect fails, so time it out externally.
+          while read -r addr; do
+            (
+              for _ in 1 2 3; do
+                if timeout 10 ${bluetoothctl} connect "$addr" >/dev/null; then
+                  echo "reconnected $addr"
+                  exit 0
+                fi
+                sleep 2
+              done
+              echo "failed to reconnect $addr"
+            ) &
+          done < ${state}
+          wait
+          rm -f ${state}
+        '';
+      };
+    };
 
     security.rtkit.enable = true;
     # No swap to hibernate to; suspend is driven by Noctalia's idle timeouts.
@@ -48,6 +89,11 @@
         enable = true;
         alsa.enable = true;
         pulse.enable = true;
+        # A2DP only: drops the HFP/HSP headset profile (and with it every Bluetooth mic),
+        # so headphones never fall back to low-quality call audio.
+        wireplumber.extraConfig."51-bluetooth" = {
+          "monitor.bluez.properties"."bluez5.roles" = ["a2dp_sink" "a2dp_source"];
+        };
       };
       printing.enable = true;
       # Keyboard and mouse share the Bolt receiver; any mouse nudge woke the PC right after suspending.

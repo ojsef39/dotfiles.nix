@@ -8,6 +8,25 @@ _: {
       then "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
       else "~/.1password/agent.sock";
 
+    # Return the 1Password CLI for the given platform. On NixOS the desktop app
+    # only accepts the setgid wrapper from programs._1password, not the store binary.
+    # Usage: baseLib.mkOpBin pkgs
+    mkOpBin = pkgs:
+      if pkgs.stdenv.hostPlatform.isDarwin
+      then "${pkgs._1password-cli}/bin/op"
+      else "/run/wrappers/bin/op";
+
+    # mkOpBin as a package with only bin/op, for runtimeInputs: it wins over a
+    # devshell's store op on the inherited PATH.
+    # Usage: baseLib.mkOpPkg pkgs
+    mkOpPkg = pkgs:
+      pkgs.linkFarm "op-bin" [
+        {
+          name = "bin/op";
+          path = mkOpBin pkgs;
+        }
+      ];
+
     # Build the home directory path for the given platform.
     # Usage: baseLib.mkHome vars pkgs
     mkHome = vars: pkgs:

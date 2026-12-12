@@ -1,5 +1,6 @@
 {
   flake.modules.homeManager.personal = {
+    baseLib,
     lib,
     pkgs,
     ...
@@ -22,7 +23,7 @@
     kube-cred = pkgs.writeShellApplication {
       name = "kube-cred";
       text = builtins.readFile ./kube-cred.sh;
-      runtimeInputs = with pkgs; [coreutils jq openssl];
+      runtimeInputs = [(baseLib.mkOpPkg pkgs)] ++ (with pkgs; [coreutils jq openssl]);
     };
 
     talos_kube_rotate = pkgs.writeShellApplication {
@@ -32,7 +33,7 @@
         TALOS_VAULT = vault;
         TALOS_CLUSTERS = lib.concatStringsSep " " (lib.attrNames clusters);
       };
-      runtimeInputs = with pkgs; [coreutils jq yq-go];
+      runtimeInputs = [(baseLib.mkOpPkg pkgs)] ++ (with pkgs; [coreutils jq yq-go]);
     };
 
     perCluster = f: lib.mapAttrsToList f clusters;
@@ -107,7 +108,7 @@
 
         talosctl = ''
           if set -q TALOS_ITEM
-              command talosctl --talosconfig (op read "op://${vault}/$TALOS_ITEM/text" | psub -F) $argv
+              command talosctl --talosconfig (${baseLib.mkOpBin pkgs} read "op://${vault}/$TALOS_ITEM/text" | psub -F) $argv
           else
               command talosctl $argv
           end
