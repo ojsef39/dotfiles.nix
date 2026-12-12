@@ -8,15 +8,12 @@
   }: let
     onNvidia = lib.elem "nvidia" config.services.xserver.videoDrivers;
   in {
-    programs = {
-      hyprland = {
-        enable = true;
-        xwayland.enable = true;
-      };
-      nautilus-open-any-terminal = {
-        enable = true;
-        terminal = "kitty";
-      };
+    programs.umbriel = {
+      enable = true;
+      # TODO: drop once Umbriel can set window corner radii per corner
+      package = pkgs.umbriel.overrideAttrs (old: {
+        patches = (old.patches or []) ++ [./umbriel-square-bottom-corners.patch];
+      });
     };
 
     catppuccin = {
@@ -34,19 +31,23 @@
           wayland.enable = true;
           package = pkgs.kdePackages.sddm;
         };
-        # Disk is LUKS-encrypted; caelestia locks on idle and before suspend.
+        # Disk is LUKS-encrypted; Noctalia locks on idle and before suspend.
         autoLogin = {
           enable = true;
           user = vars.user.name;
         };
-        defaultSession = "hyprland";
+        defaultSession = "umbriel";
       };
+
+      upower.enable = true; # Noctalia's battery widget (the MX Master via hidpp)
+      power-profiles-daemon.enable = true;
 
       # Held Caps Lock = ctrl+alt+super, the same hyper key agate gives on macOS.
       keyd = {
         enable = true;
         keyboards.default = {
-          ids = ["*"];
+          # xremap's output device: keyd feeds xremap, so grabbing it back loops every key.
+          ids = ["*" "-1234:5678"];
           settings = {
             main = {
               capslock = "layer(hyper)";
@@ -68,7 +69,7 @@
                     {
                         "pattern": {
                             "feature": "procname",
-                            "matches": "Hyprland"
+                            "matches": "umbriel"
                         },
                         "profile": "Limit Free Buffer Pool On Wayland Compositors"
                     },
@@ -104,17 +105,11 @@
           __GLX_VENDOR_LIBRARY_NAME = "nvidia";
         };
       systemPackages = with pkgs; [
-        # FIX: nautilus is kinda broken
-        # labels: os:nix
-        nautilus
-        swaylock # Screen lock
         wl-clipboard # Clipboard utilities
         grim # Screenshot
         slurp # Region selection
-        hyprpaper # Wallpaper
         brightnessctl # Brightness control
         playerctl # Media control
-        cliphist # Clipboard manager
       ];
     };
 

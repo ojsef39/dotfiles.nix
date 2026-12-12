@@ -1,6 +1,7 @@
 {
   flake.modules.nixos.JosefDesktop = {
     config,
+    lib,
     pkgs,
     vars,
     ...
@@ -42,21 +43,108 @@
       finally:
           pipe_path.unlink(missing_ok=True)
     '';
+
+    # Window rules only fullscreen windows that open in Big Picture, not a running Steam window that switches to it.
+    steam-bigpicture-fullscreen = pkgs.writeShellApplication {
+      name = "steam-bigpicture-fullscreen";
+      runtimeInputs = [pkgs.umbriel pkgs.jq pkgs.coreutils];
+      text = ''
+        for _ in $(seq 60); do
+          window=$(umbriel windows --json | jq -c 'first(.[] | select(.app_id == "steam" and (.title // "" | test("big picture"; "i")))) // empty')
+          if [ -n "$window" ]; then
+            if [ "$(jq -r .fullscreen <<<"$window")" != true ]; then
+              umbriel msg window-focus "$(jq -r .id <<<"$window")"
+              umbriel msg window-toggle-fullscreen
+            fi
+            exit 0
+          fi
+          sleep 0.5
+        done
+      '';
+    };
+
+    # Each stream gets its own Umbriel output at the client's resolution; see
+    # https://github.com/noctalia-dev/umbriel/blob/main/docs/user/streaming.md
+    umbriel-stream-output = pkgs.writeShellApplication {
+      name = "umbriel-stream-output";
+      runtimeInputs = [pkgs.umbriel pkgs.jq pkgs.coreutils pkgs.wlr-randr];
+      text = ''
+        name=sunshine
+        physical=(DP-2 HDMI-A-2)
+        # A monitor that slept while disabled comes back as never-lit, and output-enable fails without a mode.
+        modes=("--mode 2560x1440@164.802" "--preferred")
+
+        on_stream() {
+          umbriel windows --json | jq -r --arg out "$name" '.[] | select(.output == $out) | .id'
+        }
+
+        # Destroying an output that still holds windows crashes Umbriel (null output in View::enterForeignOutput).
+        evacuate() {
+          local index output id
+          read -r index output < <(umbriel workspaces --json | jq -r --arg out "$name" '
+            [.[] | select(.output != $out and .active)] | (map(select(.focused)) + .) | first
+            | "\(.index) \(.output)" // empty') || return 0
+          [ -n "$output" ] || return 0
+          for id in $(on_stream); do
+            umbriel msg window-focus "$id"
+            umbriel msg window-move-to-workspace-silent --index "$index" --output "$output"
+          done
+        }
+
+        destroy_if_empty() {
+          if [ -z "$(on_stream)" ]; then
+            umbriel output-destroy "$name" >/dev/null 2>&1 || true
+          fi
+        }
+
+        case "$1" in
+          create)
+            evacuate
+            destroy_if_empty
+            umbriel output-create "$name" \
+              "''${SUNSHINE_CLIENT_WIDTH:-1920}x''${SUNSHINE_CLIENT_HEIGHT:-1080}@''${SUNSHINE_CLIENT_FPS:-60}" >/dev/null || true
+            # The real monitors' workspaces move onto the stream and return when they are enabled again.
+            for out in "''${physical[@]}"; do
+              umbriel msg output-disable "$out" || true
+            done
+            ;;
+          remove)
+            for i in "''${!physical[@]}"; do
+              # shellcheck disable=SC2086
+              wlr-randr --output "''${physical[$i]}" --on ''${modes[$i]} || true
+            done
+            # Give returning workspaces and windows the app's undo command closes up to 5 seconds.
+            i=0
+            while [ -n "$(on_stream)" ] && [ "$i" -lt 25 ]; do
+              sleep 0.2
+              i=$((i + 1))
+            done
+            evacuate
+            destroy_if_empty
+            ;;
+        esac
+      '';
+    };
   in {
     services = {
       sunshine = {
         enable = true;
         autoStart = true;
-        capSysAdmin = true; # required for KMS screen capture
         openFirewall = true;
         package = pkgs.sunshine.override {cudaSupport = true;};
 
         settings = {
           sunshine_name = config.networking.hostName;
           port = 48100;
-          # auto-probing hangs on portalgrab (xdph has no RemoteDesktop portal)
-          capture = "kms";
-          csrf_allowed_origins = "https://JosefDesktop:48101";
+          capture = "wlr";
+          output_name = "sunshine";
+          global_prep_cmd = builtins.toJSON [
+            {
+              do = "${umbriel-stream-output}/bin/umbriel-stream-output create";
+              undo = "${umbriel-stream-output}/bin/umbriel-stream-output remove";
+            }
+          ];
+          csrf_allowed_origins = "https://josefdesktop:48101";
           external_ip = "dyn-v4-gw-hla1.hofer.network";
         };
 
@@ -69,7 +157,10 @@
             {
               name = "Steam Big Picture";
               image-path = "steam.png";
-              detached = ["${steam-run-url}/bin/steam-run-url steam://open/bigpicture"];
+              detached = [
+                "${steam-run-url}/bin/steam-run-url steam://open/bigpicture"
+                (lib.getExe steam-bigpicture-fullscreen)
+              ];
               prep-cmd = [
                 {
                   do = "";
@@ -81,10 +172,6 @@
             }
           ];
         };
-      };
-
-      sunshine-virt-display = {
-        enable = true;
       };
     };
 
@@ -100,9 +187,6 @@
       };
       sunshine.path = [steam-run-url];
     };
-
-    # sunshineVD runs as root and would otherwise write __pycache__ into its store path
-    systemd.services.sunshineVD.environment.PYTHONDONTWRITEBYTECODE = "1";
 
     # Fix permissions for uinput device, required for mouse/keyboard input
     hardware.uinput.enable = true;
