@@ -29,6 +29,42 @@
     };
     powerManagement.enable = true;
 
+    # The USB adapter is reset across suspend, which BlueZ does not treat as link loss, so it never reconnects.
+    systemd.services.bluetooth-reconnect = let
+      state = "/run/bluetooth-reconnect";
+      bluetoothctl = "${pkgs.bluez}/bin/bluetoothctl";
+    in {
+      description = "Reconnect Bluetooth devices that were connected before suspend";
+      wantedBy = ["sleep.target"];
+      before = ["sleep.target"];
+      unitConfig.StopWhenUnneeded = true;
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        TimeoutStopSec = 60;
+        ExecStart = pkgs.writeShellScript "bluetooth-reconnect-save" ''
+          ${bluetoothctl} devices Connected | ${pkgs.gawk}/bin/awk '{print $2}' > ${state}
+        '';
+        ExecStop = pkgs.writeShellScript "bluetooth-reconnect-restore" ''
+          [ -s ${state} ] || exit 0
+          for _ in $(seq 20); do
+            ${bluetoothctl} show | grep -q "Powered: yes" && break
+            sleep 1
+          done
+          while read -r addr; do
+            for _ in 1 2 3; do
+              if ${bluetoothctl} --timeout 10 connect "$addr" >/dev/null; then
+                echo "reconnected $addr"
+                break
+              fi
+              sleep 2
+            done
+          done < ${state}
+          rm -f ${state}
+        '';
+      };
+    };
+
     security.rtkit.enable = true;
     # No swap to hibernate to; suspend is driven by Noctalia's idle timeouts.
     systemd.targets = {
