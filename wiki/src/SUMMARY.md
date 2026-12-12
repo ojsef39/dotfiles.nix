@@ -20,3 +20,4 @@
 - [logiops: MX Master 3S on a Bolt receiver](./runbooks/logiops-mx-master-bolt.md)
 - [Talos and Kubernetes credentials from 1Password](./runbooks/talos-kube-credentials.md)
 - [Umbriel + Noctalia: input chain and shell state](./runbooks/umbriel-noctalia-input.md)
+- [Secure Boot and Clevis disk unlock (JosefDesktop)](./runbooks/secure-boot-clevis-unlock.md)
