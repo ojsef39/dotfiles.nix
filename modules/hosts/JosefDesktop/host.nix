@@ -50,15 +50,21 @@
             ${bluetoothctl} show | grep -q "Powered: yes" && break
             sleep 1
           done
+          # Parallel keeps the worst case (20s + 3 x 12s) inside TimeoutStopSec for any number of devices.
+          # bluetoothctl --timeout exits 0 even when the connect fails, so time it out externally.
           while read -r addr; do
-            for _ in 1 2 3; do
-              if ${bluetoothctl} --timeout 10 connect "$addr" >/dev/null; then
-                echo "reconnected $addr"
-                break
-              fi
-              sleep 2
-            done
+            (
+              for _ in 1 2 3; do
+                if timeout 10 ${bluetoothctl} connect "$addr" >/dev/null; then
+                  echo "reconnected $addr"
+                  exit 0
+                fi
+                sleep 2
+              done
+              echo "failed to reconnect $addr"
+            ) &
           done < ${state}
+          wait
           rm -f ${state}
         '';
       };
