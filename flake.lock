@@ -744,12 +744,12 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1796739320,
-        "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
-        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
-        "revCount": 1138872,
+        "lastModified": 1796878850,
+        "narHash": "sha256-TlmpqH6o1ciXoNPdBIHY8RT2AiH9EOpE5wBr7PCz4eI=",
+        "rev": "aa994752b26810444f71141fd14eb427c0748824",
+        "revCount": 1139721,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/JHOFER-Cloud/NixOS-nixpkgs/0.1.1138872%2Brev-9215894a320ddc5c43b6bae70a5aee66b7fe061a/01a25e74-da43-7bc1-baae-65ca92b75aa4/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/JHOFER-Cloud/NixOS-nixpkgs/0.1.1139721%2Brev-aa994752b26810444f71141fd14eb427c0748824/01a2662b-0b59-7911-b493-43b366ad0559/source.tar.gz"
       },
       "original": {
         "type": "tarball",
