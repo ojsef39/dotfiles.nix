@@ -8,13 +8,7 @@
   }: let
     onNvidia = lib.elem "nvidia" config.services.xserver.videoDrivers;
   in {
-    programs = {
-      umbriel.enable = true;
-      nautilus-open-any-terminal = {
-        enable = true;
-        terminal = "kitty";
-      };
-    };
+    programs.umbriel.enable = true;
 
     catppuccin = {
       enable = true;
@@ -105,9 +99,6 @@
           __GLX_VENDOR_LIBRARY_NAME = "nvidia";
         };
       systemPackages = with pkgs; [
-        # FIX: nautilus is kinda broken
-        # labels: os:nix
-        nautilus
         wl-clipboard # Clipboard utilities
         grim # Screenshot
         slurp # Region selection

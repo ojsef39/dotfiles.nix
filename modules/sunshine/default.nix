@@ -47,45 +47,60 @@
     # https://github.com/noctalia-dev/umbriel/blob/main/docs/user/streaming.md
     umbriel-stream-output = pkgs.writeShellApplication {
       name = "umbriel-stream-output";
-      runtimeInputs = [pkgs.umbriel pkgs.jq pkgs.coreutils];
+      runtimeInputs = [pkgs.umbriel pkgs.jq pkgs.coreutils pkgs.wlr-randr];
       text = ''
         name=sunshine
         physical=(DP-2 HDMI-A-2)
+        # A monitor that slept while disabled comes back as never-lit, and output-enable fails without a mode.
+        modes=("--mode 2560x1440@164.802" "--preferred")
+
+        on_stream() {
+          umbriel windows --json | jq -r --arg out "$name" '.[] | select(.output == $out) | .id'
+        }
+
+        # Destroying an output that still holds windows crashes Umbriel (null output in View::enterForeignOutput).
+        evacuate() {
+          local index output id
+          read -r index output < <(umbriel workspaces --json | jq -r --arg out "$name" '
+            [.[] | select(.output != $out and .active)] | (map(select(.focused)) + .) | first
+            | "\(.index) \(.output)" // empty') || return 0
+          [ -n "$output" ] || return 0
+          for id in $(on_stream); do
+            umbriel msg window-focus "$id"
+            umbriel msg window-move-to-workspace-silent --index "$index" --output "$output"
+          done
+        }
+
+        destroy_if_empty() {
+          if [ -z "$(on_stream)" ]; then
+            umbriel output-destroy "$name" >/dev/null 2>&1 || true
+          fi
+        }
 
         case "$1" in
           create)
-            umbriel output-destroy "$name" >/dev/null 2>&1 || true
+            evacuate
+            destroy_if_empty
             umbriel output-create "$name" \
-              "''${SUNSHINE_CLIENT_WIDTH:-1920}x''${SUNSHINE_CLIENT_HEIGHT:-1080}@''${SUNSHINE_CLIENT_FPS:-60}" >/dev/null
+              "''${SUNSHINE_CLIENT_WIDTH:-1920}x''${SUNSHINE_CLIENT_HEIGHT:-1080}@''${SUNSHINE_CLIENT_FPS:-60}" >/dev/null || true
             # The real monitors' workspaces move onto the stream and return when they are enabled again.
             for out in "''${physical[@]}"; do
               umbriel msg output-disable "$out" || true
             done
             ;;
           remove)
-            for out in "''${physical[@]}"; do
-              umbriel msg output-enable "$out" || true
+            for i in "''${!physical[@]}"; do
+              # shellcheck disable=SC2086
+              wlr-randr --output "''${physical[$i]}" --on ''${modes[$i]} || true
             done
-            # Give windows the app's undo command is closing up to 5 seconds to go away.
+            # Give returning workspaces and windows the app's undo command closes up to 5 seconds.
             i=0
-            while [ "$i" -lt 25 ]; do
-              left="$(umbriel windows --json |
-                jq --arg out "$name:" '[.[] | select(.workspace | startswith($out))] | length')"
-              [ "$left" = 0 ] && break
+            while [ -n "$(on_stream)" ] && [ "$i" -lt 25 ]; do
               sleep 0.2
               i=$((i + 1))
             done
-            # An explicit move drops Umbriel's memory of the stream as these windows' home output.
-            target="$(umbriel workspaces --json |
-              jq -r --arg out "$name" '[.[] | select(.output != $out and .active)]
-                | (map(select(.focused)) + .) | first | "\(.name)/\(.output)" // empty')"
-            for id in $(umbriel windows --json |
-              jq -r --arg out "$name:" '.[] | select(.workspace | startswith($out)) | .id'); do
-              [ -n "$target" ] || break
-              umbriel msg window-focus "$id"
-              umbriel msg window-move-to-workspace-silent "$target"
-            done
-            umbriel output-destroy "$name" >/dev/null 2>&1 || true
+            evacuate
+            destroy_if_empty
             ;;
         esac
       '';
