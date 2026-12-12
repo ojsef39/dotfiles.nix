@@ -31,6 +31,12 @@
           };
         }
         {
+          name = "browsers";
+          application.only = ["zen-beta" "firefox"];
+          exact_match = true;
+          remap = combos {Enter = "C-Enter";};
+        }
+        {
           name = "apps";
           application.not = terminals;
           exact_match = true;
