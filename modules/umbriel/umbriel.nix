@@ -166,7 +166,10 @@
       };
 
       input = {
-        keyboard.layout = "de";
+        keyboard = {
+          layout = "de";
+          numlock_toggle = true;
+        };
         mouse.sensitivity = -0.6;
         touchpad = {
           natural_scroll = true;
