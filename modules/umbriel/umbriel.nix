@@ -269,6 +269,8 @@
           "Ctrl+Mod+Shift+Q" = once "spawn noctalia msg panel-toggle session";
           "Mod+Return" = once "spawn kitty";
           "Mod+Space" = once "spawn noctalia msg panel-toggle launcher";
+          "Mod+WheelLeft" = "layout-scroll-left";
+          "Mod+WheelRight" = "layout-scroll-right";
           "Mod+Tab" = "spawn noctalia msg window-switcher hold";
           "Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
           "Mod+Alt+Space" = once "spawn luciole";
