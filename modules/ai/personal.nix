@@ -1,5 +1,6 @@
 {
   flake.modules.homeManager.personal = {
+    baseLib,
     pkgs,
     lib,
     ...
@@ -13,7 +14,7 @@
     # no env in which to put a CA bundle. mcp-remote bridges it back to stdio,
     # which restores both.
     mkRadar = env: {
-      command = "${pkgs._1password-cli}/bin/op";
+      command = baseLib.mkOpBin pkgs;
       args = [
         "run"
         "--"
@@ -133,7 +134,7 @@
       # Linear's hosted MCP (https://mcp.linear.app/mcp), bridged to stdio via
       # mcp-remote and authenticated with the Linear API key as a bearer token.
       "linear" = {
-        command = "${pkgs._1password-cli}/bin/op";
+        command = baseLib.mkOpBin pkgs;
         args = [
           "run"
           "--"

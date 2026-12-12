@@ -1,5 +1,6 @@
 {
   flake.modules.homeManager.personal = {
+    baseLib,
     config,
     lib,
     pkgs,
@@ -134,7 +135,7 @@
           cfg.mcpPartialServers.pi
           // {
             exa = {
-              command = "${pkgs._1password-cli}/bin/op";
+              command = baseLib.mkOpBin pkgs;
               args = ["run" "--" "npx" "-y" "exa-mcp-server"];
               env.EXA_API_KEY = "op://Personal/Exa/api_key";
               lifecycle = "keep-alive";
