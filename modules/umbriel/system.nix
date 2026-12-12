@@ -9,7 +9,7 @@
     onNvidia = lib.elem "nvidia" config.services.xserver.videoDrivers;
   in {
     programs = {
-      niri.enable = true;
+      umbriel.enable = true;
       nautilus-open-any-terminal = {
         enable = true;
         terminal = "kitty";
@@ -36,7 +36,7 @@
           enable = true;
           user = vars.user.name;
         };
-        defaultSession = "niri";
+        defaultSession = "umbriel";
       };
 
       upower.enable = true; # Noctalia's battery widget (the MX Master via hidpp)
@@ -69,7 +69,7 @@
                     {
                         "pattern": {
                             "feature": "procname",
-                            "matches": "niri"
+                            "matches": "umbriel"
                         },
                         "profile": "Limit Free Buffer Pool On Wayland Compositors"
                     },

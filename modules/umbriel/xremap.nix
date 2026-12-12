@@ -57,15 +57,16 @@
       ];
     };
 
-    # xremap asks niri for the focused app over NIRI_SOCKET, whose path changes with every
-    # niri start, so wait for the newest answering socket and exit when it stops answering.
-    run = pkgs.writeShellScript "xremap-niri" ''
-      dir=/run/user/$(${pkgs.coreutils}/bin/id -u ${vars.user.name})
-      alive() { NIRI_SOCKET=$1 ${lib.getExe pkgs.niri} msg version >/dev/null 2>&1; }
-      until sock=$(${pkgs.coreutils}/bin/ls -t "$dir"/niri.*.sock 2>/dev/null | ${pkgs.coreutils}/bin/head -1) && alive "$sock"; do
+    # xremap reads the focused app over the Wayland socket, whose name can change with every
+    # Umbriel start, so wait for the newest answering compositor and exit when it stops answering.
+    run = pkgs.writeShellScript "xremap-umbriel" ''
+      export XDG_RUNTIME_DIR=/run/user/$(${pkgs.coreutils}/bin/id -u ${vars.user.name})
+      alive() { UMBRIEL_SOCKET=$1 ${lib.getExe' pkgs.umbriel "umbriel"} outputs >/dev/null 2>&1; }
+      until sock=$(${pkgs.coreutils}/bin/ls -t "$XDG_RUNTIME_DIR"/umbriel-*.sock 2>/dev/null | ${pkgs.coreutils}/bin/head -1) && alive "$sock"; do
         sleep 1
       done
-      export NIRI_SOCKET=$sock
+      sock_name=''${sock##*/umbriel-}
+      export WAYLAND_DISPLAY=''${sock_name%.sock}
       ${lib.getExe pkgs.xremap} --device "keyd virtual keyboard" ${config} &
       pid=$!
       while alive "$sock" && kill -0 "$pid" 2>/dev/null; do sleep 2; done

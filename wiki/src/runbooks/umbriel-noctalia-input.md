@@ -1,29 +1,33 @@
-# niri + Noctalia: input chain and shell state (NixOS)
+# Umbriel + Noctalia: input chain and shell state (NixOS)
 
-Config: `modules/niri/` (`niri.nix`, `noctalia.nix`, `xremap.nix`, `system.nix`).
+Config: `modules/umbriel/` (`umbriel.nix`, `noctalia.nix`, `xremap.nix`, `system.nix`).
+
+Check a config change before deploying with
+`umbriel config validate -c ~/.config/umbriel/config.toml`: it reports unknown actions,
+invalid regexes and bad values. Rule patterns are ECMAScript regexes, so `(?i)` is invalid.
 
 ## Input chain
 
 Keyboard → keyd (Caps Lock held = hyper, `C-A-M`) → `keyd virtual keyboard` → xremap
-(Cmd shortcuts per app) → `xremap` device (`1234:5678`) → niri. keyd must exclude
+(Cmd shortcuts per app) → `xremap` device (`1234:5678`) → Umbriel. keyd must exclude
 `-1234:5678` in `[ids]`, otherwise it grabs xremap's output and every key loops.
 
 ## A hyper bind does nothing
 
 Find the stage that drops the key, one at a time:
 
-1. `niri msg action <action>` runs the action without the keyboard. If that works, the bind
+1. `umbriel msg <action>` runs the action without the keyboard. If that works, the bind
    or the key is the problem.
 2. `sudo keyd monitor` shows what xremap outputs (device `xremap`).
 3. xremap's input and output together, with the service stopped:
 
    ```fish
    sudo systemctl stop xremap
-   sudo env RUST_LOG=debug NIRI_SOCKET=$NIRI_SOCKET timeout 15 (systemctl cat xremap | string match -r '/nix/store/\S+xremap-niri') 2>&1 | grep -iE "=>|dispatcher|error|warn|no device"
+   sudo env RUST_LOG=debug timeout 15 (systemctl cat xremap | string match -r '/nix/store/\S+xremap-umbriel') 2>&1 | grep -iE "=>|dispatcher|error|warn|no device"
    sudo systemctl start xremap
    ```
 
-   `=>` lines come from keyd, `action_dispatcher` lines go to niri.
+   `=>` lines come from keyd, `action_dispatcher` lines go to Umbriel.
 4. The raw keyboard, without keyd:
 
    ```fish
