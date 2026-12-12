@@ -255,6 +255,7 @@
           "${hyper}+Shift+minus" = "window-modify-secondary-extent -0.1";
           "${hyper}+Shift+plus" = "window-modify-secondary-extent 0.1";
           "${hyper}+O" = once "overview-toggle";
+          "${hyper}+I" = once "spawn noctalia msg panel-toggle control-center";
           "${hyper}+Shift+M" = {
             action = "spawn ${outputsOn}";
             repeat = false;
@@ -274,7 +275,7 @@
           "Mod+Shift+3" = once "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
           # Zen routes links from other apps to Little Zen, so this opens it without leaving the current app.
           "Mod+Shift+L" = once "spawn zen-beta about:newtab";
-          "Mod+Shift+E" = once "session-quit";
+          "Mod+Shift+E" = once "spawn noctalia msg panel-toggle session";
           "Mod+Shift+Slash" = once "cheatsheet-toggle";
         }
         // media {
