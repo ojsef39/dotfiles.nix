@@ -11,10 +11,9 @@
     };
     users.users.${vars.user.name}.extraGroups = ["i2c"];
 
-    # Bootloader (UEFI — systemd-boot)
+    # Bootloader (UEFI, systemd-boot signed by lanzaboote in secureboot.nix)
     boot = {
       loader = {
-        systemd-boot.enable = true;
         efi = {
           canTouchEfiVariables = true;
         };
