@@ -634,11 +634,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797031487,
-        "narHash": "sha256-2JXtSJ4kYnsToxjMmMQmAXjggCZBcDtoQKA/tU5rVbg=",
+        "lastModified": 1797068100,
+        "narHash": "sha256-tCpZDo6vWePO6sLZdaIaWPIfhPZKUegZgmRfRqH+x88=",
         "owner": "4evy",
         "repo": "nixcord",
-        "rev": "61f820d01b2ff12a8e4a8a68fa3b38cec39fc0a2",
+        "rev": "39a20179d04457bd0c5f2abba7904c480b673c4d",
         "type": "github"
       },
       "original": {
