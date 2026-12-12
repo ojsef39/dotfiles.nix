@@ -31,16 +31,6 @@
         done
 
         pids=$(jq -c '[.[].pid] | unique' <<<"$windows")
-        remaining() {
-          umbriel windows --json | jq -r --argjson pids "$pids" \
-            '[.[] | select(.pid | IN($pids[])) | .app_id] | unique | join(" ")'
-        }
-
-        for _ in $(seq 30); do
-          [ -z "$(remaining)" ] && break
-          sleep 0.1
-        done
-
         out=$(mktemp)
         notifier=
         shown=
@@ -50,9 +40,50 @@
             --method org.freedesktop.Notifications.CloseNotification "$(head -1 "$out")" >/dev/null || true
           kill "$notifier" 2>/dev/null || true
         }
+        abort() {
+          close_notification
+          rm -f "$out"
+          exit "$1"
+        }
+
+        # A failed query must never look like "all apps closed".
+        remaining() {
+          local windows
+          if ! windows=$(umbriel windows --json); then
+            notify-send -u critical -a Session "Power action aborted" "Could not list open windows"
+            abort 1
+          fi
+          jq -r --argjson pids "$pids" \
+            '[.[] | select(.pid | IN($pids[])) | if (.app_id // "") == "" then "unnamed window" else .app_id end] | unique | join(", ")' \
+            <<<"$windows"
+        }
+
+        # Prints the chosen action once the notification is gone; dismissing it counts as cancel.
+        notification_result() {
+          [ -n "$notifier" ] || return 0
+          kill -0 "$notifier" 2>/dev/null && return 0
+          local act
+          act=$(sed -n 2p "$out")
+          echo "''${act:-cancel}"
+        }
+
+        for _ in $(seq 30); do
+          apps=$(remaining) || abort 1
+          [ -z "$apps" ] && break
+          sleep 0.1
+        done
 
         forced=
-        while apps=$(remaining) && [ -n "$apps" ]; do
+        while :; do
+          case "$(notification_result)" in
+            cancel) abort 0 ;;
+            now)
+              forced=1
+              break
+              ;;
+          esac
+          apps=$(remaining) || abort 1
+          [ -n "$apps" ] || break
           if [ "$apps" != "$shown" ]; then
             close_notification
             notify-send -p -u critical -a Session -A now="Continue anyway" -A cancel=Cancel \
@@ -60,20 +91,10 @@
             notifier=$!
             shown=$apps
             for _ in $(seq 10); do [ -s "$out" ] && break; sleep 0.1; done
-          elif ! kill -0 "$notifier" 2>/dev/null; then
-            case "$(sed -n 2p "$out")" in
-              cancel)
-                rm -f "$out"
-                exit 0
-                ;;
-              now)
-                forced=1
-                break
-                ;;
-            esac
           fi
           sleep 0.2
         done
+        [ "$(notification_result)" = cancel ] && abort 0
         close_notification
         rm -f "$out"
 
