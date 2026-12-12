@@ -19,7 +19,7 @@ Find the stage that drops the key, one at a time:
 
    ```fish
    sudo systemctl stop xremap
-   sudo env RUST_LOG=debug NIRI_SOCKET=$NIRI_SOCKET timeout 15 (systemctl cat xremap | string match -r '/nix/store/\S+xremap-niri') 2>&1 | grep -E "=>|dispatcher"
+   sudo env RUST_LOG=debug NIRI_SOCKET=$NIRI_SOCKET timeout 15 (systemctl cat xremap | string match -r '/nix/store/\S+xremap-niri') 2>&1 | grep -iE "=>|dispatcher|error|warn|no device"
    sudo systemctl start xremap
    ```
 

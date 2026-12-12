@@ -9,6 +9,8 @@
     combos = lib.mapAttrs' (k: v: lib.nameValuePair "Super-${k}" v);
 
     config = (pkgs.formats.yaml {}).generate "xremap.yml" {
+      # German layout: the key labeled Z sends KEY_Y.
+      key_aliases.z = "KEY_Y";
       keymap = [
         # Terminals keep Alt for the shell's word keys and get Home/End/Ctrl+U for Cmd,
         # as kitty does on macOS. Other Cmd keys reach kitty's own super+ binds.
@@ -56,16 +58,17 @@
     };
 
     # xremap asks niri for the focused app over NIRI_SOCKET, whose path changes with every
-    # niri start, so wait for the newest socket and exit when it goes away.
+    # niri start, so wait for the newest answering socket and exit when it stops answering.
     run = pkgs.writeShellScript "xremap-niri" ''
       dir=/run/user/$(${pkgs.coreutils}/bin/id -u ${vars.user.name})
-      until sock=$(${pkgs.coreutils}/bin/ls -t "$dir"/niri.*.sock 2>/dev/null | ${pkgs.coreutils}/bin/head -1) && [ -S "$sock" ]; do
+      alive() { NIRI_SOCKET=$1 ${lib.getExe pkgs.niri} msg version >/dev/null 2>&1; }
+      until sock=$(${pkgs.coreutils}/bin/ls -t "$dir"/niri.*.sock 2>/dev/null | ${pkgs.coreutils}/bin/head -1) && alive "$sock"; do
         sleep 1
       done
       export NIRI_SOCKET=$sock
       ${lib.getExe pkgs.xremap} --device "keyd virtual keyboard" ${config} &
       pid=$!
-      while [ -S "$sock" ] && kill -0 "$pid" 2>/dev/null; do sleep 2; done
+      while alive "$sock" && kill -0 "$pid" 2>/dev/null; do sleep 2; done
       kill "$pid" 2>/dev/null
       wait "$pid"
     '';
