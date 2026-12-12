@@ -3,12 +3,15 @@ let
   item = "op://JHC/JosefsDesktop-WG";
   tunnels = ["HLA1-WG-Admins" "HLA1-WG_SAdmins"];
 in {
-  flake.modules.nixos.JosefDesktop = {pkgs, ...}: {
+  flake.modules.nixos.JosefDesktop = {
+    baseLib,
+    pkgs,
+    ...
+  }: {
     environment.systemPackages = [
       (pkgs.writeShellApplication {
         name = "vpn";
-        runtimeInputs = [pkgs.networkmanager pkgs.fzf];
-        # op comes from PATH: only the /run/wrappers setgid op can talk to the desktop app.
+        runtimeInputs = [(baseLib.mkOpPkg pkgs) pkgs.networkmanager pkgs.fzf];
         text = ''
           tunnels=(${toString tunnels})
 

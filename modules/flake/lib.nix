@@ -16,6 +16,17 @@ _: {
       then "${pkgs._1password-cli}/bin/op"
       else "/run/wrappers/bin/op";
 
+    # mkOpBin as a package with only bin/op, for runtimeInputs: it wins over a
+    # devshell's store op on the inherited PATH.
+    # Usage: baseLib.mkOpPkg pkgs
+    mkOpPkg = pkgs:
+      pkgs.linkFarm "op-bin" [
+        {
+          name = "bin/op";
+          path = mkOpBin pkgs;
+        }
+      ];
+
     # Build the home directory path for the given platform.
     # Usage: baseLib.mkHome vars pkgs
     mkHome = vars: pkgs:
