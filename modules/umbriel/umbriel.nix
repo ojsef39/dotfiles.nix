@@ -266,17 +266,17 @@
           # Cmd-style binds (Mod = Cmd). Per-app Cmd+key and text keys live in xremap.
           "Mod+Q" = once "window-close";
           "Ctrl+Mod+Q" = once "spawn noctalia msg session lock";
+          "Ctrl+Mod+Shift+Q" = once "spawn noctalia msg panel-toggle session";
           "Mod+Return" = once "spawn kitty";
           "Mod+Space" = once "spawn noctalia msg panel-toggle launcher";
           "Mod+Tab" = "spawn noctalia msg window-switcher hold";
           "Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
-          "Mod+E" = once "spawn luciole";
+          "Mod+Alt+Space" = once "spawn luciole";
           "Mod+Shift+1" = once "spawn noctalia msg screenshot-fullscreen";
           "Mod+Shift+2" = once "spawn noctalia msg screenshot-region";
           "Mod+Shift+3" = once "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
           # Zen routes links from other apps to Little Zen, so this opens it without leaving the current app.
           "Mod+Shift+L" = once "spawn zen-beta about:newtab";
-          "Mod+Shift+E" = once "spawn noctalia msg panel-toggle session";
           "Mod+Shift+Slash" = once "cheatsheet-toggle";
         }
         // media {
