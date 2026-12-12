@@ -212,6 +212,7 @@
         ${main} = {
           mode = "2560x1440@164.802";
           position = [0 0];
+          focus_at_startup = true;
           workspaces = map (s: s.name) (lib.filter (s: s.output == main) spaces);
         };
         ${left} = {
