@@ -272,6 +272,7 @@
           "Mod+Tab" = "spawn noctalia msg window-switcher hold";
           "Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
           "Mod+Alt+Space" = once "spawn luciole";
+          "Mod+Shift+V" = once "spawn noctalia msg panel-toggle clipboard";
           "Mod+Shift+1" = once "spawn noctalia msg screenshot-fullscreen";
           "Mod+Shift+2" = once "spawn noctalia msg screenshot-region";
           "Mod+Shift+3" = once "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
