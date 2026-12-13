@@ -76,6 +76,22 @@
       })
       floating
       ++ [
+        {
+          match.title = "^(Picture-in-Picture|Picture in picture)$";
+          default_floating = true;
+          default_maximize = false;
+          default_focused = false;
+          focus_on_activate = false;
+          default_floating_size_px = {
+            width = 640;
+            height = 360;
+          };
+          default_position = {
+            x = 20;
+            y = 20;
+            anchor = "top_right";
+          };
+        }
         # Little Zen opens titled "Little Zen", later "<page> — Little Zen".
         {
           match.title = "Little Zen$";

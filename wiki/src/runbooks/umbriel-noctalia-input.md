@@ -1,4 +1,4 @@
-# Umbriel + Noctalia: input chain and shell state (NixOS)
+# Umbriel + Noctalia: input chain, focus and shell state (NixOS)
 
 Config: `modules/umbriel/` (`umbriel.nix`, `noctalia.nix`, `xremap.nix`, `system.nix`).
 
@@ -46,6 +46,19 @@ window or `noctalia msg config-set`, and it overrides the Nix config. The first-
 wrote `[[shell.session.actions]]` there with lock, logout and reboot disabled. Delete the
 offending tables from that file, then `systemctl --user restart noctalia`.
 `noctalia msg config-get <path>` shows the effective value.
+
+## A window steals focus despite `default_focused = false`
+
+`default_focused` only applies when the window maps. Apps can request focus right after
+through xdg-activation (Firefox does this for auto picture-in-picture on tab switch).
+`~/.cache/umbriel/umbriel.log` shows it as `xdg-activation policy ... action=focus`.
+A token from the user's focused window is trusted and focuses even with
+`general.focus_on_activate = false`; only `focus_on_activate = false` in the window's own
+rule blocks it.
+
+Test rule changes without a rebuild: copy `~/.config/umbriel/config.toml`, edit it,
+`umbriel config-replace <copy>`, and `umbriel config-replace ~/.config/umbriel/config.toml`
+to go back. `umbriel subscribe windows` streams focus changes (`active` is the focused window).
 
 ## Apps close on every switch
 
