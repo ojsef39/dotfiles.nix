@@ -109,6 +109,17 @@
           };
           default_floating = true;
         }
+        {
+          match = {
+            app_id = "^steam$";
+            title = "^Friends List$";
+          };
+          default_position = {
+            x = 8;
+            y = 62;
+            anchor = "bottom_right";
+          };
+        }
         # Only applies when the window opens in Big Picture; Sunshine fullscreens a later switch.
         {
           match = {
