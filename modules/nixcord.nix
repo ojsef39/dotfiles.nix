@@ -13,7 +13,7 @@
     # FIX: Investigate Vesktop aarpc broken on linux?
     # seems to work on cachyos; external arRPC detects games but Vesktop doesnt show it
     #Issue URL: https://github.com/ojsef39/dotfiles.nix/issues/698
-    useVesktop = pkgs.stdenv.hostPlatform.isDarwin;
+    useVesktop = true;
     themeFile = "midnight-catppuccin-macchiato.theme.css";
     vesktopThemePath =
       if pkgs.stdenv.hostPlatform.isDarwin
