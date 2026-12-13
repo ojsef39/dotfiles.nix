@@ -76,6 +76,22 @@
       })
       floating
       ++ [
+        {
+          match.title = "^(Picture-in-Picture|Picture in picture)$";
+          default_floating = true;
+          default_maximize = false;
+          default_focused = false;
+          focus_on_activate = false;
+          default_floating_size_px = {
+            width = 640;
+            height = 360;
+          };
+          default_position = {
+            x = 20;
+            y = 20;
+            anchor = "top_right";
+          };
+        }
         # Little Zen opens titled "Little Zen", later "<page> — Little Zen".
         {
           match.title = "Little Zen$";
@@ -166,7 +182,10 @@
       };
 
       input = {
-        keyboard.layout = "de";
+        keyboard = {
+          layout = "de";
+          numlock_toggle = true;
+        };
         mouse.sensitivity = -0.6;
         touchpad = {
           natural_scroll = true;
@@ -211,6 +230,7 @@
       output = {
         ${main} = {
           mode = "2560x1440@164.802";
+          vrr = "fullscreen";
           position = [0 0];
           focus_at_startup = true;
           workspaces = map (s: s.name) (lib.filter (s: s.output == main) spaces);
@@ -269,6 +289,8 @@
           "Ctrl+Mod+Shift+Q" = once "spawn noctalia msg panel-toggle session";
           "Mod+Return" = once "spawn kitty";
           "Mod+Space" = once "spawn noctalia msg panel-toggle launcher";
+          "Mod+WheelLeft" = "layout-scroll-left";
+          "Mod+WheelRight" = "layout-scroll-right";
           "Mod+Tab" = "spawn noctalia msg window-switcher hold";
           "Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
           "Mod+Alt+Space" = once "spawn luciole";

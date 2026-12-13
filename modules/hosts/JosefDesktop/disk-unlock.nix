@@ -8,8 +8,8 @@
       };
       availableKernelModules = ["r8169"];
       network.flushBeforeStage2 = true;
-      # nixpkgs' clevisLuksAskpass copies only some tpm2-tools binaries; clevis 24's tpm2 pin also needs
-      # tpm2_startauthsession and tpm2_policypcr.
+      # TODO: drop once https://github.com/NixOS/nixpkgs/pull/601558 lands: clevisLuksAskpass misses
+      # tpm2_startauthsession and tpm2_policypcr, which clevis 24's tpm2 pin needs.
       systemd.storePaths = [pkgs.tpm2-tools];
       systemd.network = {
         enable = true;
