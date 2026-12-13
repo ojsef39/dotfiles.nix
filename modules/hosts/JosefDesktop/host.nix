@@ -102,6 +102,20 @@
             actions.update-props."state.default-volume" = 0.343;
           }
         ];
+        # Audio goes out the G433 USB adapter (output only); drop the NVIDIA and iGPU display audio.
+        wireplumber.extraConfig."52-audio-devices"."monitor.alsa.rules" = [
+          {
+            matches = [
+              {"device.name" = "alsa_card.pci-0000_01_00.1";}
+              {"device.name" = "alsa_card.pci-0000_0c_00.1";}
+            ];
+            actions.update-props."device.disabled" = true;
+          }
+          {
+            matches = [{"device.name" = "alsa_card.usb-Logitech_G433_Gaming_Headset_000000000000-00";}];
+            actions.update-props."device.profile" = "output:analog-stereo";
+          }
+        ];
       };
       printing.enable = true;
       # Keyboard and mouse share the Bolt receiver; any mouse nudge woke the PC right after suspending.
