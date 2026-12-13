@@ -82,6 +82,7 @@
         Login = {
           IdleAction = "ignore";
           IdleActionSec = 0;
+          HandlePowerKey = "suspend";
         };
       };
       pulseaudio.enable = false;

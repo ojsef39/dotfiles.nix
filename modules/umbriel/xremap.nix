@@ -58,6 +58,7 @@
               Alt-Right = "C-Right";
               Alt-Shift-Left = "C-Shift-Left";
               Alt-Shift-Right = "C-Shift-Right";
+              Alt_L-dot = "Alt_R-dot";
             };
         }
       ];
