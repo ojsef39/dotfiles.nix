@@ -102,6 +102,16 @@
             actions.update-props."state.default-volume" = 0.343;
           }
         ];
+        # Audio goes out the onboard line out; drop the NVIDIA and iGPU display audio devices.
+        wireplumber.extraConfig."52-no-display-audio"."monitor.alsa.rules" = [
+          {
+            matches = [
+              {"device.name" = "alsa_card.pci-0000_01_00.1";}
+              {"device.name" = "alsa_card.pci-0000_0c_00.1";}
+            ];
+            actions.update-props."device.disabled" = true;
+          }
+        ];
       };
       printing.enable = true;
       # Keyboard and mouse share the Bolt receiver; any mouse nudge woke the PC right after suspending.
