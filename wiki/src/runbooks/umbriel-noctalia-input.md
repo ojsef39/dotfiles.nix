@@ -65,3 +65,20 @@ to go back. `umbriel subscribe windows` streams focus changes (`active` is the f
 Apps started from the launcher run inside `noctalia.service` unless
 `shell.launch_apps_as_systemd_services = true`; a Home Manager restart of the service then
 kills them. Check with `systemd-cgls --user-unit noctalia.service`.
+
+## Refresh rate follows the mouse with VRR
+
+With `vrr` on, a software cursor makes Umbriel recomposite on every mouse move, so the
+refresh rate jumps to the max and drops when the mouse stops (VA panels show this as
+flicker). `umbriel outputs` shows `Direct scanout: inactive (software cursor)` while a
+fullscreen window is in front. Cause: `WLR_NO_HARDWARE_CURSORS=1` in the compositor's env,
+which overrides `input.cursor.hardware_cursor`. Check it with
+`tr '\0' '\n' < /proc/(pgrep -f 'bin/umbriel$')/environ | grep WLR`.
+
+## A removed session variable is still set
+
+`umbriel.service` takes its env from the systemd user manager, which lives from boot to
+shutdown and keeps variables imported by earlier sessions. After removing one from
+`environment.sessionVariables`, a re-login is not enough: reboot, or
+`systemctl --user unset-environment <NAME>` from a fresh login and log in again.
+`systemctl --user show-environment` shows what the next compositor start inherits.
