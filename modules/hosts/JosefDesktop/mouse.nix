@@ -26,8 +26,8 @@
           in {
             divert = true;
             invert = true;
-            left = scroll (-0.5);
-            right = scroll 0.5;
+            left = scroll 0.4;
+            right = scroll (-0.4);
           };
           # Gesture button + left/right: hyper+N/P (next/previous workspace on this monitor), natural direction like macOS.
           buttons = [
