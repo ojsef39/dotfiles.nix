@@ -14,9 +14,20 @@
             target = false;
           };
           # libinput can only flip both axes; the Mac has vertical reversed (Scroll Reverser) and the thumb wheel natural.
-          thumbwheel = {
-            divert = false;
+          # Diverted so logid re-emits it with a multiplier: undiverted, each tick scrolls too little.
+          thumbwheel = let
+            scroll = multiplier: {
+              mode = "Axis";
+              # keyd grabs logid's virtual device and only forwards low-res wheel events.
+              axis = "REL_HWHEEL";
+              axis_multiplier = multiplier;
+              threshold = 1;
+            };
+          in {
+            divert = true;
             invert = true;
+            left = scroll (-0.5);
+            right = scroll 0.5;
           };
           # Gesture button + left/right: hyper+N/P (next/previous workspace on this monitor), natural direction like macOS.
           buttons = [
