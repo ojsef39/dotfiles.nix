@@ -487,11 +487,11 @@
     "midnight-discord": {
       "flake": false,
       "locked": {
-        "lastModified": 1795133842,
-        "narHash": "sha256-faSVPGEpkjLppv7PnmdrM5/T+V4ukeyeU9CIpGukN4Q=",
+        "lastModified": 1797121521,
+        "narHash": "sha256-VZJl+Z1uVhTSC4AiqRsEsjOBRubjPbKVhsti8kLwZMQ=",
         "owner": "refact0r",
         "repo": "midnight-discord",
-        "rev": "e8d9b43c151450219fae8c009af3e82b8f495575",
+        "rev": "0b793bf46a376dec083e13ec5559debcc59724a7",
         "type": "github"
       },
       "original": {
