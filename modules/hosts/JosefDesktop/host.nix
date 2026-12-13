@@ -95,6 +95,13 @@
         wireplumber.extraConfig."51-bluetooth" = {
           "monitor.bluez.properties"."bluez5.roles" = ["a2dp_sink" "a2dp_source"];
         };
+        # Fallback when WirePlumber has no stored volume; linear, 0.343 = 70% on the cubic sliders.
+        extraConfig.pipewire-pulse."51-browser-volume"."pulse.rules" = [
+          {
+            matches = [{"application.name" = "Firefox";} {"application.name" = "Zen";}];
+            actions.update-props."state.default-volume" = 0.343;
+          }
+        ];
       };
       printing.enable = true;
       # Keyboard and mouse share the Bolt receiver; any mouse nudge woke the PC right after suspending.
