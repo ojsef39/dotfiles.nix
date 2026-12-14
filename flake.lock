@@ -866,11 +866,11 @@
     "noctalia-community-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1797255282,
-        "narHash": "sha256-pVlyIQ0hxjPbfLyQiBxtmRRJAEkB6sD/kYGUbeqLWjs=",
+        "lastModified": 1797259037,
+        "narHash": "sha256-HDy5Gyw8Pzkg8g6BLvErXS4VKRVxOxlZpvAy7kwjg38=",
         "owner": "noctalia-dev",
         "repo": "community-plugins",
-        "rev": "801760aa45d330ca3941ee7c497dbec42eaf7b20",
+        "rev": "a9e74cf315a7bfb4a73f41f6b463dc597987b924",
         "type": "github"
       },
       "original": {
