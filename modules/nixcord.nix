@@ -68,7 +68,10 @@
         no-f1.enable = true;
         no-telemetry.enable = true;
         permissions-viewer.enable = true;
-        platform-indicators.enable = true;
+        platform-indicators = {
+          enable = true;
+          messageHeaders = false;
+        };
         read-all.enable = true;
         reverse-image-search.enable = true;
         send-timestamps.enable = true;
