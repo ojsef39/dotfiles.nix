@@ -1,7 +1,7 @@
 # Open a tab in the JHOFER-Cloud/fleet Rex session (created like the project
 # picker would if missing) with sofka on talos-dev (left) and talos-live (right),
-# both on pods across all namespaces, switch the app to it, then filter each to
-# non-running pods.
+# both on pods across all namespaces, switch the app to it, then switch each to
+# the faults filter (not running or not ready).
 {pkgs}:
 pkgs.writeShellApplication {
   name = "rex-sofka";
@@ -38,26 +38,24 @@ pkgs.writeShellApplication {
     fi
     rex focus -s "$session" "$left" >/dev/null || true
 
-    # sofka has no CLI filter: wait until the pod table is drawn, then type it.
-    # Gives up quietly after ~20s, so a slow cluster just stays unfiltered.
-    filter_not_running() {
+    # sofka has no CLI filter: wait until the pod table is drawn, then press
+    # Ctrl-Z (faults). Gives up quietly after ~20s, so a slow cluster stays unfiltered.
+    filter_faults() {
       local screen
       for _ in $(seq 40); do
         # No pipe: grep -q exiting early would SIGPIPE capture and, under
         # pipefail, fail the check even though the table is there
         screen=$(rex capture -s "$session" -b "$1" 2>/dev/null || true)
         if grep -q 'pods \[' <<<"$screen"; then
-          rex send -s "$session" -b "$1" '/!running'
-          sleep 0.3
-          rex send -s "$session" -b "$1" $'\r'
+          rex send -s "$session" -b "$1" $'\x1a'
           return
         fi
         sleep 0.5
       done
     }
 
-    filter_not_running "$left" &
-    filter_not_running "$right" &
+    filter_faults "$left" &
+    filter_faults "$right" &
     wait
   '';
 }
