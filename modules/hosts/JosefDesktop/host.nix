@@ -28,57 +28,58 @@
     };
     powerManagement.enable = true;
 
-    # The USB adapter is reset across suspend, which BlueZ does not treat as link loss, so it never reconnects.
-    systemd.services.bluetooth-reconnect = let
-      state = "/run/bluetooth-reconnect";
-      bluetoothctl = "${pkgs.bluez}/bin/bluetoothctl";
-    in {
-      description = "Reconnect Bluetooth devices that were connected before suspend";
-      wantedBy = ["sleep.target"];
-      before = ["sleep.target"];
-      unitConfig.StopWhenUnneeded = true;
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        TimeoutStopSec = 60;
-        ExecStart = pkgs.writeShellScript "bluetooth-reconnect-save" ''
-          ${bluetoothctl} devices Connected | ${pkgs.gawk}/bin/awk '{print $2}' > ${state}
-        '';
-        ExecStop = pkgs.writeShellScript "bluetooth-reconnect-restore" ''
-          [ -s ${state} ] || exit 0
-          for _ in $(seq 20); do
-            ${bluetoothctl} show | grep -q "Powered: yes" && break
-            sleep 1
-          done
-          # Parallel keeps the worst case (20s + 3 x 12s) inside TimeoutStopSec for any number of devices.
-          # bluetoothctl --timeout exits 0 even when the connect fails, so time it out externally.
-          while read -r addr; do
-            (
-              for _ in 1 2 3; do
-                if timeout 10 ${bluetoothctl} connect "$addr" >/dev/null; then
-                  echo "reconnected $addr"
-                  exit 0
-                fi
-                sleep 2
-              done
-              echo "failed to reconnect $addr"
-            ) &
-          done < ${state}
-          wait
-          rm -f ${state}
-        '';
-      };
-    };
-
     security.rtkit.enable = true;
-    # No swap to hibernate to; suspend is driven by Noctalia's idle timeouts.
-    systemd.targets = {
-      hibernate.enable = false;
-      hybrid-sleep.enable = false;
+
+    systemd = {
+      # The USB adapter is reset across suspend, which BlueZ does not treat as link loss, so it never reconnects.
+      services.bluetooth-reconnect = let
+        state = "/run/bluetooth-reconnect";
+        bluetoothctl = "${pkgs.bluez}/bin/bluetoothctl";
+      in {
+        description = "Reconnect Bluetooth devices that were connected before suspend";
+        wantedBy = ["sleep.target"];
+        before = ["sleep.target"];
+        unitConfig.StopWhenUnneeded = true;
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          TimeoutStopSec = 60;
+          ExecStart = pkgs.writeShellScript "bluetooth-reconnect-save" ''
+            ${bluetoothctl} devices Connected | ${pkgs.gawk}/bin/awk '{print $2}' > ${state}
+          '';
+          ExecStop = pkgs.writeShellScript "bluetooth-reconnect-restore" ''
+            [ -s ${state} ] || exit 0
+            for _ in $(seq 20); do
+              ${bluetoothctl} show | grep -q "Powered: yes" && break
+              sleep 1
+            done
+            # Parallel keeps the worst case (20s + 3 x 12s) inside TimeoutStopSec for any number of devices.
+            # bluetoothctl --timeout exits 0 even when the connect fails, so time it out externally.
+            while read -r addr; do
+              (
+                for _ in 1 2 3; do
+                  if timeout 10 ${bluetoothctl} connect "$addr" >/dev/null; then
+                    echo "reconnected $addr"
+                    exit 0
+                  fi
+                  sleep 2
+                done
+                echo "failed to reconnect $addr"
+              ) &
+            done < ${state}
+            wait
+            rm -f ${state}
+          '';
+        };
+      };
+      # No swap to hibernate to; suspend is driven by Noctalia's idle timeouts.
+      targets = {
+        hibernate.enable = false;
+        hybrid-sleep.enable = false;
+      };
+      # Forget saved browser volumes so each session starts at the 70% default (51-browser-volume).
+      user.services.wireplumber.serviceConfig.ExecStartPre = "-${pkgs.gnused}/bin/sed -i -E '/:application\\.name:(Firefox|Zen)=/d' %S/wireplumber/stream-properties";
     };
-    # Forget saved browser volumes so each session starts at the 70% default (51-browser-volume).
-    systemd.user.services.wireplumber.serviceConfig.ExecStartPre =
-      "-${pkgs.gnused}/bin/sed -i -E '/:application\\.name:(Firefox|Zen)=/d' %S/wireplumber/stream-properties";
 
     services = {
       logind.settings = {
