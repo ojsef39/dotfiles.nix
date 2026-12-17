@@ -78,8 +78,7 @@
         hybrid-sleep.enable = false;
       };
       # Forget saved browser volumes so each session starts at the 70% default (51-browser-volume).
-      user.services.wireplumber.serviceConfig.ExecStartPre =
-        "-${pkgs.gnused}/bin/sed -i -E '/:application\\.name:(Firefox|Zen)=/d' %S/wireplumber/stream-properties";
+      user.services.wireplumber.serviceConfig.ExecStartPre = "-${pkgs.gnused}/bin/sed -i -E '/:application\\.name:(Firefox|Zen)=/d' %S/wireplumber/stream-properties";
     };
 
     services = {
