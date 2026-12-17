@@ -50,6 +50,11 @@ jobs:
         run: |
           echo "${{ secrets.FLAKEHUB_TOKEN }}" | determinate-nixd auth login token --token-file /dev/stdin
 
+      - name: Pin nixpkgs registry to flake.lock
+        # Determinate's default registry maps nixpkgs to nixpkgs-weekly; match the hosts, which use the flake's input.
+        run: |
+          nix registry add nixpkgs "$(jq -r '.nodes[.nodes.root.inputs.nixpkgs].locked.url' flake.lock)"
+
       - name: Install Just
         uses: extractions/setup-just@v4
         with:
@@ -108,6 +113,11 @@ jobs:
       - name: Re-authenticate with FlakeHub token
         run: |
           echo "${{ secrets.FLAKEHUB_TOKEN }}" | determinate-nixd auth login token --token-file /dev/stdin
+
+      - name: Pin nixpkgs registry to flake.lock
+        # Determinate's default registry maps nixpkgs to nixpkgs-weekly; match the hosts, which use the flake's input.
+        run: |
+          nix registry add nixpkgs "$(jq -r '.nodes[.nodes.root.inputs.nixpkgs].locked.url' flake.lock)"
 
       - name: Install Just
         uses: extractions/setup-just@v4
