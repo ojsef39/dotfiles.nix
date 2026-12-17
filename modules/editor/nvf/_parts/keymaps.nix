@@ -2,7 +2,7 @@ _: {
   # Leader keys and global variables
   globals = {
     mapleader = " ";
-    maplocalleader = "\\";
+    maplocalleader = "ö";
     have_nerd_font = true;
   };
 
@@ -243,6 +243,25 @@ _: {
       mode = "v";
       silent = false;
       desc = "Search and replace selection";
+    }
+    {
+      key = "<leader>S";
+      action = ''
+        function()
+          local inst = require('grug-far').open({ prefills = { search = vim.fn.expand('<cword>') } })
+          inst:when_ready(function() inst:goto_input('replacement') end)
+        end
+      '';
+      mode = "n";
+      lua = true;
+      desc = "Search and replace word in project";
+    }
+    {
+      key = "<leader>S";
+      action = "function() require('grug-far').with_visual_selection() end";
+      mode = "v";
+      lua = true;
+      desc = "Search and replace selection in project";
     }
 
     # Buffer navigation
