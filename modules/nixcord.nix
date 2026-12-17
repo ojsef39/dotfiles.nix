@@ -5,159 +5,82 @@
   # `homeManager.nixcord` explicitly or leave Discord out.
   flake.modules.homeManager.nixcord = {
     config,
-    pkgs,
-    vars,
     inputs,
+    lib,
+    pkgs,
     ...
   }: let
-    # FIX: Investigate Vesktop aarpc broken on linux?
-    # seems to work on cachyos; external arRPC detects games but Vesktop doesnt show it
-    #Issue URL: https://github.com/ojsef39/dotfiles.nix/issues/698
-    useVesktop = true;
-    themeFile = "midnight-catppuccin-macchiato.theme.css";
-    vesktopThemePath =
-      if pkgs.stdenv.hostPlatform.isDarwin
-      then "/Users/${vars.user.name}/Library/Application Support/vesktop/themes/${themeFile}"
-      else "${config.xdg.configHome}/vesktop/themes/${themeFile}";
-    discordThemePath =
-      if pkgs.stdenv.hostPlatform.isDarwin
-      then "/Users/${vars.user.name}/Library/Application Support/Vencord/themes/${themeFile}"
-      else "${config.xdg.configHome}/Vencord/themes/${themeFile}";
-    themePath =
-      if useVesktop
-      then vesktopThemePath
-      else discordThemePath;
+    sunbird = config.programs.nixcord.discord.phoenix.sunbird;
+    # Catppuccin Macchiato values from midnight's Electron flavor, set as the Phoenix theme's @param defaults
+    catppuccinMacchiato = {
+      bg_4 = "#24273a";
+      bg_3 = "#1e2030";
+      bg_2 = "#363a4f";
+      bg_1 = "#494d64";
+      text_1 = "#eaedfb";
+      text_2 = "#cad3f5";
+      text_3 = "#b8c0e0";
+      text_4 = "#8087a2";
+      text_5 = "#5b6078";
+      border = "#757b99";
+      accent_1 = "#d6b9f8";
+      accent_2 = "#c8a2f6";
+      accent_3 = "#c8a2f6";
+      accent_4 = "#ba8af4";
+      accent_5 = "#ac73f2";
+    };
+    midnightTheme = pkgs.runCommand "midnight-catppuccin-macchiato.theme.css" {} ''
+      sed -E ${lib.concatStringsSep " " (lib.mapAttrsToList (param: color: "-e 's/^( \\* @param ${param} color )#[0-9a-f]{6}/\\1${color}/'") catppuccinMacchiato)} \
+        ${inputs.midnight-discord}/phoenix/midnight.theme.css > $out
+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (param: color: "grep -q '@param ${param} color ${color} ' $out") catppuccinMacchiato)}
+    '';
   in {
     imports = [inputs.nixcord.homeModules.nixcord];
 
     programs.nixcord = {
       enable = true;
-      discord = {
-        enable = !useVesktop;
-        silenceNoModClientWarning = true;
+      discord.phoenix = {
+        enable = true;
+        clientMod = "sunbird";
+        sunbird.themes.midnight = midnightTheme;
       };
-      vesktop = {
-        enable = useVesktop;
-        settings = {
-          discordBranch = "stable";
-          minimizeToTray = true;
-          arRPC = true;
-          customTitleBar =
-            if pkgs.stdenv.hostPlatform.isDarwin
-            then true
-            else false;
+      # NOTE: Vencord plugins from the Vesktop setup with no Sunbird equivalent:
+      # alwaysAnimate, betterFolders, betterGifPicker, betterRoleContext,
+      # betterSettings, betterUploadButton, crashHandler, experiments,
+      # fakeProfileThemes, favoriteEmojiFirst, fixImagesQuality,
+      # fullSearchContext, imageZoom, mentionAvatars, messageLinkEmbeds,
+      # noDevtoolsWarning, noOnboardingDelay, plainFolderIcon,
+      # previewMessage, quickMention, shikiCodeblocks, typingIndicator,
+      # typingTweaks, validReply, webScreenShareFixes, whoReacted
+      config.plugins.sunbird = {
+        desktop-themes = {
+          enable = true;
+          theme = "file:midnight.theme.css";
         };
-        # package = pkgs.vesktop.overrideAttrs (previousAttrs: {
-        #   patches =
-        #     previousAttrs.patches
-        #     ++ [
-        #       (pkgs.fetchpatch {
-        #         name = "micfix-68c19662909621f421bc4a896e9225e21d62b3ed.patch";
-        #         url = "https://gist.githubusercontent.com/ojsef39/b8d8190008869b8a868b998494e3f95d/raw/68c19662909621f421bc4a896e9225e21d62b3ed/micfix.patch";
-        #         sha256 = "sha256-orMoR0NmHKirNG/6qEr35gjKzkMjHltgkOzioo6gIfY=";
-        #       })
-        #     ];
-        # });
-      };
-      config = {
-        useQuickCss = false;
-        disableMinSize = true;
-        frameless = true;
-        enabledThemes = [themeFile];
-        plugins = {
-          alwaysAnimate.enable = true;
-          betterFolders = {
-            enable = true;
-            sidebar = false;
-            sidebarAnim = true;
-            closeAllFolders = true;
-            closeAllHomeButton = true;
-            forceOpen = true;
-          };
-          anonymiseFileNames = {
-            enable = true;
-            anonymiseByDefault = true;
-          };
-          betterGifPicker.enable = true;
-          betterRoleContext.enable = true;
-          betterSettings.enable = true;
-          betterUploadButton.enable = true;
-          biggerStreamPreview.enable = true;
-          callTimer.enable = true;
-          clearUrls.enable = true;
-          # customIdle = {
-          #   enable = true;
-          #   idleTimeout = 5.0;
-          #   remainInIdle = true;
-          # };
-          crashHandler.enable = true;
-          experiments = {
-            enable = true;
-            toolbarDevMenu = true;
-          };
-          fakeProfileThemes.enable = true;
-          favoriteEmojiFirst.enable = true;
-          fixImagesQuality.enable = true;
-          fullSearchContext.enable = true;
-          gameActivityToggle.enable = true;
-          imageZoom = {
-            enable = true;
-            size = 200.0;
-          };
-          memberCount.enable = true;
-          mentionAvatars.enable = true;
-          messageClickActions.enable = true;
-          messageLatency.enable = true;
-          messageLinkEmbeds.enable = true;
-          noDevtoolsWarning.enable = true;
-          noF1.enable = true;
-          noOnboardingDelay.enable = true;
-          permissionsViewer.enable = true;
-          pinDms.enable = true;
-          plainFolderIcon.enable = true;
-          previewMessage.enable = true;
-          quickMention.enable = true;
-          readAllNotificationsButton.enable = true;
-          reverseImageSearch.enable = true;
-          sendTimestamps.enable = true;
-          shikiCodeblocks = {
-            enable = true;
-            theme = "https://cdn.jsdelivr.net/gh/shikijs/textmate-grammars-themes@bc5436518111d87ea58eb56d97b3f9bec30e6b83/packages/tm-themes/themes/catppuccin-macchiato.json";
-          };
-          translate.enable = true;
-          typingIndicator.enable = true;
-          typingTweaks.enable = true;
-          validReply.enable = true;
-          viewRaw.enable = true;
-          voiceChatDoubleClick.enable = true;
-          webScreenShareFixes.enable = true;
-          whoReacted.enable = true;
-        };
+        anonymise-file-names.enable = true;
+        bigger-stream-preview.enable = true;
+        call-timer.enable = true;
+        clear-urls.enable = true;
+        double-click-voice-channel.enable = true;
+        game-activity-toggle.enable = true;
+        member-count.enable = true;
+        message-latency.enable = true;
+        no-f1.enable = true;
+        no-telemetry.enable = true;
+        permissions-viewer.enable = true;
+        platform-indicators.enable = true;
+        read-all.enable = true;
+        reverse-image-search.enable = true;
+        send-timestamps.enable = true;
+        taptap.enable = true;
+        translate.enable = true;
+        view-raw.enable = true;
       };
     };
 
-    # Download theme file
-    home.file =
-      {
-        ${themePath} = {
-          source = "${inputs.midnight-discord}/themes/flavors/${themeFile}";
-          force = true;
-        };
-      }
-      // (
-        if useVesktop
-        then {
-          # Quick CSS configuration
-          "${config.programs.nixcord.vesktop.configDir}/settings/quickCss.css" = {
-            text = ''
-              .titleBar_a934d8 {
-                display: none !important;
-              }
-            '';
-            force = true;
-          };
-        }
-        else {}
-      );
+    home.file."${sunbird.configDir}/themes/fonts" = {
+      source = "${inputs.midnight-discord}/phoenix/fonts";
+      recursive = true;
+    };
   };
 }

@@ -29,7 +29,7 @@
             "/System/Applications/Calendar.app"
             "/Applications/WhatsApp.app"
             "/System/Applications/Messages.app"
-            "${hmApps}/Vesktop.app"
+            "${hmApps}/Discord Phoenix.app"
             "/Applications/Nix Apps/Obsidian.app"
             "/Applications/Things3.app"
             "/Applications/Linear.app"
