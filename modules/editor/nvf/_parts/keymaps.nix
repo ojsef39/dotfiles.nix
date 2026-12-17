@@ -234,12 +234,14 @@ _: {
       key = "<leader>s";
       action = '':%s/\<<c-r><c-w>\>/<c-r><c-w>/gc<left><left><left>'';
       mode = "n";
+      silent = false;
       desc = "Search and replace word";
     }
     {
       key = "<leader>s";
       action = ''"zy:%s/\C<c-r>z/<c-r>z/gc<left><left><left>'';
       mode = "v";
+      silent = false;
       desc = "Search and replace selection";
     }
 
