@@ -11,3 +11,4 @@
   # Future packages can be added here...
 }
 // import ./notify {inherit pkgs;}
+// import ./rex {inherit pkgs;}
