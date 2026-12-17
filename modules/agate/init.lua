@@ -180,7 +180,7 @@ agate.rule({ app = "^(Microsoft )?Outlook$", space = "notes" })
 agate.rule({ app = "^Microsoft Teams$", space = "comms", follow = false }) -- Chat
 agate.rule({ title = "^Calendar | Microsoft Teams$", space = "notes" }) -- Meeting
 
-agate.rule({ app = "^Vesktop$", space = "comms", follow = false })
+agate.rule({ app = "^Discord$", space = "comms", follow = false })
 agate.rule({ app = "^Signal$", space = "comms", follow = false })
 agate.rule({ app = "^WhatsApp$", space = "comms", follow = false })
 agate.rule({ app = "^Messages$", space = "comms", follow = false })
