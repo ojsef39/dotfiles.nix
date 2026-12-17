@@ -52,6 +52,10 @@ in {
     plenary = {
       package = pkgs.vimPlugins.plenary-nvim;
     };
+    grug-far = {
+      package = pkgs.vimPlugins.grug-far-nvim;
+      setup = "require('grug-far').setup({})";
+    };
 
     # Treesitter incremental selection (restores functionality removed from main branch)
     treesitter-modules = {
