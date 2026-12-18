@@ -29,7 +29,8 @@
             left = scroll 0.4;
             right = scroll (-0.4);
           };
-          # Gesture button + left/right: hyper+N/P (next/previous workspace on this monitor), natural direction like macOS.
+          # Gesture button + left/right: hyper+N/P (next/previous workspace on this monitor), natural direction like macOS;
+          # up: hyper+O (overview, like Mission Control).
           buttons = [
             {
               cid = 195; # 0xc3, gesture button
@@ -52,6 +53,10 @@
                     {
                       direction = "Right";
                       key = "KEY_P";
+                    }
+                    {
+                      direction = "Up";
+                      key = "KEY_O";
                     }
                   ];
               };

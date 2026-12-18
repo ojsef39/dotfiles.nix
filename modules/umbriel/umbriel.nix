@@ -41,7 +41,7 @@
       {
         name = "comms";
         output = left;
-        match = "^([Vv]esktop|[Dd]iscord|[Ss]ignal|[Ww]hats[Aa]pp.*)$";
+        match = "^([Vv]esktop|[Dd]iscord|com[.]discord[.]libdiscord|[Ss]ignal|[Ww]hats[Aa]pp.*)$";
         silent = true;
       }
       {
