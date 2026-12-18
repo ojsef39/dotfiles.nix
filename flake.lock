@@ -1053,11 +1053,11 @@
     "smart-splits-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797005735,
-        "narHash": "sha256-oNxfPhOxQAjWTuw3fe8LqZdMmHJki6lKF3YzJ/yce1A=",
+        "lastModified": 1797610566,
+        "narHash": "sha256-3Dh7pW1AKqOXDzWDxhLuv0MrLjvBT59SZ0PGsGFPUSA=",
         "owner": "smart-splits-nvim",
         "repo": "smart-splits.nvim",
-        "rev": "6bca1b7ce2760d43e1cb0dc1d546184b4b67d373",
+        "rev": "3dac2b045fa6c7decd9ce0403df58eeb99397be0",
         "type": "github"
       },
       "original": {
