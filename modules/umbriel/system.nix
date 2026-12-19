@@ -39,6 +39,9 @@
         defaultSession = "umbriel";
       };
 
+      # Secret Service for Discord Phoenix and libsecret apps. Keyring has a blank password: autologin gives PAM nothing to unlock it with.
+      gnome.gnome-keyring.enable = true;
+
       upower.enable = true; # Noctalia's battery widget (the MX Master via hidpp)
       power-profiles-daemon.enable = true;
 
