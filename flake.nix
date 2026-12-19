@@ -109,6 +109,10 @@
       url = "github:ddikman/archive-linear-issue";
       flake = false;
     };
+    beamng-earth = {
+      url = "github:TecnaGamer/BeamNG.Earth";
+      flake = false;
+    };
     catppuccin-wallpapers = {
       url = "github:orangci/walls-catppuccin-mocha";
       flake = false;

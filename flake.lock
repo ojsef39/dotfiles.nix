@@ -53,6 +53,22 @@
         "type": "github"
       }
     },
+    "beamng-earth": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797460477,
+        "narHash": "sha256-zEVjZBTD+4omEIvc8JV2b/qmvXV2NPBZPZj+qCUtScc=",
+        "owner": "TecnaGamer",
+        "repo": "BeamNG.Earth",
+        "rev": "d23d73bdd88000233db866382c1bde7c55e2e3c4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "TecnaGamer",
+        "repo": "BeamNG.Earth",
+        "type": "github"
+      }
+    },
     "catppuccin": {
       "inputs": {
         "nixpkgs": [
@@ -963,6 +979,7 @@
       "inputs": {
         "agate": "agate",
         "archive-linear-issue": "archive-linear-issue",
+        "beamng-earth": "beamng-earth",
         "catppuccin": "catppuccin",
         "catppuccin-wallpapers": "catppuccin-wallpapers",
         "claude-code": "claude-code",
