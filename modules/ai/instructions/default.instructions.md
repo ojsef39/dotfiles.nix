@@ -13,6 +13,8 @@ Only fall back to `gh` if the required operation has no MCP equivalent.
 This system uses Nix. If a tool is not in PATH, run it with:
 `nix run nixpkgs#<package> -- [args]`
 
+Pass `--option post-build-hook ""` to every `nix build`, `nix run`, `nix shell` and `nix develop` you run yourself. Nix's post-build hook pushes each build to the Cachix cache, which slows test builds and uploads them.
+
 ## Positive control
 
 Make sure your commands actually work!
