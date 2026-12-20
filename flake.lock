@@ -955,6 +955,35 @@
         "type": "github"
       }
     },
+    "rex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797627953,
+        "narHash": "sha256-/86O/h8IqboZ6yY7YAqnEbWsnFx9L4wj4vID86+ePfE=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.1.0-preview.1.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
+      }
+    },
+    "rex-app": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-/FwJj1eVboKTqAilQ8nGWNr4d1kUObk7T6O3Tw9Mudo=",
+        "type": "file",
+        "url": "https://blob.superlogical.com/download/rex-app/preview/latest.dmg"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://blob.superlogical.com/download/rex-app/preview/latest.dmg"
+      }
+    },
     "rom": {
       "inputs": {
         "nixpkgs": [
@@ -1004,6 +1033,8 @@
         "noctalia-community-plugins": "noctalia-community-plugins",
         "noctalia-plugins": "noctalia-plugins",
         "nvf": "nvf",
+        "rex": "rex",
+        "rex-app": "rex-app",
         "rom": "rom",
         "smart-splits-backend-kitty": "smart-splits-backend-kitty",
         "smart-splits-backend-rex": "smart-splits-backend-rex",
