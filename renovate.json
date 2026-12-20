@@ -17,7 +17,7 @@
     {
       "description": "Third-party code, review before merging",
       "matchManagers": ["nix"],
-      "matchDepNames": ["archive-linear-issue", "catppuccin-wallpapers"],
+      "matchDepNames": ["archive-linear-issue", "beamng-earth", "catppuccin-wallpapers"],
       "automerge": false
     }
   ]
