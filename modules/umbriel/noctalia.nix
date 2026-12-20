@@ -19,6 +19,11 @@
       hash = "sha256-RNS23zLUoLsELrnHbCGK/EsFZJBuiXJvQQqZoRMW5cM=";
     };
     font = "Maple Mono NF";
+    kube-faults = pkgs.writeShellApplication {
+      name = "kube-faults";
+      text = builtins.readFile ./kube-faults.sh;
+      runtimeInputs = [pkgs.coreutils pkgs.jq pkgs.kubectl];
+    };
     # Firefox only saves its session when its windows close; on SIGTERM it exits like a crash.
     graceful-power = pkgs.writeShellApplication {
       name = "graceful-power";
@@ -128,11 +133,12 @@
       extraPackages = [
         pkgs.ddcutil
         pkgs.gpu-screen-recorder
+        kube-faults
         pkgs.slurp
       ];
       settings = {
         plugins = {
-          enabled = ["noctalia/screen_recorder"];
+          enabled = ["noctalia/screen_recorder" "ojsef39/kube-faults"];
           # An explicit source list replaces the defaults, so both repositories are pinned here.
           source = [
             {
@@ -145,6 +151,12 @@
               name = "community";
               kind = "path";
               location = "${inputs.noctalia-community-plugins}";
+              enabled = true;
+            }
+            {
+              name = "local";
+              kind = "path";
+              location = "${./noctalia-plugins}";
               enabled = true;
             }
           ];
@@ -197,7 +209,7 @@
           center = ["audio_visualizer"];
           compositor_blur = false;
           concave_edge_corners = true;
-          end = ["recorder" "group:g1" "tray"];
+          end = ["recorder" "group:g1" "kube" "tray"];
           font_family = font;
           margin_edge = 0;
           margin_ends = "0%";
@@ -359,6 +371,7 @@
             show_labels = false;
           };
           recorder.type = "noctalia/screen_recorder:recorder";
+          kube.type = "ojsef39/kube-faults:status";
         };
       };
     };

@@ -20,21 +20,7 @@
       };
     };
 
-    kube-cred = pkgs.writeShellApplication {
-      name = "kube-cred";
-      text = builtins.readFile ./kube-cred.sh;
-      runtimeInputs = [(baseLib.mkOpPkg pkgs)] ++ (with pkgs; [coreutils jq openssl]);
-    };
-
-    talos_kube_rotate = pkgs.writeShellApplication {
-      name = "talos_kube_rotate";
-      text = builtins.readFile ./kube-rotate.sh;
-      runtimeEnv = {
-        TALOS_VAULT = vault;
-        TALOS_CLUSTERS = lib.concatStringsSep " " (lib.attrNames clusters);
-      };
-      runtimeInputs = [(baseLib.mkOpPkg pkgs)] ++ (with pkgs; [coreutils jq yq-go]);
-    };
+    oidcUser = "oidc@hla1";
 
     perCluster = f: lib.mapAttrsToList f clusters;
 
@@ -48,31 +34,35 @@
           certificate-authority = "${c.ca}";
         };
       });
-      users = perCluster (item: c: {
-        name = "admin@${c.name}";
-        user.exec = {
-          apiVersion = "client.authentication.k8s.io/v1";
-          interactiveMode = "IfAvailable";
-          command = lib.getExe kube-cred;
-          env = [
-            {
-              name = "KUBE_CRED_ITEM";
-              value = "op://${vault}/kube-${item}";
-            }
-          ];
-        };
-      });
+      # Both clusters trust the same authentik client, so one login covers both
+      users = [
+        {
+          name = oidcUser;
+          user.exec = {
+            apiVersion = "client.authentication.k8s.io/v1";
+            interactiveMode = "IfAvailable";
+            command = lib.getExe' pkgs.kubelogin-oidc "kubectl-oidc_login";
+            args = [
+              "get-token"
+              "--oidc-issuer-url=https://auth.jhofer.org/application/o/kubernetes-hla1/"
+              "--oidc-client-id=kubernetes-hla1"
+              "--oidc-extra-scope=profile"
+              "--oidc-extra-scope=offline_access"
+            ];
+          };
+        }
+      ];
       contexts = perCluster (_: c: {
         name = "admin@${c.name}";
         context = {
           cluster = c.name;
-          user = "admin@${c.name}";
+          user = oidcUser;
           namespace = "default";
         };
       });
     };
   in {
-    home.packages = [kube-cred talos_kube_rotate];
+    home.packages = [pkgs.kubelogin-oidc];
 
     # A regular file, so kubectl can still write current-context; that value survives rebuilds
     home.activation.kubeConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''

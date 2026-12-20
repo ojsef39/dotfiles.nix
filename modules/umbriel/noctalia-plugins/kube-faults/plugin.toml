@@ -1,0 +1,13 @@
+id = "ojsef39/kube-faults"
+name = "Kube Faults"
+version = "0.1.0"
+plugin_api = 24
+author = "ojsef39"
+license = "MIT"
+dependencies = ["kube-faults"]
+icon = "hexagon"
+description = "Faulted pods per cluster, by sofka's ctrl+z rule."
+
+[[widget]]
+id = "status"
+entry = "widget.luau"
