@@ -1,4 +1,4 @@
-# Talos and Kubernetes credentials from 1Password
+# Talos and Kubernetes credentials
 
 ## Layout
 
@@ -7,31 +7,39 @@ talosconfig, the kube name, the API server and the cluster CA (`modules/talos/*-
 
 - talosconfig: only in 1Password, field `text` of `op://JHC/<cluster>`. `talos_context`
   picks the cluster, the `talosctl` fish function streams the config through a FIFO per call.
-- Admin client cert and key: `op://JHC/kube-<cluster>`, fields `certificate` and `key`.
-- `~/.kube/config`: written on every rebuild as a regular file without secrets. Each user
-  runs `kube-cred` through an exec block, which reads the cert from 1Password. The
-  `current-context` survives rebuilds, manual edits do not.
+- `~/.kube/config`: written on every rebuild as a regular file without secrets. All contexts
+  use the user `oidc@hla1`, which runs kubelogin (`kubectl-oidc_login get-token`) against the
+  authentik client `kubernetes-hla1`. The `current-context` survives rebuilds, manual edits do not.
+- Tokens: `~/.kube/cache/oidc-login`. The id_token is refreshed with the refresh token, the
+  browser only opens when that one has expired too.
+- Access: membership in the authentik group `kubernetes-admins` (cluster-admin, bound in fleet
+  `infra/kube-system/oidc-rbac`). Usernames and groups carry the `oidc:` prefix.
 
-## Rotate the admin cert
-
-The cert from `talosctl kubeconfig` is valid for a year. `kube-cred` refuses an expired one
-and says so. Mint a new one and store it:
+## Force a new login
 
 ```fish
-talos_kube_rotate talos-dev-hla1
+kubectl oidc-login clean
 ```
 
-The script stores PEM through a piped JSON template, which keeps line breaks in concealed
-fields (pasting into the UI does not, see [multi-line secrets](./1password-multiline-secrets.md)).
-Other machines pick up the new cert on the next `kubectl` call. The old cert stays valid until
-it expires: Kubernetes cannot revoke client certs.
+## Break-glass (authentik or OIDC down)
+
+The Talos API does not depend on Kubernetes auth. Mint a one-off admin kubeconfig, use it,
+delete it: the cert is a one-year `system:masters` cert that cannot be revoked.
+
+```fish
+talos_context
+set -l kc (mktemp)
+talosctl kubeconfig $kc --nodes <control-plane hostname> --force
+kubectl --kubeconfig $kc get nodes
+rm $kc
+```
 
 ## Add a cluster
 
 1. Store the talosconfig in 1Password as an "API Credential" item in `JHC`, field `text`.
 2. Add the cluster's CA as `modules/talos/<cluster>-ca.crt` (public, from any kubeconfig's
    `certificate-authority-data`, base64-decoded) and an entry in `clusters`.
-3. Rebuild, then `talos_kube_rotate <cluster>` to mint the first cert.
+3. In fleet, give the cluster the `KubeAuthenticationConfig` patch and the `oidc-rbac` Kustomization.
 
 ## Verify
 
@@ -39,3 +47,5 @@ it expires: Kubernetes cannot revoke client certs.
 kubectl config use-context admin@talos-dev
 kubectl auth whoami
 ```
+
+`whoami` shows `oidc:<username>` with the group `oidc:kubernetes-admins`.
