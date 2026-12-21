@@ -1,6 +1,9 @@
 _: {
   # Also published as the flake's `lib` output for downstream use.
   flake.lib = rec {
+    # ghq-style path of this repo.
+    baseRepo = "github.com/ojsef39/dotfiles.nix";
+
     # Return the 1Password SSH agent socket path for the given platform.
     # Usage: baseLib.mkOpAgentSock pkgs
     mkOpAgentSock = pkgs:
