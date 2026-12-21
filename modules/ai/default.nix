@@ -4,6 +4,7 @@
     lib,
     pkgs,
     vars,
+    baseLib,
     ...
   }: let
     cfg = config.ai;
@@ -11,7 +12,7 @@
     excludedMcpServers = lib.unique (lib.concatLists (lib.attrValues cfg.mcpExclude));
 
     ghqRoot = "${config.home.homeDirectory}/${vars.git.ghq}";
-    baseRepo = "github.com/ojsef39/dotfiles.nix";
+    inherit (baseLib) baseRepo;
 
     dotfilesInstructions = pkgs.writeTextDir "dotfiles.instructions.md" ''
       ---

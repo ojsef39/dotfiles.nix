@@ -9,6 +9,7 @@
     # Claude Code reads these only from ~/.claude.json, which it also writes itself.
     globalConfig = {
       copyOnSelect = false;
+      autoConnectIde = true;
     };
     # claude-code uses dashes: "claude-sonnet-4-6"
     # claudeModel = builtins.replaceStrings ["."] ["-"] cfg.model;

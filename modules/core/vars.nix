@@ -1,4 +1,10 @@
-{lib, ...}: {
+{
+  lib,
+  config,
+  ...
+}: let
+  inherit (config.flake.lib) baseRepo;
+in {
   # The one thing a consuming configuration must supply. An option rather than a
   # specialArg so missing keys are named errors, defaults live in one place, and
   # a consumer can override a single key. Freeform: consumers may add own keys.
@@ -48,12 +54,22 @@
                 };
                 dotfiles = lib.mkOption {
                   type = lib.types.str;
-                  description = "ghq-style path of the dotfiles repo itself, e.g. github.com/ojsef39/dotfiles.nix.";
+                  default = baseRepo;
+                  description = "ghq-style path of this configuration's own dotfiles repo.";
                 };
                 url = lib.mkOption {
                   type = lib.types.str;
                   default = "";
-                  description = "Primary git forge host. Empty disables the forge-specific ghq sync.";
+                  description = "Primary git forge host.";
+                };
+                repos = lib.mkOption {
+                  type = lib.types.attrsOf (lib.types.attrsOf (lib.types.listOf lib.types.str));
+                  default = {};
+                  example = {"github.com".ojsef39 = ["dotfiles.nix"];};
+                  description = ''
+                    Extra repos that activation clones or updates with ghq, as repo names grouped by host, then owner.
+                    Definitions merge: set it in a vars file for one configuration, or from `flake.modules.generic.base` for all of them.
+                  '';
                 };
                 customServices = lib.mkOption {
                   type = lib.types.listOf (lib.types.attrsOf lib.types.str);

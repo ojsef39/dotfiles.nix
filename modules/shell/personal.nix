@@ -1,23 +1,7 @@
 {
-  flake.modules.homeManager.personal = {
-    pkgs,
-    vars,
-    ...
-  }: {
+  flake.modules.homeManager.personal = {pkgs, ...}: {
     programs.fish = {
       functions = {
-        renovate_summary = ''
-          pipx install tabulate
-          set -l venv_path ~/.local/pipx/venvs/tabulate
-          set -l old_pythonpath $PYTHONPATH
-          set -gx PYTHONPATH $venv_path/lib/python*/site-packages $PYTHONPATH
-          set -l old_path $PATH
-          set -gx PATH $venv_path/bin $PATH
-          python3 $HOME/${vars.git.ghq}/github.com/ojsef39/renovate-dependency-summary-no-config/renovate-summary.py
-          set -gx PYTHONPATH $old_pythonpath
-          set -gx PATH $old_path
-        '';
-
         renovate_debug = ''
           set -l token (gh auth token)
 
