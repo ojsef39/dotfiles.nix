@@ -15,6 +15,7 @@
     home.activation = {
       ghqGetRepos = lib.hm.dag.entryAfter ["linkGeneration"] ''
         export PATH=$PATH:/usr/bin:${pkgs.git}/bin
+        export GIT_TERMINAL_PROMPT=0
         ${lib.concatMapStrings (repo: ''
             ${pkgs.ghq}/bin/ghq get -u https://${repo} 2>&1 | grep -E "clone|update|error:" || true
           '')
