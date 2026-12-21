@@ -58,7 +58,7 @@ jobs:
       - name: Install Just
         uses: extractions/setup-just@v4
         with:
-          just-version: "1.59.0"
+          just-version: "1.60.0"
 
       - name: Run statix linter
         run: |
