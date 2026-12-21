@@ -12,6 +12,25 @@
 in {
   # nvf pins smart-splits v2, which predates pluggable mux backends.
   lazy.plugins.smart-splits.package = lib.mkForce (mkPlugin "smart-splits" inputs.smart-splits-nvim);
+  # nvf maps smart-splits in normal mode only; Rex/kitty forward ctrl+hjkl to
+  # nvim in visual mode too, where the key would otherwise do nothing.
+  lazy.plugins.smart-splits.keys =
+    lib.mapAttrsToList (key: act: {
+      inherit key;
+      desc = "smart-splits ${act}";
+      action = "function() require('smart-splits').${act}() end";
+      mode = "x";
+      lua = true;
+    }) {
+      "<C-h>" = "move_cursor_left";
+      "<C-j>" = "move_cursor_down";
+      "<C-k>" = "move_cursor_up";
+      "<C-l>" = "move_cursor_right";
+      "<A-h>" = "resize_left";
+      "<A-j>" = "resize_down";
+      "<A-k>" = "resize_up";
+      "<A-l>" = "resize_right";
+    };
 
   extraPlugins = {
     # Lets smart-splits.nvim move/resize across kitty windows, as a fallback
