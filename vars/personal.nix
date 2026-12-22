@@ -32,6 +32,6 @@ rec {
     "Personal"
     "JHC"
   ];
-  masApps.enable = true;
+  masApps.enable = false;
   nvim.cord.allowList = ["github.com/" "gitlab.die-linke.de/"];
 }
