@@ -503,11 +503,11 @@
     "midnight-discord": {
       "flake": false,
       "locked": {
-        "lastModified": 1797479307,
-        "narHash": "sha256-c66XRnjEqMpbklzOm7aqrlWkF9Ukw5sqmbAmlKobmqQ=",
+        "lastModified": 1797915492,
+        "narHash": "sha256-wb5be+/hheti+30elGnbX8+0mQaaltedFFB3shAB08g=",
         "owner": "refact0r",
         "repo": "midnight-discord",
-        "rev": "614a634089caa2b722ee9f954d009a12a85c44f3",
+        "rev": "bc1e53fd47d37e2741815d6d973686e8fe654d14",
         "type": "github"
       },
       "original": {
