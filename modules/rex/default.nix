@@ -9,6 +9,8 @@
 #   alt+- / alt+shift+- send more than one key or a non-US character.
 # - f1 scrollback-in-less, ctrl+shift+r layout rotate, tmux copy-mode tables.
 {
+  flake.modules.generic.base.vars.cachix.ignorePatterns = ["rex-app-*"];
+
   flake.modules.homeManager.base = {
     inputs,
     lib,
@@ -185,22 +187,7 @@
       home = {
         # `rex-track <command>` reports working/done/error for any command (OSC 7501)
         # `rex-sofka` opens sofka on talos-dev and talos-live side by side
-        packages = [pkgs.rex-track pkgs.rex-sofka resumeWrap];
-
-        # Only installs when missing: Rex updates itself (RexAppUpdateAutomation below).
-        activation.rexInstall = lib.hm.dag.entryAfter ["writeBoundary"] ''
-          if [ ! -d "/Applications/Rex.app" ]; then
-            rexTmp=$(/usr/bin/mktemp -d)
-            if run /usr/bin/hdiutil attach -quiet -nobrowse -readonly -mountpoint "$rexTmp/mnt" ${inputs.rex-app} \
-              && run /usr/bin/ditto "$rexTmp/mnt/Rex.app" "/Applications/Rex.app"; then
-              verboseEcho "Installed Rex"
-            else
-              warnEcho "Rex not installed: mounting or copying the dmg failed"
-            fi
-            [ -d "$rexTmp/mnt" ] && /usr/bin/hdiutil detach -quiet "$rexTmp/mnt" || true
-            /bin/rm -rf "$rexTmp"
-          fi
-        '';
+        packages = [pkgs.rex-app pkgs.rex-track pkgs.rex-sofka resumeWrap];
 
         # The themes cannot go through targets.darwin.defaults: Rex keeps imported
         # themes as JSON data, which a plist attrset cannot express. Writing the key
@@ -214,7 +201,9 @@
       # Rex stores its preferences as flat, dotted keys next to app state in one
       # domain. Only preferences are set here; `defaults import` merges.
       targets.darwin.defaults."com.superlogical.rex" = {
-        RexAppUpdateAutomation = "install";
+        # Updates come from nixkit's rex-app; "notify" is the lowest level Rex has
+        RexAppUpdateAutomation = "notify";
+        SUEnableAutomaticChecks = false;
         RexAppUpdateChannel = "preview";
 
         "rex.agents.names-sessions" = true;

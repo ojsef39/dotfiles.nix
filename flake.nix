@@ -107,10 +107,6 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    rex-app = {
-      url = "https://blob.superlogical.com/download/rex-app/preview/latest.dmg";
-      flake = false;
-    };
 
     # ==== Pinned sources ====
     archive-linear-issue = {
