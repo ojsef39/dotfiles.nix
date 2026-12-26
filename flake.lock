@@ -56,11 +56,11 @@
     "beamng-earth": {
       "flake": false,
       "locked": {
-        "lastModified": 1797460477,
-        "narHash": "sha256-zEVjZBTD+4omEIvc8JV2b/qmvXV2NPBZPZj+qCUtScc=",
+        "lastModified": 1797915612,
+        "narHash": "sha256-vEsy2ZPzEg3sriOgcwnkeu34t3S7qiQ62xGMAZH+7vw=",
         "owner": "TecnaGamer",
         "repo": "BeamNG.Earth",
-        "rev": "d23d73bdd88000233db866382c1bde7c55e2e3c4",
+        "rev": "8c09ea1d64a49fd1f9ee9e0eda95ba7edce76d9b",
         "type": "github"
       },
       "original": {
