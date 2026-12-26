@@ -113,6 +113,7 @@
         # };
         settings = {
           notARepository = "quit";
+          update.method = "never";
           git.overrideGpg = true;
           services = lazygitServices;
           customCommands = [
