@@ -19,6 +19,16 @@ _: {
       then "${pkgs._1password-cli}/bin/op"
       else "/run/wrappers/bin/op";
 
+    # `op run --` for MCP servers: concurrent starts share one 1Password prompt.
+    # flock -o keeps the background `op daemon` from inheriting the lock.
+    # Usage: baseLib.mkOpRun pkgs
+    mkOpRun = pkgs: let
+      op = mkOpBin pkgs;
+    in "${pkgs.writeShellScript "op-run" ''
+      ${pkgs.flock}/bin/flock -o "''${XDG_RUNTIME_DIR:-''${TMPDIR:-/tmp}}/op-run.lock" ${op} signin </dev/null >/dev/null
+      exec ${op} run -- "$@"
+    ''}";
+
     # mkOpBin as a package with only bin/op, for runtimeInputs: it wins over a
     # devshell's store op on the inherited PATH.
     # Usage: baseLib.mkOpPkg pkgs

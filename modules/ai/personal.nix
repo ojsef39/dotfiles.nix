@@ -14,10 +14,8 @@
     # no env in which to put a CA bundle. mcp-remote bridges it back to stdio,
     # which restores both.
     mkRadar = env: {
-      command = baseLib.mkOpBin pkgs;
+      command = baseLib.mkOpRun pkgs;
       args = [
-        "run"
-        "--"
         "${pkgs.mcp-remote}/bin/mcp-remote"
         "https://kube-radar.${env}.k8.hla1.jhofer.lan/mcp"
         "--header"
@@ -134,10 +132,8 @@
       # Linear's hosted MCP (https://mcp.linear.app/mcp), bridged to stdio via
       # mcp-remote and authenticated with the Linear API key as a bearer token.
       "linear" = {
-        command = baseLib.mkOpBin pkgs;
+        command = baseLib.mkOpRun pkgs;
         args = [
-          "run"
-          "--"
           "${pkgs.mcp-remote}/bin/mcp-remote"
           "https://mcp.linear.app/mcp"
           "--header"
