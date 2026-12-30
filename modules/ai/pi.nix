@@ -135,8 +135,8 @@
           cfg.mcpPartialServers.pi
           // {
             exa = {
-              command = baseLib.mkOpBin pkgs;
-              args = ["run" "--" "npx" "-y" "exa-mcp-server"];
+              command = baseLib.mkOpRun pkgs;
+              args = ["npx" "-y" "exa-mcp-server"];
               env.EXA_API_KEY = "op://Personal/Exa/api_key";
               lifecycle = "keep-alive";
             };
