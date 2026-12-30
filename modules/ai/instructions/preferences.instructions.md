@@ -61,6 +61,13 @@ Never touch secrets yourself. Don't read secret stores or files holding credenti
 - Plans, next steps and future work go in the Linear ticket.
 - No "Pre-reqs" / "Out of scope" / "Related: JHC-X" sections in descriptions; Linear relations cover that. External links (PRs, docs) are fine.
 - Bare `#1234` autolinks to JHOFER-Cloud/fleet. Write other repos' issues and PRs as full links: `[owner#1234](https://github.com/owner/repo/pull/1234)`.
+- Move the ticket's status as the work moves, without being asked:
+  - `Work in progress`: when starting on it
+  - `In Review`: PR open, or commits ready and waiting for the user's review
+  - `On Hold`: blocked by another ticket (set the relation) or parked by the user
+  - `Waiting (external factor)`: blocked on upstream, a vendor or a delivery (link it)
+  - `Done`: only once it is deployed and verified everywhere it has to run (for fleet: dev and live), not at merge
+- Tick description checkboxes when the step is verified. Leave `Triage`, `Backlog`, `Open` and `Next` to the user.
 - The team has both `Canceled` (`7ed48b1e-9b29-4652-a8eb-3c2c54b7ed30`) and `Duplicate` (`84aac15f-1235-4c53-afd6-d01b83821c58`) as canceled-type statuses, and name matching picks Duplicate. Set cancel states by ID.
 
 ## Working with the user
