@@ -996,11 +996,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798068648,
-        "narHash": "sha256-wBK2FTDZr6MfdNZXNseA2FVPqgjEDGy/Yq73+9EZM7E=",
+        "lastModified": 1798673324,
+        "narHash": "sha256-8oqTasLbcSi0vMpAW0j66SJEXTZ/Zbhu0f4nfn3S/Ro=",
         "owner": "manic-systems",
         "repo": "rom",
-        "rev": "ab7d23b2b9a19c00a63905212c9a09936a78cf51",
+        "rev": "0833f9185da34a537c2be70dcc60e53308da0cec",
         "type": "github"
       },
       "original": {
