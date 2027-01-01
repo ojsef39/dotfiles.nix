@@ -1141,11 +1141,11 @@
     "sofka-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1798638659,
-        "narHash": "sha256-qgOyAhhx8JqZ/ykHU/GKbNlCEhzkjlQD907YK+9j/yY=",
+        "lastModified": 1798710540,
+        "narHash": "sha256-kfPh+E1oBE/bqBLjGLhh34iWbToVMdJjbo7AlVu2jkw=",
         "owner": "nklmilojevic",
         "repo": "sofka-plugins",
-        "rev": "f881ab1aeadbb8799597dee1a331281e23b2266e",
+        "rev": "0748ecbfb4c7b036d76f912ceffcb4b5578e02ad",
         "type": "github"
       },
       "original": {
