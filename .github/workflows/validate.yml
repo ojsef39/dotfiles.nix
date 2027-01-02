@@ -153,16 +153,20 @@ jobs:
         run: |
           spicetify=".#${{ matrix.config_attr }}.${{ matrix.nix_host }}.config.home-manager.users.josefhofer.programs.spicetify"
 
+          # Re-pinning an unchanged path adds a revision, which would push older versions out.
           pin() {
             cachix push ojsef39 "$2"
-            cachix pin ojsef39 "$1" "$2" --keep-revisions 1
+            pinned=$(curl -fsS https://app.cachix.org/api/v1/cache/ojsef39/pin | jq -r --arg name "$1" '.[] | select(.name == $name) | .lastRevision.storePath')
+            if [ "$pinned" != "$2" ]; then
+              cachix pin ojsef39 "$1" "$2" --keep-revisions "$3"
+            fi
           }
 
           app=$(nix build --no-link --print-out-paths "$spicetify.spicedSpotify")
-          pin spicetify-catppuccin-darwin "$app"
+          pin spicetify-catppuccin-darwin "$app" 1
 
           if dmg=$(nix build --no-link --print-out-paths "$spicetify.spotifyPackage.src"); then
-            pin spotify-dmg-darwin "$dmg"
+            pin spotify-dmg-darwin "$dmg" 5
           else
             echo "::warning::Spotify .dmg could not be downloaded, its pin was not updated"
           fi
