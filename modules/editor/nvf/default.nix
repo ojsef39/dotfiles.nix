@@ -33,19 +33,23 @@
                 flavour = "macchiato";
                 transparent_background = true;
                 float.transparent = true;
+                custom_highlights = {
+                  LineNrAbove.fg = "#403d52";
+                  LineNr = {
+                    fg = "#c4a7e7";
+                    style = ["bold"];
+                  };
+                  LineNrBelow.fg = "#403d52";
+                };
               };
             };
             catppuccin.integrations = {
+              dap.enable = true;
+              dap_ui.enable = true;
               gitsigns.enable = true;
               navic.enable = true;
               noice.enable = true;
             };
-            extraConfig = ''
-              -- Custom LineNr highlights
-              vim.api.nvim_set_hl(0, "LineNrAbove", { fg = "#403d52", bold = false })
-              vim.api.nvim_set_hl(0, "LineNr", { fg = "#c4a7e7", bold = true })
-              vim.api.nvim_set_hl(0, "LineNrBelow", { fg = "#403d52", bold = false })
-            '';
           };
         }
 
