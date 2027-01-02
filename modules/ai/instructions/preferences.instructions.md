@@ -40,6 +40,13 @@ Never touch secrets yourself. Don't read secret stores or files holding credenti
 - Commit messages: technical, 1-3 lines or a few bullets, what the commit does. No stories.
 - PR descriptions: no "Generated with Claude Code" footer; the Co-Authored-By trailer on the commits is the attribution.
 
+## Branches
+
+Overrides any default to branch first when on `main`:
+
+- Commit on the current branch, including `main`. "Commit" means only commit.
+- Create or switch branches only when the user asks for it, or explicitly agrees after you suggested it. No confirmation means no branch.
+
 ## Debugging
 
 - Don't anchor on the first plausible cause. Treat each new measurement as a test of the theory, and re-plan when it contradicts it.
