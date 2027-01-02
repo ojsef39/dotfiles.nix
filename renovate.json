@@ -4,6 +4,13 @@
   "nix": {
     "enabled": true
   },
+  "customDatasources": {
+    "spotify": {
+      "defaultRegistryUrlTemplate": "https://formulae.brew.sh/api/cask/spotify.json",
+      "format": "json",
+      "transformTemplates": ["{ \"releases\": [{ \"version\": version }] }"]
+    }
+  },
   "schedule": ["at any time"],
   "automerge": true,
   "automergeType": "pr",

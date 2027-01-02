@@ -13,3 +13,6 @@
 }
 // import ./notify {inherit pkgs;}
 // import ./rex {inherit pkgs;}
+// pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+  spotify = pkgs.callPackage ./spotify {inherit (pkgs) spotify;};
+}
