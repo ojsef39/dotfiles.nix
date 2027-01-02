@@ -143,7 +143,7 @@ jobs:
           export NIX_CONFIG="extra-substituters = $subs
           extra-trusted-substituters = $subs
           extra-trusted-public-keys = $keys"
-          nix run nixpkgs#nh -- ${{ matrix.nix_cmd }} build -L --no-nom -H ${{ matrix.nix_host }} .
+          nix run nixpkgs#nh -- ${{ matrix.nix_cmd }} build -L --no-rom -H ${{ matrix.nix_host }} .
 
       - name: Pin Spotify in Cachix
         # nixpkgs fetches the Spotify .dmg from web.archive.org, which rate limits (429) once Cachix has garbage collected it.
