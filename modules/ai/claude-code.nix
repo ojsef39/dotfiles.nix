@@ -22,15 +22,15 @@
     #   "@server"            → mcp__server                 (direct via --mcp-config)
     expandMcpCalls = calls:
       lib.flatten (lib.mapAttrsToList (server: tools: let
-        id =
-          if lib.hasPrefix "claude.ai/" server
-          then "mcp__claude_ai_${lib.removePrefix "claude.ai/" server}"
-          else if lib.hasPrefix "@" server
-          then "mcp__${lib.removePrefix "@" server}"
-          else "mcp__plugin_hm_${builtins.replaceStrings ["/" "."] ["_" "_"] server}";
-      in
-        map (tool: "${id}__${tool}") tools)
-      calls);
+          id =
+            if lib.hasPrefix "claude.ai/" server
+            then "mcp__claude_ai_${lib.removePrefix "claude.ai/" server}"
+            else if lib.hasPrefix "@" server
+            then "mcp__${lib.removePrefix "@" server}"
+            else "mcp__plugin_hm_${builtins.replaceStrings ["/" "."] ["_" "_"] server}";
+        in
+          map (tool: "${id}__${tool}") tools)
+        calls);
   in {
     ai.claude.globalConfigFiles = ["${config.home.homeDirectory}/.claude.json"];
 

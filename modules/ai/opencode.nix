@@ -28,8 +28,8 @@
 
     expandMcpCalls = calls:
       lib.flatten (lib.mapAttrsToList (server: tools:
-        map (tool: rule "${sanitize server}_${sanitize tool}" "*" "allow") tools)
-      calls);
+          map (tool: rule "${sanitize server}_${sanitize tool}" "*" "allow") tools)
+        calls);
 
     # Same shape home-manager's opencode module writes for programs.mcp.servers.
     toOpencodeMcp = s:

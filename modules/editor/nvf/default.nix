@@ -26,39 +26,21 @@
           # Theme
           theme = {
             enable = true;
-            name = "catppuccin";
-            style = "macchiato";
-            transparent = true;
+            default = "catppuccin";
+            themes.catppuccin = {
+              enable = true;
+              setupOpts = {
+                flavour = "macchiato";
+                transparent_background = true;
+                float.transparent = true;
+              };
+            };
+            catppuccin.integrations = {
+              gitsigns.enable = true;
+              navic.enable = true;
+              noice.enable = true;
+            };
             extraConfig = ''
-              require("catppuccin").setup({
-                flavour = "macchiato",
-                transparent_background = true,
-                float = {
-                  transparent = true,
-                  solid = false,
-                },
-                show_end_of_buffer = false,
-                term_colors = true,
-                no_italic = false,
-                no_bold = false,
-                no_underline = false,
-                styles = {
-                  comments = { "italic" },
-                  conditionals = { "italic" },
-                },
-                default_integrations = true,
-                integrations = {
-                  gitsigns = true,
-                  treesitter = true,
-                  dap = true,
-                  dap_ui = true,
-                  mini = {
-                    enabled = true,
-                    indentscope_color = "",
-                  },
-                },
-              })
-
               -- Custom LineNr highlights
               vim.api.nvim_set_hl(0, "LineNrAbove", { fg = "#403d52", bold = false })
               vim.api.nvim_set_hl(0, "LineNr", { fg = "#c4a7e7", bold = true })
