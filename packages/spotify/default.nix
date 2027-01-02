@@ -1,4 +1,5 @@
 # TODO: drop once nixpkgs stops fetching this from web.archive.org, which blocks Nix:
+# Issue URL: https://github.com/ojsef39/dotfiles.nix/issues/3150
 # https://github.com/NixOS/nixpkgs/issues/610250
 {
   spotify,
