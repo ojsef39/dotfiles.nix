@@ -145,3 +145,24 @@ jobs:
           extra-trusted-public-keys = $keys"
           nix run nixpkgs#nh -- ${{ matrix.nix_cmd }} build -L --no-nom -H ${{ matrix.nix_host }} .
 
+      - name: Pin Spotify in Cachix
+        # nixpkgs fetches the Spotify .dmg from web.archive.org, which rate limits (429) once Cachix has garbage collected it.
+        if: matrix.os == 'macos-latest' && github.event_name == 'push'
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        run: |
+          spicetify=".#${{ matrix.config_attr }}.${{ matrix.nix_host }}.config.home-manager.users.josefhofer.programs.spicetify"
+
+          pin() {
+            cachix push ojsef39 "$2"
+            cachix pin ojsef39 "$1" "$2" --keep-revisions 1
+          }
+
+          app=$(nix build --no-link --print-out-paths "$spicetify.spicedSpotify")
+          pin spicetify-catppuccin-darwin "$app"
+
+          if dmg=$(nix build --no-link --print-out-paths "$spicetify.spotifyPackage.src"); then
+            pin spotify-dmg-darwin "$dmg"
+          else
+            echo "::warning::Spotify .dmg could not be downloaded, its pin was not updated"
+          fi
